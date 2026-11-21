@@ -139,6 +139,7 @@ function renderAll() {
   renderKpis('kpi-capacity', D.kpiCapacity);
   renderKpis('kpi-urmia', D.kpiUrmia);
   renderKpis('kpi-waste-files', D.kpiWasteFiles);
+  renderKpis('kpi-food-sec', D.kpiFoodSec);
 
   /* --- Tables --- */
   renderTable('tbl-crops', D.tblCrops);
@@ -162,6 +163,7 @@ function renderAll() {
   renderTable('tbl-urmia-story', D.tblUrmiaStory);
   renderTable('tbl-solar-vs-apple', D.tblSolarVsApple);
   renderTable('tbl-waste-files', D.tblWasteFiles);
+  renderTable('tbl-staples', D.tblStaples);
 
   document.getElementById('capacity-phases').innerHTML = D.capacityPhases.map((p) => `
     <div class="phase p2">
@@ -898,6 +900,51 @@ function buildCharts(D) {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 1)} هزار m³` } } },
       scales: { x: { type: 'logarithmic', title: { display: true, text: 'هزار m³/ha (لگاریتمی)' } } },
+    },
+  });
+
+  /* 33 — self-sufficiency now vs smart target */
+  const SS = D.selfSuffChart;
+  new Chart(document.getElementById('ch-self-suff'), {
+    type: 'bar',
+    data: {
+      labels: SS.labels,
+      datasets: [
+        { label: 'خودکفایی فعلی', data: SS.now, backgroundColor: getTheme() === 'light' ? '#94a3b8' : 'rgba(148,163,184,.85)', borderRadius: 5 },
+        { label: 'هدف هوشمند (+۳ bcm)', data: SS.smart, backgroundColor: col('#4ade80'), borderRadius: 5 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed.y)}٪` } } },
+      scales: { y: { beginAtZero: true, max: 110, title: { display: true, text: 'درصد خودکفایی' }, ticks: { callback: (v) => fmt(v) + '٪' } } },
+    },
+  });
+
+  /* 34 — water needed for full self-sufficiency */
+  const wn = [
+    { n: 'گندم', v: 0.75, c: '#4ade80' },
+    { n: 'برنج (SRI)', v: 1.35, c: '#2dd4bf' },
+    { n: 'شکر (چغندر)', v: 0.75, c: '#a78bfa' },
+    { n: 'روغن (کلزا دیم)', v: 0.65, c: '#facc15' },
+    { n: 'ذرت/خوراک دام', v: 12, c: '#f87171' },
+    { n: '<b>جمع «مطلق»</b>', v: 18, c: '#fb923c' },
+    { n: '<b>جمع «هوشمند»</b>', v: 3, c: '#4ade80' },
+    { n: 'کسری موجود آب', v: 24, c: '#f87171' },
+  ];
+  new Chart(document.getElementById('ch-water-need'), {
+    type: 'bar',
+    data: {
+      labels: wn.map((w) => w.n),
+      datasets: [{
+        label: 'bcm اضافه لازم', data: wn.map((w) => w.v),
+        backgroundColor: wn.map((w) => w.c), borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 1)} bcm` } } },
+      scales: { x: { beginAtZero: true, title: { display: true, text: 'میلیارد مترمکعب در سال' } } },
     },
   });
 }

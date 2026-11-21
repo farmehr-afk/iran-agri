@@ -7,7 +7,7 @@
   <meta name="description" content="آنالیز جامع کشاورزی ایران، سطوح زیر کشت استان‌ها، کشت گلخانه‌ای، مدل‌های جهانی و نقشه راه کاهش ۳۰ تا ۵۰ میلیارد مترمکعبی مصرف آب کشاورزی" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=111" />
+  <link rel="stylesheet" href="assets/css/style.css?v=112" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -56,6 +56,7 @@
 
     <details><summary>💧 آب و اقتصاد برنامه</summary>
       <a href="#/plan" data-sec="plan">نقشه راه کاهش ۳۰–۵۰ bcm</a>
+      <a href="#/food-security" data-sec="food-security">امنیت غذایی و خودکفایی</a>
       <a href="#/yearly" data-sec="yearly">پلن سال‌به‌سال ۱۴۰۴–۱۴۲۰</a>
       <a href="#/investment" data-sec="investment">سرمایه‌گذاری</a>
       <a href="#/roi" data-sec="roi">مدل مالی ROI</a>
@@ -388,6 +389,54 @@
       <b>درس سیاستی:</b> مشکل ارومیه «کشاورزی» نبود؛ <b>مدل درآمد تک‌محصولِ وابسته به آبِ دریاچه</b> بود.
       هر توسعه‌ای که فایده خصوصی‌اش فوری و هزینه اجتماعی‌اش با تاخیر است (طوفان نمک بعد از ۲۰ سال می‌رسد)، بدون قیمت‌گذاری آب تکرار می‌شود.
       جواب: حق آب قیمت‌گذاری‌شده + گزینه درآمد بدون‌آب (خورشید/صکوق) + تغییر الگو با جبران — همان سه‌ضلعی که در این داشبورد برای کل کشور طراحی شده است.
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOD SECURITY ================= -->
+<section class="block page-section" id="food-security">
+  <div class="container">
+    <h2><span class="ico">🍞</span> امنیت غذایی — آیا با آب فعلی خودکفا می‌شویم؟</h2>
+    <p class="lead">
+      سؤال: همه نیازهای اساسی (گندم، برنج، شکر، روغن، خوراک دام…) را خودمان تولید کنیم چه آب می‌خواهد؟
+      پاسخ کوتاه: <b>خودکفایی مطلق +۱۶–۲۰ bcm می‌خواهد و با آب فعلی غیرممکن است</b>؛
+      اما <b>خودکفایی هوشمند (~۹۵٪ کالری) فقط با ~+۳ bcm شدنی است</b> — کلیدش «کلزا دیم» و پذیرش «آب مجازی» برای خوراک دام است.
+    </p>
+
+    <div class="kpis" id="kpi-food-sec"><!-- JS --></div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>خودکفایی فعلی در برابر هدف هوشمند (٪)</h3>
+        <p class="hint">آبی: امروز · سبز: هدف هوشمند با ~+۳ bcm آب</p>
+        <div class="chart-wrap"><canvas id="ch-self-suff"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>آبِ لازم برای خودکفایی کامل هر قلم (bcm اضافه)</h3>
+        <p class="hint">ذرت/خوراک دام به‌تنهایی ~۱۱–۱۳ bcm می‌خواهد — یعنی «نه»</p>
+        <div class="chart-wrap"><canvas id="ch-water-need"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>جدول کامل کالاهای اساسی — مصرف، تولید، آب، رأی</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-staples"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <b>راهبرد پیشنهادی — خودکفایی هوشمند (نه مطلق):</b>
+      ① <b>گندم ~۱۰۰٪</b> با بذر دیم مقاوم + خرید تضمینی + ذخیره ۶ ماهه؛
+      ② <b>کلزا دیم زمستانه ~۱ میلیون ha</b> — بزرگ‌ترین اهرم بکر: روغن + کنجاله داخلی فقط با باران پاییزه (~۰٫۵–۰٫۸ bcm)؛
+      ③ <b>SRI برنج + حذف قطعی برنج خوزستان</b>؛ ④ <b>شکر از چغندر</b> به‌جای نیشکر ۳۲٬۵۰۰ m³/ha؛
+      ⑤ <b>ذرت/خوراک = واردات راهبردی «آب مجازی»</b> — این شکست نیست، هوش اقتصادی است (الگوی عربستان پس از ۲۰۰۸)؛
+      ⑥ امنیت = تنوع مبادی + ذخایر ۶ ماهه + قرارداد آتی — نه پرچم روی هر مزرعه.
+    </div>
+    <div class="callout red">
+      <b>چرا «خودکفایی مطلق» شعار خطرناکی است:</b> پیگیری آن یعنی +۱۶–۲۰ bcm برداشت بیشتر = مرگ قطعی آبخوان‌ها و دریاچه‌ها
+      (دقیقاً الگوی توسعه نیشکر خوزستان و باغ ارومیه — پرونده‌های هدررفت). امنیت غذایی واقعی =
+      <b>تنوع منبع + ذخیره + بهره‌وری + تجارت</b>، نه تولید هر دانه روی خاک تشنه.
     </div>
   </div>
 </section>
@@ -805,7 +854,7 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/data.js?v=111"></script>
-<script src="assets/js/main.js?v=111"></script>
+<script src="assets/js/data.js?v=112"></script>
+<script src="assets/js/main.js?v=112"></script>
 </body>
 </html>
