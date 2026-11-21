@@ -1,0 +1,6 @@
+# humans.txt — ساخته‌شده با ZCode
+Team: ZCode (GLM) + farmehr-afk
+Site: داشبورد تحلیلی کشاورزی/آب/گلخانه ایران
+Data: وزارت جهاد کشاورزی، Stanford Iran 2040, PNAS, EIA, IMIDRO, Eurostat, USDA
+Standards: RTL, WCAG-lite, JSON-LD, Chart.js local
+Humor level: علمی-طنز (مستند به داده)

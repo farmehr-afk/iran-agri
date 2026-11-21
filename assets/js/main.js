@@ -186,6 +186,14 @@ function renderAll() {
   renderTable('tbl-solar-vs-apple', D.tblSolarVsApple);
   renderTable('tbl-waste-files', D.tblWasteFiles);
   renderTable('tbl-staples', D.tblStaples);
+  renderTable('tbl-methodology', { cols: ['قاعده', 'شرح'], rows: D.methodology.rules });
+
+  document.getElementById('faq-list').innerHTML = D.faqs.map((f) => `
+    <details class="faq-item">
+      <summary>❓ ${f.q}</summary>
+      <div class="faq-a">${f.a}</div>
+      ${f.fun ? `<div class="faq-fun">😄 ${f.fun}</div>` : ''}
+    </details>`).join('');
 
   document.getElementById('capacity-phases').innerHTML = D.capacityPhases.map((p) => `
     <div class="phase p2">
@@ -1003,8 +1011,38 @@ const SECTION_TITLES = {
   compare: 'چشم‌انداز ارزی',
   ideas: 'آزمایشگاه ایده‌ها',
   'models-iran': 'مدل پیشنهادی برای ایران',
+  faq: 'سؤالات پرتکرار',
   sources: 'منابع و دبل‌چک',
 };
+
+const SECTION_DESCS = {
+  dashboard: 'داشبورد تحلیلی کشاورزی، آب و گلخانه ایران — ۳۴ چارت، ۲۳ جدول، منابع مستند',
+  'food-security': 'آیا با آب فعلی خودکفا می‌شویم؟ خودکفایی مطلق +۱۶–۲۰ bcm غیرممکن؛ هوشمند ~+۳ bcm شدنی',
+  plan: 'نقشه راه فازبندی‌شده کاهش ۳۰–۵۰ bcm آب کشاورزی با ۷ اهرم و ۹ گروه استانی',
+  capacity: '۴۰۰ هزار هکتار گلخانه شدنی است؟ سقف اکولوژیک ~۴۰۰–۴۵۰ هزار ha، سبد محصول و ۳–۵ میلیون شغل',
+  urmia: 'مغالطه توسعه در حوضه ارومیه: +۱۳۹ هزار ha کشت، ۸۰۰ هزار تن سیب نابودی، طوفان نمک و ضدواقعیت خورشیدی',
+  'waste-files': '۸ پرونده مستند هدررفت آب: نیشکر خوزستان، شبکه فرسوده، برنج نابجا، پسته رفسنجان…',
+  compare: 'کشاورزی در برابر کل سبد درآمد ارزی ایران: نفت، پتروشیمی، فولاد، مس، گاز',
+  ideas: '۱۹ ایده عملیاتی برای ساختن آینده: agrivoltaics، صکوق گلخانه، بورس حق آب دیجیتال، دکتر گیاه',
+  exports: '۳ سناریوی صادراتی و بازار ۱۱ گروه همسایه — عراق، روسیه، خلیج فارس، آسیای مرکزی',
+  'global-farm': 'مقایسه ۹ کشور: هلند، آمریکا، چین، ترکیه، کره، اسرائیل — بهره‌وری، سواد، تکنولوژی',
+  'iran-census': 'سرشماری کشاورزی ۱۴۰۳: ۴٫۲۹M بهره‌بردار، سواد ۷۷٪، فقط ~۲٪ تحصیلات کشاورزی',
+  roi: 'مدل مالی نقشه راه: سربه‌سر ~۱۴۱۴، فایده/هزینه ~۲٫۷×، تحلیل حساسیت',
+  yearly: 'سال‌به‌سال ۱۴۰۴–۱۴۲۰: گلخانه، سرمایه، صرفه‌جویی آب، تولید و صادرات',
+  world: 'بزرگ‌ترین خوشه‌ها و پروژه‌های جهان + درس شکست‌های ۲۰۲۳–۲۰۲۶',
+  sources: '۳۱ منبع + جدول دبل‌چک ۱۲ ادعا + روش‌شناسی',
+  investment: 'تفکیک ۳۵ میلیارد دلار سرمایه و هزینه هر m³ آب صرفه‌جویی‌شده',
+  'prov-crops': 'کدام استان، چه کشتی، به چه دلیل — نقشه جابجایی هوشمند کشت',
+  'models-iran': '۶ الگوی جهانی بومی‌شده: هلند، آلمریا، اسرائیل، ترکیه، خلیج فارس، چین',
+};
+
+function updateMeta(id) {
+  const desc = SECTION_DESCS[id] || SECTION_DESCS.dashboard;
+  let m = document.querySelector('meta[name="description"]');
+  if (m) m.setAttribute('content', desc);
+  const og = document.querySelector('meta[property="og:description"]');
+  if (og) og.setAttribute('content', desc);
+}
 
 function showSection(id, skipHash = false) {
   const ids = [...document.querySelectorAll('.page-section')].map((s) => s.id);
@@ -1022,6 +1060,7 @@ function showSection(id, skipHash = false) {
     else if (id !== 'dashboard') d.open = false;
   });
   document.title = `${SECTION_TITLES[id] || id} | ایران · آب و گلخانه`;
+  updateMeta(id);
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (!skipHash && location.hash !== '#/' + id) location.hash = '#/' + id;
   setTimeout(() => Object.values(Chart.instances).forEach((c) => c.resize()), 60);
