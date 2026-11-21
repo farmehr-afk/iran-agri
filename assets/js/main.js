@@ -67,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderKpis('kpi-invest', D.kpisInvest);
   renderKpis('kpi-yearly', D.kpiYearly);
   renderKpis('kpi-export', D.kpiExport);
+  renderKpis('kpi-compare', D.kpiCompare);
 
   /* --- Tables --- */
   renderTable('tbl-crops', D.tblCrops);
@@ -80,6 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderTable('tbl-neighbors', D.tblNeighbors);
   renderTable('tbl-export-items', D.tblExportItems);
   renderTable('tbl-factcheck', D.tblFactCheck);
+  renderTable('tbl-sectors', D.tblSectors);
 
   /* --- yearly table --- */
   renderTable('tbl-yearly', {
@@ -447,6 +449,103 @@ function buildCharts(D) {
         tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed.y, 1)} میلیارد دلار` } },
       },
       scales: { y: { beginAtZero: true, title: { display: true, text: 'میلیارد دلار تجمعی' } } },
+    },
+  });
+
+  /* ---------- basket today ---------- */
+  new Chart(document.getElementById('ch-basket-today'), {
+    type: 'bar',
+    data: {
+      labels: D.basketToday.map((b) => b.n),
+      datasets: [{
+        label: 'میلیارد دلار (۱۴۰۳)', data: D.basketToday.map((b) => b.v),
+        backgroundColor: D.basketToday.map((b) => b.c), borderRadius: 6,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 1)} میلیارد دلار` } } },
+      scales: { x: { beginAtZero: true, ticks: { callback: (v) => fmt(v) } } },
+    },
+  });
+
+  /* ---------- today vs target 1420 ---------- */
+  new Chart(document.getElementById('ch-basket-target'), {
+    type: 'bar',
+    data: {
+      labels: D.basketTarget.map((b) => b.n),
+      datasets: [
+        { label: 'امروز (۱۴۰۳)', data: D.basketTarget.map((b) => b.today), backgroundColor: 'rgba(251,146,60,.8)', borderRadius: 5 },
+        { label: 'هدف ۱۴۲۰', data: D.basketTarget.map((b) => b.target), backgroundColor: 'rgba(74,222,128,.8)', borderRadius: 5 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed.y, 1)} $B` } } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'میلیارد دلار' } } },
+    },
+  });
+
+  /* ---------- basket evolution (stacked) ---------- */
+  const BE = D.basketEvolution;
+  new Chart(document.getElementById('ch-basket-evolution'), {
+    type: 'bar',
+    data: {
+      labels: BE.years,
+      datasets: [
+        { label: 'نفت', data: BE.oil, backgroundColor: '#fb923c', stack: 's' },
+        { label: 'پتروشیمی', data: BE.petchem, backgroundColor: '#a78bfa', stack: 's' },
+        { label: 'معادن/فولاد/مس', data: BE.mining, backgroundColor: '#f87171', stack: 's' },
+        { label: 'گاز/برق', data: BE.gasElec, backgroundColor: '#38bdf8', stack: 's' },
+        { label: 'کشاورزی', data: BE.agri, backgroundColor: '#4ade80', stack: 's' },
+        { label: 'سایر غیرنفتی', data: BE.other, backgroundColor: '#94a3b8', stack: 's' },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed.y, 1)} $B` } },
+      },
+      scales: {
+        x: { stacked: true },
+        y: { stacked: true, beginAtZero: true, title: { display: true, text: 'میلیارد دلار در سال' } },
+      },
+    },
+  });
+
+  /* ---------- jobs per billion ---------- */
+  new Chart(document.getElementById('ch-jobs'), {
+    type: 'bar',
+    data: {
+      labels: D.jobsPerB.map((j) => j.n),
+      datasets: [{
+        label: 'نفر به‌ازای هر میلیارد دلار صادرات', data: D.jobsPerB.map((j) => j.v),
+        backgroundColor: D.jobsPerB.map((j) => j.c), borderRadius: 6,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x)} نفر` } } },
+      scales: { x: { beginAtZero: true, ticks: { callback: (v) => fmt(v) } } },
+    },
+  });
+
+  /* ---------- agri share of non-oil ---------- */
+  new Chart(document.getElementById('ch-agri-share'), {
+    type: 'line',
+    data: {
+      labels: D.agriShare.years,
+      datasets: [
+        { label: 'سناریوی اصلی', data: D.agriShare.v, borderColor: '#4ade80', backgroundColor: 'rgba(74,222,128,.12)', fill: true, borderWidth: 3, tension: .3, pointRadius: 2 },
+        { label: 'سناریوی تهاجمی', data: D.agriShare.vAgg, borderColor: '#fb923c', borderWidth: 2.5, tension: .3, pointRadius: 2 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed.y, 1)}٪` } } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: '٪ صادرات غیرنفتی' } } },
     },
   });
 }

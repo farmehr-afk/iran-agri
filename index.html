@@ -28,6 +28,7 @@
       <a href="#yearly">پلن سال‌به‌سال</a>
       <a href="#prov-crops">نقشه کشت استانی</a>
       <a href="#exports">صادرات و همسایه‌ها</a>
+      <a href="#compare">چشم‌انداز ارزی</a>
       <a href="#models-iran">مدل پیشنهادی</a>
       <a href="#sources">منابع</a>
     </nav>
@@ -335,6 +336,66 @@
   </div>
 </section>
 
+<!-- ================= COMPARE ALL INCOMES ================= -->
+<section class="block" id="compare">
+  <div class="container">
+    <h2><span class="ico">⚖️</span> چشم‌انداز — کشاورزی در کنار کل سبد درآمدهای ارزی ایران</h2>
+    <p class="lead">
+      مقایسه کشاورزی با همه درآمدهای ارزی کشور: نفت، پتروشیمی، زنجیره معادن و فولاد و مس، گاز و برق.
+      امروز کشاورزی ~۹٪ صادرات غیرنفتی است؛ سؤال این است تا ۱۴۲۰ می‌تواند چه جایگاهی بگیرد.
+    </p>
+
+    <div class="kpis" id="kpi-compare"><!-- JS --></div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>سبد درآمد ارزی امروز (۱۴۰۳ — میلیارد دلار)</h3>
+        <p class="hint">نفت بر مبنای EIA؛ معادن شامل فولاد و مس (IMIDRO)؛ سایر = باقیمانده غیرنفتی</p>
+        <div class="chart-wrap"><canvas id="ch-basket-today"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>امروز در برابر ۱۴۲۰ — هر سکتور چقدر می‌تواند رشد کند؟</h3>
+        <p class="hint">نارنجی: امروز · سبز: هدف ۱۴۲۰ (کشاورزی: سناریوی تهاجمی $۲۰٫۵B)</p>
+        <div class="chart-wrap"><canvas id="ch-basket-target"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>تحول سبد ارزی ۱۴۰۴–۱۴۲۰ (میلیارد دلار در سال — انباشته پله‌ای)</h3>
+      <p class="hint">رشد کشاورزی در سناریوی اصلی + اهداف رسمی سایر سکتورها</p>
+      <div class="chart-wrap tall"><canvas id="ch-basket-evolution"></canvas></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>اشتغال به‌ازای هر میلیارد دلار صادرات (نفر)</h3>
+        <p class="hint">کشاورزی کاربرترین سکتور ارزی کشور است — ده‌ها برابر نفت</p>
+        <div class="chart-wrap"><canvas id="ch-jobs"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>سهم کشاورزی از صادرات غیرنفتی (%)</h3>
+        <p class="hint">مسیر ۹٪ امروز به ۱۷٪ (اصلی) و ۲۱٪ (تهاجمی) در ۱۴۲۰</p>
+        <div class="chart-wrap"><canvas id="ch-agri-share"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>جدول مقایسه کامل سکتورها</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-sectors"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <b>چشم‌انداز ۱۴۲۰:</b> در سناریوی تهاجمی، کشاورزی ($۲۰٫۵B) از زنجیره معدنی-فولادی (~$۲۰B) رد می‌شود و
+      <b>رتبه ۳ درآمد ارزی کشور</b> بعد از نفت (~$۴۵B) و پتروشیمی (~$۲۵B) می‌گیرد؛ در سناریوی اصلی رتبه ۴.
+      اما مزیت واقعی کشاورزی دو چیز دیگر است: ① <b>تاب‌آوری</b> — غذا در تحریم‌ها معاف است و مسیر درآمدش تنوع‌پذیر (۱۱ بازار همسایه)، برخلاف نفت/مس که تک‌خط و تک‌خریدارند؛
+      ② <b>اشتغال</b> — هر میلیارد دلار صادرات کشاورزی ~۵۰۰–۸۰۰ هزار شغل می‌سازد، برخلاف نفت با ~۱–۲ هزار.
+      کشاورزی «نفت چندلایه» است: درآمد + اشتغال + امنیت غذایی + تعادل آب.
+    </div>
+  </div>
+</section>
+
 <!-- ================= MODELS FOR IRAN ================= -->
 <section class="block" id="models-iran">
   <div class="container">
@@ -382,7 +443,7 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/data.js?v=103"></script>
-<script src="assets/js/main.js?v=103"></script>
+<script src="assets/js/data.js?v=104"></script>
+<script src="assets/js/main.js?v=104"></script>
 </body>
 </html>
