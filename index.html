@@ -7,7 +7,7 @@
   <meta name="description" content="آنالیز جامع کشاورزی ایران، سطوح زیر کشت استان‌ها، کشت گلخانه‌ای، مدل‌های جهانی و نقشه راه کاهش ۳۰ تا ۵۰ میلیارد مترمکعبی مصرف آب کشاورزی" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=110" />
+  <link rel="stylesheet" href="assets/css/style.css?v=111" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -26,36 +26,65 @@
 
 <header class="site">
   <div class="container nav">
+    <button id="menu-btn" class="theme-btn" type="button" title="منو">☰</button>
     <div class="brand">
       <span class="dot"></span>
       <span>ایران · آب و گلخانه <small>داشبورد تحلیلی ۱۴۰۴</small></span>
     </div>
-    <nav class="links">
-      <a href="#dashboard" class="active">داشبورد</a>
-      <a href="#iran-agri">کشاورزی ایران</a>
-      <a href="#greenhouse-iran">گلخانه در ایران</a>
-      <a href="#world">تجربه جهانی</a>
-      <a href="#plan">نقشه راه آب</a>
-      <a href="#investment">سرمایه‌گذاری</a>
-      <a href="#roi">مدل مالی ROI</a>
-      <a href="#urmia">مطالعه ارومیه</a>
-      <a href="#capacity">۴۰۰ هزار هکتار؟</a>
-      <a href="#yearly">پلن سال‌به‌سال</a>
-      <a href="#prov-crops">نقشه کشت استانی</a>
-      <a href="#exports">صادرات و همسایه‌ها</a>
-      <a href="#compare">چشم‌انداز ارزی</a>
-      <a href="#global-farm">مدل‌های جهانی</a>
-      <a href="#iran-census">سرشماری ایران</a>
-      <a href="#ideas">آزمایشگاه ایده‌ها</a>
-      <a href="#models-iran">مدل پیشنهادی</a>
-      <a href="#sources">منابع</a>
+    <div style="margin-inline-start:auto;display:flex;gap:10px;align-items:center">
+      <a href="#/dashboard" data-sec="dashboard" class="home-link" style="font-weight:700;font-size:13.5px">🏠 خانه</a>
       <button id="theme-toggle" class="theme-btn" type="button" title="تغییر تم روشن/تیره">🌙</button>
-    </nav>
+    </div>
   </div>
 </header>
 
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <nav class="tree">
+    <a href="#/dashboard" data-sec="dashboard" class="t-root">🏠 داشبورد</a>
+
+    <details open><summary>🌾 پایه داده‌ای ایران</summary>
+      <a href="#/iran-agri" data-sec="iran-agri">کشاورزی ایران</a>
+      <a href="#/greenhouse-iran" data-sec="greenhouse-iran">گلخانه در ایران</a>
+      <a href="#/iran-census" data-sec="iran-census">سرشماری و سواد کشاورز</a>
+    </details>
+
+    <details><summary>🌍 تجربه جهانی</summary>
+      <a href="#/world" data-sec="world">پروژه‌ها و شکست‌ها</a>
+      <a href="#/global-farm" data-sec="global-farm">مدل‌های کشورها + تکنولوژی</a>
+    </details>
+
+    <details><summary>💧 آب و اقتصاد برنامه</summary>
+      <a href="#/plan" data-sec="plan">نقشه راه کاهش ۳۰–۵۰ bcm</a>
+      <a href="#/yearly" data-sec="yearly">پلن سال‌به‌سال ۱۴۰۴–۱۴۲۰</a>
+      <a href="#/investment" data-sec="investment">سرمایه‌گذاری</a>
+      <a href="#/roi" data-sec="roi">مدل مالی ROI</a>
+    </details>
+
+    <details><summary>🚀 توسعه و پرونده‌ها</summary>
+      <a href="#/capacity" data-sec="capacity">۴۰۰ هزار هکتار؟</a>
+      <a href="#/urmia" data-sec="urmia">مطالعه ارومیه</a>
+      <a href="#/waste-files" data-sec="waste-files">پرونده‌های هدررفت (خوزستان…)</a>
+      <a href="#/prov-crops" data-sec="prov-crops">نقشه کشت استانی</a>
+      <a href="#/exports" data-sec="exports">صادرات و همسایه‌ها</a>
+      <a href="#/compare" data-sec="compare">چشم‌انداز ارزی</a>
+    </details>
+
+    <details><summary>💡 ایده‌ها و مدل</summary>
+      <a href="#/ideas" data-sec="ideas">آزمایشگاه ایده‌ها</a>
+      <a href="#/models-iran" data-sec="models-iran">مدل پیشنهادی برای ایران</a>
+    </details>
+
+    <details><summary>📚 شفافیت</summary>
+      <a href="#/sources" data-sec="sources">منابع و دبل‌چک</a>
+    </details>
+  </nav>
+</aside>
+
+<main class="page" id="page">
+
 <!-- ================= HERO + KPI ================= -->
-<div class="container" id="dashboard">
+<div class="container page-section" id="dashboard">
   <div class="hero">
     <h1>کشاورزی ایران روی <span class="hl">لبه آبی</span> — و راه خروج <span class="hl">گلخانه‌ای</span></h1>
     <p class="sub">
@@ -72,7 +101,7 @@
 </div>
 
 <!-- ================= IRAN AGRICULTURE ================= -->
-<section class="block" id="iran-agri">
+<section class="block page-section" id="iran-agri">
   <div class="container">
     <h2><span class="ico">🌾</span> کشاورزی ایران — زمین، آب، محصول</h2>
     <p class="lead">سطوح زیر کشت به تفکیک استان، ترکیب آبی/دیم، پای آب محصولات کلیدی و شبکه آبیاری تحت‌فشار.</p>
@@ -101,7 +130,7 @@
 </section>
 
 <!-- ================= GREENHOUSE IRAN ================= -->
-<section class="block" id="greenhouse-iran">
+<section class="block page-section" id="greenhouse-iran">
   <div class="container">
     <h2><span class="ico">🏠</span> کشت گلخانه‌ای در ایران</h2>
     <p class="lead">روند رشد، توزیع استانی، ترکیب محصول، هزینه ساخت و انواع مدل‌های رایج داخل کشور.</p>
@@ -144,7 +173,7 @@
 </section>
 
 <!-- ================= WORLD ================= -->
-<section class="block" id="world">
+<section class="block page-section" id="world">
   <div class="container">
     <h2><span class="ico">🌍</span> تجربه جهانی — بزرگ‌ترین‌ها و بهترین‌ها</h2>
     <p class="lead">از «دریای پلاستیک» آلمریای اسپانیا تا گلخانه‌های ونلو هلند و پروژه‌های بیابانی خلیج فارس — الگوهایی که ایران باید از آن‌ها کپی‌برداری کند.</p>
@@ -197,7 +226,7 @@
 </section>
 
 <!-- ================= PLAN ================= -->
-<section class="block" id="plan">
+<section class="block page-section" id="plan">
   <div class="container">
     <h2><span class="ico">🗺️</span> نقشه راه کاهش ۳۰–۵۰ میلیارد مترمکعب آب کشاورزی</h2>
     <p class="lead">سه سناریو، سه فاز ۵‌ساله، سهم هر استان و ابزار هر فاز — با اهرم‌های صرفه‌جویی و جایگزینی.</p>
@@ -236,7 +265,7 @@
 </section>
 
 <!-- ================= INVESTMENT ================= -->
-<section class="block" id="investment">
+<section class="block page-section" id="investment">
   <div class="container">
     <h2><span class="ico">💰</span> سرمایه‌گذاری لازم</h2>
     <p class="lead">برآورد کل سرمایه هر سناریو، هزینه هر مترمکعب آب صرفه‌جویی‌شده و ساختار تأمین مالی.</p>
@@ -264,7 +293,7 @@
 </section>
 
 <!-- ================= ROI MODEL ================= -->
-<section class="block" id="roi">
+<section class="block page-section" id="roi">
   <div class="container">
     <h2><span class="ico">💹</span> مدل مالی — آیا این برنامه می‌ارزد؟</h2>
     <p class="lead">
@@ -309,7 +338,7 @@
 </section>
 
 <!-- ================= URMIA CASE STUDY ================= -->
-<section class="block" id="urmia">
+<section class="block page-section" id="urmia">
   <div class="container">
     <h2><span class="ico">🧪</span> مطالعه موردی ارومیه — وقتی «توسعه» یعنی توسعه‌ناپایداری</h2>
     <p class="lead">
@@ -363,8 +392,41 @@
   </div>
 </section>
 
+<!-- ================= WASTE FILES ================= -->
+<section class="block page-section" id="waste-files">
+  <div class="container">
+    <h2><span class="ico">🗂️</span> پرونده‌های هدررفت و توسعه‌ناپایداری</h2>
+    <p class="lead">
+      ارومیه تنها نمونه نیست — الگوی «توسعه بدون حساب آب» در سراسر کشور تکرار شده است.
+      این پرونده‌ها هر کدام با عدد مستند: خوزستان نیشکر، شبکه‌های فرسوده، برنج بی‌جای خود، پسته روی آبخوان مرده…
+      — و برای هر پرونده، راه‌حلِ موجود در همین داشبورد.
+    </p>
+
+    <div class="kpis" id="kpi-waste-files"><!-- JS --></div>
+
+    <div class="card">
+      <h3>هشت پرونده مستند هدررفت</h3>
+      <p class="hint">هر پرونده: شرح · عدد · وضعیت امروز · راه‌حل این نقشه راه</p>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-waste-files"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout red">
+      <b>الگوی مشترک همه پرونده‌ها:</b> ① توسعه با آب «مجانی» و بی‌کنتور ② فایده خصوصی فوری، هزینه اجتماعی با تأخیر
+      ③ مازاد/نابودی محصول چون بازار و زنجیره سرد دیده نشده ④ بعداً: خشکی، طوفان نمک، فرونشست، بیکاری.
+      یعنی مسئله فناوری نیست — <b>حسابداری آب و مدل درآمد</b> است.
+    </div>
+    <div class="callout green">
+      <b>نکته امیدوارکننده:</b> بزرگ‌ترین اهرم صرفه‌جویی کشور همین پرونده‌هاست — بازسازی شبکه‌های فرسوده (۳ bcm) +
+      اصلاح کشت‌وصنعت‌ها (۱–۲ bcm) + حذف کشت‌های نابجا (۴–۵ bcm) تقریباً <b>یک‌سوم سناریوی ۴۰ bcm</b> را
+      بدون حتی یک هکتار استراحت زمین جدید پوشش می‌دهد. راهکارهای فنی همه موجودند (قطره‌ای زیرسطحی نیشکر، زهکشی کنترل‌شده، بازچرخانی زهاب) — گلوگاه بودجه و انضباط است.
+    </div>
+  </div>
+</section>
+
 <!-- ================= CAPACITY 400K ================= -->
-<section class="block" id="capacity">
+<section class="block page-section" id="capacity">
   <div class="container">
     <h2><span class="ico">🏗️</span> ۴۰۰ هزار هکتار گلخانه — شدنی است؟ سقف کجاست؟ چند شغل؟</h2>
     <p class="lead">
@@ -417,7 +479,7 @@
 </section>
 
 <!-- ================= YEARLY PLAN ================= -->
-<section class="block" id="yearly">
+<section class="block page-section" id="yearly">
   <div class="container">
     <h2><span class="ico">📅</span> پلن آتی — سال به سال (۱۴۰۴ تا ۱۴۲۰)</h2>
     <p class="lead">مسیر ۱۷ ساله رسیدن به بزرگ‌ترین تولیدکننده محصولات کشاورزی منطقه <b>با آبِ کمتر</b>: هر سال چند هکتار گلخانه، چند میلیارد دلار سرمایه، چند bcm صرفه‌جویی، چند میلیون تن تولید و چند میلیارد دلار صادرات.</p>
@@ -446,7 +508,7 @@
 </section>
 
 <!-- ================= PROVINCE CROPS ================= -->
-<section class="block" id="prov-crops">
+<section class="block page-section" id="prov-crops">
   <div class="container">
     <h2><span class="ico">🧭</span> نقشه کشت استانی — کدام استان، چه کشتی، به چه دلیل؟</h2>
     <p class="lead">هیچ استان جدیدی به کشت اضافه نمی‌شود؛ <b>جابجایی هوشمند</b> بین کشت‌ها و فناوری‌هاست که تولید را بالا و آب را پایین می‌برد. استدلال هر استان بر پایه مزیت اقلیمی، بازار، آب و ریسک آبخوان است.</p>
@@ -466,7 +528,7 @@
 </section>
 
 <!-- ================= EXPORTS ================= -->
-<section class="block" id="exports">
+<section class="block page-section" id="exports">
   <div class="container">
     <h2><span class="ico">🚢</span> صادرات، بازار همسایه‌ها و مقایسه با درآمد نفت</h2>
     <p class="lead">همسایه‌های ایران سالانه ده‌ها میلیارد دلار غذا وارد می‌کنند. سه سناریوی صادراتی با درآمد سالانه، اقلام و مقصدها — و مقایسه صریح با درآمد نفتی.</p>
@@ -509,7 +571,7 @@
 </section>
 
 <!-- ================= COMPARE ALL INCOMES ================= -->
-<section class="block" id="compare">
+<section class="block page-section" id="compare">
   <div class="container">
     <h2><span class="ico">⚖️</span> چشم‌انداز — کشاورزی در کنار کل سبد درآمدهای ارزی ایران</h2>
     <p class="lead">
@@ -569,7 +631,7 @@
 </section>
 
 <!-- ================= GLOBAL FARM MODELS ================= -->
-<section class="block" id="global-farm">
+<section class="block page-section" id="global-farm">
   <div class="container">
     <h2><span class="ico">🚜</span> مدل‌های کشاورزی جهان — اروپا، آمریکا، چین، ترکیه، کره، هلند، اسرائیل</h2>
     <p class="lead">
@@ -625,7 +687,7 @@
 </section>
 
 <!-- ================= IRAN CENSUS ================= -->
-<section class="block" id="iran-census">
+<section class="block page-section" id="iran-census">
   <div class="container">
     <h2><span class="ico">🇮🇷</span> سرشماری کشاورزی ایران — سواد، سن، تکنولوژی</h2>
     <p class="lead">
@@ -672,7 +734,7 @@
 </section>
 
 <!-- ================= IDEAS LAB ================= -->
-<section class="block" id="ideas">
+<section class="block page-section" id="ideas">
   <div class="container">
     <h2><span class="ico">💡</span> آزمایشگاه ایده‌ها — ساختن آینده از همین مسیر</h2>
     <p class="lead">
@@ -696,7 +758,7 @@
 </section>
 
 <!-- ================= MODELS FOR IRAN ================= -->
-<section class="block" id="models-iran">
+<section class="block page-section" id="models-iran">
   <div class="container">
     <h2><span class="ico">🧭</span> مدل پیشنهادی برای ایران</h2>
     <p class="lead">ترکیب الگوی هلندی (کیفیت+بازچرخانی)، آلمریای اسپانیا (هزینه کم+تعاونی)، ترکیه (صادرات+ژئوترمال) و خاورمیانه (خورشیدی+آب) — بومی‌شده برای استان‌های ایران.</p>
@@ -711,7 +773,7 @@
 </section>
 
 <!-- ================= SOURCES ================= -->
-<section class="block" id="sources">
+<section class="block page-section" id="sources">
   <div class="container">
     <h2><span class="ico">📚</span> منابع و دبل‌چک داده‌ها</h2>
     <p class="lead">هر عدد کلیدی با ۲–۳ منبع مستقل سنجیده شده؛ ادعاهای نادرست اصلاح و شفاف ثبت شده‌اند.</p>
@@ -727,6 +789,7 @@
     <ul class="src-list" id="src-list"><!-- JS --></ul>
   </div>
 </section>
+<!-- END SHELL --></main></div>
 
 <footer class="site">
   <div class="container cols">
@@ -742,7 +805,7 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/data.js?v=110"></script>
-<script src="assets/js/main.js?v=110"></script>
+<script src="assets/js/data.js?v=111"></script>
+<script src="assets/js/main.js?v=111"></script>
 </body>
 </html>

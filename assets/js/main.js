@@ -138,6 +138,7 @@ function renderAll() {
   renderKpis('kpi-roi', D.kpiRoi);
   renderKpis('kpi-capacity', D.kpiCapacity);
   renderKpis('kpi-urmia', D.kpiUrmia);
+  renderKpis('kpi-waste-files', D.kpiWasteFiles);
 
   /* --- Tables --- */
   renderTable('tbl-crops', D.tblCrops);
@@ -160,6 +161,7 @@ function renderAll() {
   renderTable('tbl-verdicts', D.tblVerdicts);
   renderTable('tbl-urmia-story', D.tblUrmiaStory);
   renderTable('tbl-solar-vs-apple', D.tblSolarVsApple);
+  renderTable('tbl-waste-files', D.tblWasteFiles);
 
   document.getElementById('capacity-phases').innerHTML = D.capacityPhases.map((p) => `
     <div class="phase p2">
@@ -901,11 +903,44 @@ function buildCharts(D) {
 }
 
 /* ============================================================
+   ROUTER — ناوبری درختی (یک سکشن در هر لحظه)
+   ============================================================ */
+function showSection(id) {
+  const ids = [...document.querySelectorAll('.page-section')].map((s) => s.id);
+  if (!ids.includes(id)) id = 'dashboard';
+  document.querySelectorAll('.page-section').forEach((s) => { s.style.display = (s.id === id ? '' : 'none'); });
+  document.querySelectorAll('.tree a').forEach((a) => a.classList.toggle('active', a.dataset.sec === id));
+  const link = document.querySelector(`.tree a[data-sec="${id}"]`);
+  if (link) {
+    const det = link.closest('details');
+    if (det) det.open = true;
+    det && det.classList.add('was-open');
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (location.hash !== '#/' + id) history.replaceState(null, '', '#/' + id);
+  setTimeout(() => Object.values(Chart.instances).forEach((c) => c.resize()), 60);
+  document.body.classList.remove('sidebar-open');
+}
+
+function initRouter() {
+  document.querySelectorAll('.tree a, a.home-link').forEach((a) =>
+    a.addEventListener('click', (e) => { e.preventDefault(); showSection(a.dataset.sec); }));
+  const mb = document.getElementById('menu-btn');
+  if (mb) mb.addEventListener('click', () => document.body.classList.toggle('sidebar-open'));
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.replace('#/', '');
+    if (id) showSection(id);
+  });
+  showSection(location.hash.replace('#/', '') || 'dashboard');
+}
+
+/* ============================================================
    BOOT
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
   renderAll();
   initTheme();
+  initRouter();
 
   /* filter listeners — یک‌بار */
   const qEl = document.getElementById('flt-models');
@@ -914,14 +949,4 @@ document.addEventListener('DOMContentLoaded', () => {
   if (tierEl) tierEl.addEventListener('change', applyWorldFilter);
   const provEl = document.getElementById('flt-prov');
   if (provEl) provEl.addEventListener('input', applyProvFilter);
-
-  /* nav active state — یک‌بار */
-  const links = document.querySelectorAll('nav.links a');
-  const secs = [...links].map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY + 120;
-    let idx = 0;
-    secs.forEach((s, i) => { if (s && s.offsetTop <= y) idx = i; });
-    links.forEach((a, i) => a.classList.toggle('active', i === idx));
-  }, { passive: true });
 });

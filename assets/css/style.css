@@ -294,6 +294,46 @@ footer.site .cols { display: flex; gap: 30px; flex-wrap: wrap; justify-content: 
   border-radius: 12px; padding: 9px 12px; font-family: inherit; font-size: 13.5px;
 }
 
+/* ---------- Shell layout (tree navigation) ---------- */
+.shell { display: flex; max-width: 1600px; margin: 0 auto; align-items: stretch; }
+.sidebar {
+  width: 262px; flex-shrink: 0; position: sticky; top: 58px;
+  height: calc(100vh - 58px); overflow-y: auto;
+  border-inline-end: 1px solid var(--line);
+  background: var(--bg-2);
+  padding: 14px 12px;
+}
+.page { flex: 1; min-width: 0; }
+.tree a {
+  display: block; padding: 7px 12px; border-radius: 10px; color: var(--muted);
+  font-size: 13.5px; font-weight: 600; margin: 1px 0;
+}
+.tree a:hover { background: var(--panel-3); color: var(--text); text-decoration: none; }
+.tree a.active { background: linear-gradient(135deg, var(--blue), var(--teal)); color: #062033; }
+[data-theme="light"] .tree a.active { color: #fff; }
+.tree summary {
+  padding: 8px 12px; border-radius: 10px; cursor: pointer; color: var(--text);
+  font-weight: 700; font-size: 13.5px; list-style: none; user-select: none;
+}
+.tree summary::-webkit-details-marker { display: none; }
+.tree summary::before { content: '◂ '; opacity: .55; }
+.tree details[open] summary::before { content: '▾ '; }
+.tree summary:hover { background: var(--panel-3); }
+.tree details { margin: 2px 0; }
+.tree .t-root { font-weight: 800; color: var(--text) !important; margin-bottom: 6px; }
+.tree a.t-root.active { background: linear-gradient(135deg, var(--blue), var(--teal)); color: #062033; }
+#menu-btn { display: none; }
+@media (max-width: 1080px) {
+  #menu-btn { display: inline-flex; }
+  .sidebar {
+    position: fixed; top: 0; bottom: 0; right: 0; z-index: 100;
+    width: 280px; transform: translateX(100%); transition: transform .3s ease;
+    height: 100vh; border-inline-start: 1px solid var(--line); border-inline-end: 0;
+  }
+  .sidebar.open { transform: none; }
+  .shell { display: block; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 720px) {
   nav.links { margin-inline-start: 0; }
