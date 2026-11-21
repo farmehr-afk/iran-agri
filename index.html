@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ایران · کشاورزی، آب و آینده گلخانه‌ای | داشبورد تحلیلی</title>
+  <meta name="description" content="آنالیز جامع کشاورزی ایران، سطوح زیر کشت استان‌ها، کشت گلخانه‌ای، مدل‌های جهانی و نقشه راه کاهش ۳۰ تا ۵۰ میلیارد مترمکعبی مصرف آب کشاورزی" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+</head>
+<body>
+
+<header class="site">
+  <div class="container nav">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>ایران · آب و گلخانه <small>داشبورد تحلیلی ۱۴۰۴</small></span>
+    </div>
+    <nav class="links">
+      <a href="#dashboard" class="active">داشبورد</a>
+      <a href="#iran-agri">کشاورزی ایران</a>
+      <a href="#greenhouse-iran">گلخانه در ایران</a>
+      <a href="#world">تجربه جهانی</a>
+      <a href="#plan">نقشه راه آب</a>
+      <a href="#investment">سرمایه‌گذاری</a>
+      <a href="#models-iran">مدل پیشنهادی</a>
+      <a href="#sources">منابع</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO + KPI ================= -->
+<div class="container" id="dashboard">
+  <div class="hero">
+    <h1>کشاورزی ایران روی <span class="hl">لبه آبی</span> — و راه خروج <span class="hl">گلخانه‌ای</span></h1>
+    <p class="sub">
+      این داشبورد، تصویر کامل کشاورزی ایران است: سطوح زیر کشت استان‌ها، مصرف آب، وضعیت گلخانه‌ها،
+      درس‌های بزرگ‌ترین پروژه‌های جهان و یک <b>نقشه راه فاز‌بندی‌شده</b> برای کاهش
+      <b>۳۰ تا ۵۰ میلیارد مترمکعب</b> مصرف آب کشاورزی با محوریت کشت گلخانه‌ای و بازچرخانی آب.
+    </p>
+    <div class="warn">
+      ⚠️ <b>شفافیت داده:</b> آمار رسمی ایران گاهی منابع متعدد با اعداد متفاوت دارد. همه ارقام این سایت
+      «بهترین برآورد مستند» است و منبع و سال هر عدد ذکر شده؛ برآوردها صریحاً «برآورد» علامت خورده‌اند.
+    </div>
+  </div>
+  <div class="kpis" id="kpi-grid"><!-- JS --></div>
+</div>
+
+<!-- ================= IRAN AGRICULTURE ================= -->
+<section class="block" id="iran-agri">
+  <div class="container">
+    <h2><span class="ico">🌾</span> کشاورزی ایران — زمین، آب، محصول</h2>
+    <p class="lead">سطوح زیر کشت به تفکیک استان، ترکیب آبی/دیم، پای آب محصولات کلیدی و شبکه آبیاری تحت‌فشار.</p>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>سطح زیر کشت به تفکیک استان (هکتار)</h3>
+        <p class="hint">۱۰+ استان نخست؛ منبع: وزارت جهاد کشاورزی / آمارنامه کشاورزی</p>
+        <div class="chart-wrap tall"><canvas id="ch-provinces"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>آبی vs دیم و ترکیب مصرف آب</h3>
+        <p class="hint">سهم کشاورزی از آب کشور و تقسیم سطح آبی/دیم</p>
+        <div class="chart-wrap"><canvas id="ch-water-split"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>پایِ آب محصولات کلیدی ایران</h3>
+      <p class="hint">نیاز آب خالص هر محصول و سطح زیر کشت — مبنا برای اولویت‌گذاری اصلاح الگوی کشت</p>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-crops"><!-- JS --></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GREENHOUSE IRAN ================= -->
+<section class="block" id="greenhouse-iran">
+  <div class="container">
+    <h2><span class="ico">🏠</span> کشت گلخانه‌ای در ایران</h2>
+    <p class="lead">روند رشد، توزیع استانی، ترکیب محصول، هزینه ساخت و انواع مدل‌های رایج داخل کشور.</p>
+
+    <div class="kpis" id="kpi-gh-iran"><!-- JS --></div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>روند رشد سطح گلخانه‌ای (هکتار)</h3>
+        <p class="hint">از میانه دهه ۹۰ تا امروز + هدف سند توسعه</p>
+        <div class="chart-wrap"><canvas id="ch-gh-growth"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>توزیع استانی گلخانه‌ها</h3>
+        <p class="hint">استان‌های برتر برحسب هکتار</p>
+        <div class="chart-wrap"><canvas id="ch-gh-provinces"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>ترکیب محصولات گلخانه‌ای</h3>
+        <p class="hint">سهم خیار، گوجه، فلفل، گل و گیاه…</p>
+        <div class="chart-wrap short"><canvas id="ch-gh-crops"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>هزینه ساخت هر مترمربع (میلیون تومان)</h3>
+        <p class="hint">سنتی پلاستیک ← مدرن هیدروپونیک ← هوشمند (برآورد ۱۴۰۳–۱۴۰۴)</p>
+        <div class="chart-wrap short"><canvas id="ch-gh-cost"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>مدل‌های کشت گلخانه‌ای رایج و ممکن در ایران</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-gh-models-iran"><!-- JS --></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORLD ================= -->
+<section class="block" id="world">
+  <div class="container">
+    <h2><span class="ico">🌍</span> تجربه جهانی — بزرگ‌ترین‌ها و بهترین‌ها</h2>
+    <p class="lead">از «دریای پلاستیک» آلمریای اسپانیا تا گلخانه‌های ونلو هلند و پروژه‌های بیابانی خلیج فارس — الگوهایی که ایران باید از آن‌ها کپی‌برداری کند.</p>
+
+    <div class="kpis" id="kpi-world"><!-- JS --></div>
+
+    <div class="card">
+      <h3>بزرگ‌ترین خوشه‌های گلخانه‌ای جهان (هکتار — مقیاس لگاریتمی)</h3>
+      <div class="chart-wrap"><canvas id="ch-world-clusters"></canvas></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>مدل‌های فناوری گلخانه‌ای جهان — هزینه، بازده، آب</h3>
+      <div class="controls">
+        <input type="search" id="flt-models" placeholder="جستجو در مدل‌ها…" />
+        <select id="flt-tier">
+          <option value="all">همه سطوح فناوری</option>
+          <option value="low">کم‌فناوری</option>
+          <option value="mid">میانه</option>
+          <option value="high">پیشرفته</option>
+          <option value="alt">فناوری‌های جایگزین</option>
+        </select>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-world-models"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>پروژه‌های شاخص جهان — درشت‌ترین‌ها</h3>
+        <div class="tbl-wrap">
+          <table class="tbl" id="tbl-flagship-mega"><!-- JS --></table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>ریزترین‌ها و درس‌های شکست</h3>
+        <div class="tbl-wrap">
+          <table class="tbl" id="tbl-flagship-micro"><!-- JS --></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout green" style="margin-top:16px">
+      <b>جمع‌بندی جهانی ۲۰۲۳–۲۰۲۶:</b> کشت عمودی پرنور (PFAL) با برق گران ورشکست کرد (Bowery، Infarm، AeroFarms-retrench، Jones Food).
+      بازماندگان سه ویژگی مشترک داشتند: <b>برق/گرمایی ارزان</b> (خورشیدی خاورمیانه، ژئوترمال ترکیه)، <b>خریدار تضمینی B2B</b> (هواپیمایی امارات، Mastronardi)
+      و <b>محصول حاشیه‌ساز</b> (توت‌فرنگی Plenty). برای ایران: <b>ونلو/نیمه‌بسته با آب بازچرخانی + خورشیدی</b> مسیر اثبات‌شده است، نه برج‌های عمودی شهری.
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section class="block" id="plan">
+  <div class="container">
+    <h2><span class="ico">🗺️</span> نقشه راه کاهش ۳۰–۵۰ میلیارد مترمکعب آب کشاورزی</h2>
+    <p class="lead">سه سناریو، سه فاز ۵‌ساله، سهم هر استان و ابزار هر فاز — با اهرم‌های صرفه‌جویی و جایگزینی.</p>
+
+    <div class="scenarios" id="scen-grid"><!-- JS --></div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>سهم اهرم‌ها در سناریوی ۴۰ میلیارد مترمکعب</h3>
+        <div class="chart-wrap"><canvas id="ch-levers"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>کاهش آب به تفکیک گروه استان‌ها (سناریوی اصلی)</h3>
+        <div class="chart-wrap"><canvas id="ch-prov-reduction"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>فاز‌بندی ۱۵ ساله (۱۴۰۴–۱۴۲۰)</h3>
+      <div class="phases" id="phases-list"><!-- JS --></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>دستور کار استانی — چند و کجا و چقدر؟</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-prov-plan"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout red">
+      <b>هشدار اثر جهش (Jevons/rebound):</b> تجربه جهانی و مطالعات ایران نشان می‌دهد آبیاری قطره‌ای «صرفه‌جویی روی کاغذ» اگر با
+      <b>سقف برداشت آب‌های زیرزمینی</b>، <b>کنتور هوشمند</b> و <b>خرید/استراحت زمین</b> همراه نشود، معمولاً به گسترش سطح کشت و مصرف بیشتر منجر می‌شود.
+      هر اهرم این نقشه راه با یک «سخت‌گیرانه آب» جفت شده است.
+    </div>
+  </div>
+</section>
+
+<!-- ================= INVESTMENT ================= -->
+<section class="block" id="investment">
+  <div class="container">
+    <h2><span class="ico">💰</span> سرمایه‌گذاری لازم</h2>
+    <p class="lead">برآورد کل سرمایه هر سناریو، هزینه هر مترمکعب آب صرفه‌جویی‌شده و ساختار تأمین مالی.</p>
+
+    <div class="kpis" id="kpi-invest"><!-- JS --></div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>سرمایه هر اهرم (میلیارد دلار — سناریوی اصلی)</h3>
+        <div class="chart-wrap"><canvas id="ch-invest-breakdown"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>هزینه هر مترمکعب آب صرفه‌جویی‌شده (دلار)</h3>
+        <div class="chart-wrap"><canvas id="ch-cost-per-m3"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>ساختار تأمین مالی</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-financing"><!-- JS --></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODELS FOR IRAN ================= -->
+<section class="block" id="models-iran">
+  <div class="container">
+    <h2><span class="ico">🧭</span> مدل پیشنهادی برای ایران</h2>
+    <p class="lead">ترکیب الگوی هلندی (کیفیت+بازچرخانی)، آلمریای اسپانیا (هزینه کم+تعاونی)، ترکیه (صادرات+ژئوترمال) و خاورمیانه (خورشیدی+آب) — بومی‌شده برای استان‌های ایران.</p>
+    <div class="grid g3" id="model-cards"><!-- JS --></div>
+    <div class="card" style="margin-top:16px">
+      <h3>کدام مدل برای کدام استان؟</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-model-fit"><!-- JS --></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section class="block" id="sources">
+  <div class="container">
+    <h2><span class="ico">📚</span> منابع</h2>
+    <p class="lead">نهاد‌ها و مطالعات پشتوانه ارقام این داشبورد.</p>
+    <ul class="src-list" id="src-list"><!-- JS --></ul>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container cols">
+    <div>
+      <b>ایران · آب و گلخانه</b> — داشبورد تحلیلی کشاورزی، آب و کشت گلخانه‌ای<br />
+      ساخته‌شده با ❤️ · داده‌ها: وزارت جهاد کشاورزی، FAO، World Bank، Wageningen، مطالعات ۲۰۱۹–۲۰۲۶
+    </div>
+    <div>
+      <a href="https://github.com/farmehr-afk" target="_blank" rel="noopener">GitHub: farmehr-afk</a><br />
+      <span id="build-date"></span>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/chart.umd.js?v=447"></script>
+<script src="assets/js/data.js?v=101"></script>
+<script src="assets/js/main.js?v=101"></script>
+</body>
+</html>
