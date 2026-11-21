@@ -8,3 +8,9 @@ Thumbs.db
 
 # Temp
 *.log
+
+# پروژه‌های دیگر که در همین پوشه کار می‌شوند (از ریپو جدا هستند)
+lab-dash/
+.tmp-wedent/
+*.db
+*.sqlite
