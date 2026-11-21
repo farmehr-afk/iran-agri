@@ -136,6 +136,7 @@ function renderAll() {
   renderKpis('kpi-global-farm', D.kpiGlobalFarm);
   renderKpis('kpi-census', D.kpiCensus);
   renderKpis('kpi-roi', D.kpiRoi);
+  renderKpis('kpi-capacity', D.kpiCapacity);
 
   /* --- Tables --- */
   renderTable('tbl-crops', D.tblCrops);
@@ -154,6 +155,18 @@ function renderAll() {
   renderTable('tbl-census-iran', D.tblCensusIran);
   renderTable('tbl-tech-iran', D.tblTechIran);
   renderTable('tbl-roi-assumptions', D.tblRoiAssumptions);
+  renderTable('tbl-crop-portfolio', D.tblCropPortfolio);
+  renderTable('tbl-verdicts', D.tblVerdicts);
+
+  document.getElementById('capacity-phases').innerHTML = D.capacityPhases.map((p) => `
+    <div class="phase p2">
+      <div class="ph-head">
+        <span class="badge">${p.badge}</span>
+        <span class="ph-title">${p.title}</span>
+        <span class="ph-meta"><span>⏱ ${p.years}</span><span>💧 ${p.water}</span><span>💵 ${p.capex}</span></span>
+      </div>
+      <ul>${p.items.map((i) => `<li>${i}</li>`).join('')}</ul>
+    </div>`).join('');
 
   /* --- yearly table --- */
   renderTable('tbl-yearly', {
@@ -773,6 +786,41 @@ function buildCharts(D) {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 2)}×` } } },
       scales: { x: { beginAtZero: true, title: { display: true, text: 'B/C ratio' }, ticks: { callback: (v) => fmt(v, 1) } } },
+    },
+  });
+
+  /* 29 — ecological capacity zones */
+  const EC = D.ecoCapacity;
+  new Chart(document.getElementById('ch-eco-capacity'), {
+    type: 'bar',
+    data: {
+      labels: EC.map((z) => z.n),
+      datasets: [{
+        label: 'هزار هکتار', data: EC.map((z) => z.v),
+        backgroundColor: EC.map((z, i) => (i === EC.length - 1 ? col('#4ade80') : z.c)), borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x)} هزار هکتار` } } },
+      scales: { x: { beginAtZero: true, title: { display: true, text: 'هزار هکتار (سقف)' } } },
+    },
+  });
+
+  /* 30 — jobs per hectare */
+  new Chart(document.getElementById('ch-jobs-ha'), {
+    type: 'bar',
+    data: {
+      labels: D.jobsPerHa.map((j) => j.n),
+      datasets: [{
+        label: 'نفر در هکتار', data: D.jobsPerHa.map((j) => j.v),
+        backgroundColor: D.jobsPerHa.map((j) => j.c), borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 2)} نفر/هکتار` } } },
+      scales: { x: { type: 'logarithmic', title: { display: true, text: 'نفر/هکتار (لگاریتمی)' } } },
     },
   });
 }

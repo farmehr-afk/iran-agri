@@ -38,6 +38,7 @@
       <a href="#plan">نقشه راه آب</a>
       <a href="#investment">سرمایه‌گذاری</a>
       <a href="#roi">مدل مالی ROI</a>
+      <a href="#capacity">۴۰۰ هزار هکتار؟</a>
       <a href="#yearly">پلن سال‌به‌سال</a>
       <a href="#prov-crops">نقشه کشت استانی</a>
       <a href="#exports">صادرات و همسایه‌ها</a>
@@ -301,6 +302,59 @@
       <b>مهم‌ترین فرضِ بحث‌برانگیز:</b> ارزش آب. این مدل آب صرفه‌جویی‌شده را فقط با «حاشیه بهره‌وری کشاورزی» (~$۰٫۰۵–۰٫۰۸/m³) قیمت‌گذاری کرده —
       محافظه‌کارانه. اگر ارزش «جایگزینی» (آب‌شیرین‌کن/انتقال $۱٫۵–۲٫۵/m³) ملاک شود، فایده‌ها تا ۳ برابر می‌شوند و سربه‌سر به ~۱۴۱۰ می‌رسد.
       برعکس، اگر صادرات به‌خاطر تحریم بانکی نصف شود، برنامه هنوز توجیه دارد (B/C ~۱٫۶) اما سربه‌سر به ~۱۴۱۷ می‌رود.
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPACITY 400K ================= -->
+<section class="block" id="capacity">
+  <div class="container">
+    <h2><span class="ico">🏗️</span> ۴۰۰ هزار هکتار گلخانه — شدنی است؟ سقف کجاست؟ چند شغل؟</h2>
+    <p class="lead">
+      سؤال سه‌جزئی: (۱) شدنی بودن، (۲) سقف اکولوژیک ایران، (۳) سبد محصول و اشتغال.
+      پاسخ کوتاه: <b>۴۰۰ هزار ha شدنی است ولی به‌عنوان چشم‌انداز ~۱۴۴۱ با ~$۷۰–۱۰۰B</b>؛
+      سقف اکولوژیک ایران <b>~۴۰۰–۴۵۰ هزار ha</b> است (۱ میلیون: نه)؛ و اشتغال مستقیم <b>~۳–۵ میلیون</b> — تا ۳۰–۴۵ برابر کشت باز.
+    </p>
+
+    <div class="kpis" id="kpi-capacity"><!-- JS --></div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>سقف اکولوژیک-فنی به تفکیک زون (هزار هکتار)</h3>
+        <p class="hint">تحلیل زون‌ها بر پایه آب + اقلیم + انرژی + بازار — جمع ~۴۰۰</p>
+        <div class="chart-wrap"><canvas id="ch-eco-capacity"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>اشتغال به‌ازای هر هکتار گلخانه (نفر/ha)</h3>
+        <p class="hint">Stemmler 2023 (World Development): ۱۳ نفر/ha در کشورهای در حال توسعه · هلند اتوماتیک فقط ۲</p>
+        <div class="chart-wrap"><canvas id="ch-jobs-ha"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>سبد محصول بهینه — بیشترین بهره‌مندی اقتصادی و بازار</h3>
+      <p class="hint">رتبه‌بندی بر اساس ارزش/kg × جذب بازار × سرعت بازگشت × اشتغال</p>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-crop-portfolio"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>رأی نهایی شدنی بودن — از ۱۰۰ هزار تا ۱ میلیون</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-verdicts"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>استراتژی ۵ گامی تا ۴۰۰ هزار هکتار</h3>
+      <div class="phases" id="capacity-phases"><!-- JS --></div>
+    </div>
+
+    <div class="callout green">
+      <b>جمع‌بندی:</b> زمین مسئله نیست (۴۰۰k ha فقط ~۳٪ اراضی آبی است) — <b>سرمایه ($۷۰–۱۰۰B)، برق همراه (خورشیدی ~۱۵–۲۰ GW) و بازار تضمینی</b> مسئله‌اند.
+      سقف اکولوژیک ایران ~۴۰۰–۴۵۰ هزار ha است؛ <b>۱ میلیون هکتار فانتزی است</b> چون آب (~۱۰ bcm)، برق (۳۰+ GW) و بازار (~$۴۰B صادرات لازم) وجود ندارد.
+      مسیر: از ۲۸k امروز → ۱۰۰k تا ۱۴۱۳ → ۲۰۰k تا ۱۴۲۰ → ۴۰۰k تا ~۱۴۴۱ با بازتولید خصوصی.
     </div>
   </div>
 </section>
@@ -607,7 +661,7 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/data.js?v=107"></script>
-<script src="assets/js/main.js?v=107"></script>
+<script src="assets/js/data.js?v=108"></script>
+<script src="assets/js/main.js?v=108"></script>
 </body>
 </html>
