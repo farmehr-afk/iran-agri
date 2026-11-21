@@ -696,7 +696,7 @@ function buildCharts(D) {
     { n: 'هلند/آلمان/آمریکا/کره', v: 99, c: col('#a78bfa') },
     { n: 'ترکیه', v: 96, c: col('#facc15') },
     { n: 'چین (روستایی)', v: 95, c: col('#f87171') },
-    { n: '<b>ایران — کشاورزان (برآورد)</b>', v: 80, c: col('#4ade80') },
+    { n: '<b>ایران — کشاورزان (سرشماری)</b>', v: 77, c: col('#4ade80') },
   ];
   new Chart(document.getElementById('ch-literacy'), {
     type: 'bar',
