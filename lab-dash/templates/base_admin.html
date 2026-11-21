@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>لابراتوار دش</title>
+
+    <style>
+        .sidenav {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            background-color: #00bdc9;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+        }
+
+        #content {
+            background-color: #F9F9FA;
+        }
+
+        .sidenav .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+        }
+
+        @media screen and (max-height: 450px) {
+            .sidenav {
+                padding-top: 15px;
+            }
+
+            .sidenav a {
+                font-size: 18px;
+            }
+        }
+
+        .border-1 { border-width: 1px !important }
+        .border-2 { border-width: 2px !important }
+        .border-3 { border-width: 3px !important }
+        .border-4 { border-width: 4px !important }
+        .border-5 { border-width: 5px !important }
+
+        #user-table_length,
+        #user-table_info,
+        #user-table_paginate,
+        #user-table_filter {
+            display: none;
+        }
+
+        .sort-table-icon {
+            float: left;
+            font-size: 17px !important;
+            color: gray;
+        }
+
+        #parent_section {
+            display: flex;
+        }
+
+        #section {
+            word-wrap: break-word;
+            display: inline;
+            white-space: initial;
+            height: 4em;
+            width: 8em;
+            border: solid 1px #000000;
+            padding: 2px;
+            direction: ltr;
+        }
+
+        @media only screen and (min-width: 601px) {
+            .hide-on-max-screen {
+                display: none !important;
+            }
+        }
+
+        @media only screen and (max-width: 601px) {
+            #top-menu {
+                padding-top: 30px !important;
+            }
+        }
+    </style>
+    <!--semantic css files-->
+    <link rel="stylesheet" href="/static/admin-assets/semantic/semantic.rtl.min.css">
+    <link rel="stylesheet" href="/static/admin-assets/semantic/sidebar.min.css">
+
+    <link rel="stylesheet" href="/static/admin-assets/js/hicharts/code/css/highcharts.css">
+    <link rel="stylesheet" href="/static/admin-assets/js/time-picker/jquery.timepicker.min.css">
+    <link href="/static/admin-assets/datepicker/persian-datepicker/css/persian-datepicker.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/admin-assets/style/fonts.css">
+    <link rel="stylesheet" href="/static/admin-assets/style/main.css">
+
+    <link rel="stylesheet" href="/static/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/toast-src/jquery.toast.min.css">
+    <script src="/static/swal.js"></script>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="/static/cdn/select2.min.css" rel="stylesheet"/>
+    <style>
+        .ui.bottom.attached.active.tab.segment .ui.grid.one.column:not(.segment) {
+            display: none;
+        }
+
+        .ui.piled.segment:after,
+        .ui.piled.segment:before,
+        .ui.piled.segments:after,
+        .ui.piled.segments:before {
+            height: initial;
+        }
+
+        .segment {
+            overflow-x: initial;
+        }
+    </style>
+    <link href="/static/admin-assets/style/custom.css" rel="stylesheet">
+
+    <style>
+        #page-loader-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(3px);
+            opacity: 1;
+            transition: opacity .35s ease;
+        }
+
+        #page-loader-overlay.page-loader-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .page-loader-ring-wrap {
+            position: relative;
+            width: 110px;
+            height: 110px;
+        }
+
+        .page-loader-ring-wrap svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .page-loader-ring-bg {
+            fill: none;
+            stroke: #eef2f3;
+            stroke-width: 6;
+        }
+
+        .page-loader-ring-fg {
+            fill: none;
+            stroke: #00bdc9;
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-dasharray: 314.159;
+            stroke-dashoffset: 314.159;
+            transition: stroke-dashoffset .18s ease;
+        }
+
+        .page-loader-percent {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: inherit;
+            font-size: 22px;
+            font-weight: 700;
+            color: #00838a;
+            direction: ltr;
+        }
+
+        .page-loader-label {
+            margin-top: 18px;
+            font-size: 14px;
+            color: #7a8a8c;
+            letter-spacing: .3px;
+        }
+
+        .page-loader-bar-track {
+            margin-top: 16px;
+            width: 180px;
+            height: 4px;
+            border-radius: 4px;
+            background: #eef2f3;
+            overflow: hidden;
+        }
+
+        .page-loader-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #00bdc9, #00e0b8);
+            transition: width .18s ease;
+        }
+    </style>
+</head>
+
+<body dir="rtl">
+
+<div id="page-loader-overlay">
+    <div class="page-loader-ring-wrap">
+        <svg viewBox="0 0 110 110">
+            <circle class="page-loader-ring-bg" cx="55" cy="55" r="50"></circle>
+            <circle id="page-loader-ring-fg" class="page-loader-ring-fg" cx="55" cy="55" r="50"></circle>
+        </svg>
+        <div class="page-loader-percent"><span id="page-loader-percent-text">0</span>%</div>
+    </div>
+    <div class="page-loader-label">در حال بارگذاری صفحه...</div>
+    <div class="page-loader-bar-track">
+        <div id="page-loader-bar-fill" class="page-loader-bar-fill"></div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var overlay = document.getElementById('page-loader-overlay');
+        var ring = document.getElementById('page-loader-ring-fg');
+        var percentText = document.getElementById('page-loader-percent-text');
+        var barFill = document.getElementById('page-loader-bar-fill');
+        var CIRCUMFERENCE = 314.159;
+        var current = 0;
+        var timer = null;
+        var finished = false;
+
+        function render(p) {
+            current = p;
+            var offset = CIRCUMFERENCE - (CIRCUMFERENCE * p / 100);
+            ring.style.strokeDashoffset = offset;
+            percentText.textContent = Math.round(p);
+            barFill.style.width = p + '%';
+        }
+
+        function tick() {
+            if (finished) return;
+            var remaining = 90 - current;
+            var step = Math.max(remaining * 0.06, 0.3);
+            if (current < 90) {
+                render(Math.min(current + step, 90));
+            }
+            timer = setTimeout(tick, 120);
+        }
+
+        function complete() {
+            finished = true;
+            if (timer) clearTimeout(timer);
+            render(100);
+            setTimeout(function () {
+                overlay.classList.add('page-loader-hidden');
+                setTimeout(function () {
+                    overlay.style.display = 'none';
+                }, 400);
+                try { sessionStorage.removeItem('pageLoaderActive'); } catch (e) {}
+            }, 250);
+        }
+
+        render(8);
+        tick();
+
+        if (document.readyState === 'complete') {
+            complete();
+        } else {
+            window.addEventListener('load', complete);
+        }
+
+        window.addEventListener('pageshow', function (e) {
+            if (e.persisted) {
+                overlay.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('click', function (e) {
+            var link = e.target.closest('a[href]');
+            if (!link) return;
+
+            var href = link.getAttribute('href');
+            if (!href || href === '#' || href.indexOf('javascript:') === 0) return;
+            if (link.target === '_blank') return;
+            if (link.hasAttribute('download')) return;
+            if (link.classList.contains('deny-permission-btn')) return;
+            if (e.defaultPrevented) return;
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+
+            try { sessionStorage.setItem('pageLoaderActive', '1'); } catch (err) {}
+            overlay.style.display = 'flex';
+            overlay.classList.remove('page-loader-hidden');
+            finished = false;
+            render(8);
+            if (timer) clearTimeout(timer);
+            tick();
+        }, true);
+    })();
+</script>
+<div id="mySidenav" class="sidenav" style="z-index:999">
+    <a href="javascript:void(0)" class="closebtn text-dark p-2" onclick="closeNav()">
+        <i class=" ui close icon text-dark mt-3" style="font-size: 20px"></i>
+    </a>
+
+    <style>
+        /* ===== پنل یادآوری ===== */
+        #reminder-panel {
+            position: fixed;
+            bottom: 0;
+            right: 16px;
+            width: 240px;
+            z-index: 1050;
+            font-family: 'IRANSans-web', Tahoma, sans-serif;
+            direction: rtl;
+        }
+
+        #reminder-toggle {
+            background: linear-gradient(135deg, #0a3d3a, #1abc9c);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px 12px 0 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 -4px 14px rgba(26,188,156,.25);
+            user-select: none;
+            transition: background .15s;
+        }
+
+        #reminder-toggle:hover { background: linear-gradient(135deg, #0d4541, #16a085); }
+
+        .reminder-toggle-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .reminder-bell {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .reminder-bell i { font-size: 16px; }
+
+        .reminder-bell-badge {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            width: 14px;
+            height: 14px;
+            background: #e64545;
+            border-radius: 50%;
+            font-size: 9px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #reminder-chevron {
+            font-size: 13px;
+            transition: transform .25s;
+        }
+
+        #reminder-panel.open #reminder-chevron {
+            transform: rotate(180deg);
+        }
+
+        #reminder-body {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-bottom: none;
+            border-radius: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .3s ease, opacity .25s ease;
+            opacity: 0;
+            box-shadow: -4px -4px 18px rgba(0,0,0,.08);
+        }
+
+        #reminder-panel.open #reminder-body {
+            max-height: 480px;
+            opacity: 1;
+        }
+
+        .reminder-item {
+            display: flex;
+            align-items: center;
+            padding: 9px 14px;
+            text-decoration: none;
+            color: #374151;
+            font-size: 12px;
+            font-weight: 600;
+            border-bottom: 1px solid #f3f4f6;
+            transition: background .12s;
+            gap: 8px;
+        }
+
+        .reminder-item:hover { background: #f0faf7; text-decoration: none; color: #1f2937; }
+        .reminder-item.active { background: #e3f8f3; color: #0d4541; }
+
+        .reminder-item-text { flex: 1; }
+
+        .reminder-badge {
+            min-width: 24px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Tahoma, sans-serif;
+            flex-shrink: 0;
+        }
+
+        .badge-green  { background: #e7f8ec; color: #1d8a4d; }
+        .badge-yellow { background: #fef3e2; color: #b8720a; }
+        .badge-red    { background: #fdecec; color: #c0392b; }
+        .badge-blue   { background: #e8f1fd; color: #2f6fd1; }
+        .badge-gray   { background: #f3f4f6; color: #6b7280; }
+
+        .reminder-header {
+            padding: 10px 14px 6px;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #9ca3af;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+    </style>
+
+    <div id="reminder-panel">
+        <div id="reminder-body">
+            <div class="reminder-header">یادآوری‌ها</div>
+
+            <a href="/admin/accounting/letters-received" class="reminder-item ">
+                <span class="reminder-item-text">پیام جدید دریافتی</span>
+                <span class="reminder-badge badge-blue">{{ unread_count }}</span>
+            </a>
+
+            <a href="/admin/accounting/letter-not-confirm" class="reminder-item ">
+                <span class="reminder-item-text">پیام های تایید نشده</span>
+                <span class="reminder-badge badge-yellow">{{ pending_confirm_count }}</span>
+            </a>
+
+            <a href="/admin/accounting/letters-sender" class="reminder-item ">
+                <span class="reminder-item-text">پیام های ارسال شده</span>
+                <span class="reminder-badge badge-gray">{{ sent_count }}</span>
+            </a>
+        </div>
+
+        <div id="reminder-toggle" onclick="toggleReminder()">
+            <div class="reminder-toggle-left">
+                <div class="reminder-bell">
+                    <i class="fa fa-bell"></i>
+                    {% if notif_count > 0 %}<span class="reminder-bell-badge">!</span>{% endif %}
+                </div>
+                یادآوری‌ها
+            </div>
+            <i class="fa fa-chevron-up" id="reminder-chevron"></i>
+        </div>
+    </div>
+
+    <script>
+        function toggleReminder() {
+            var panel = document.getElementById('reminder-panel');
+            panel.classList.toggle('open');
+            localStorage.setItem('reminder_open', panel.classList.contains('open') ? '1' : '0');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            if (localStorage.getItem('reminder_open') === '1') {
+                document.getElementById('reminder-panel').classList.add('open');
+            }
+        });
+    </script>
+
+    <div id="sidebar" class="hide-on-max-screen">
+        {% include '_sidebar.html' %}
+    </div>
+</div>
+
+<div id="main-content">
+    <div class="ui grid stackable">
+        <div id="sidebar" class="hide-on-med">
+            {% include '_sidebar.html' %}
+        </div>
+        <div id="content" class="" style="min-height:1200px;">
+
+            <div id="top-menu" class="ui pt-2 pb-2 bg-silver- m-0">
+                <div class="ui n-row ">
+                    <div class="column n-col-2 ">
+                        <button class="ui mt-2 inverted violet icon button hide-on-top" onclick="openNav()">
+                            <i class="sidebar icon"></i>
+                        </button>
+                    </div>
+
+                    <div class="column n-col-10">
+                        <div class="ui horizontal list right floated">
+
+                            <div class="item">
+                                <div class="content position-relative">
+                                    <a href="javascript:void(0)" class="deny-permission-btn" title=" درخواست کالای تایید نشده">
+                                        <i class="boxes icon"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="item">
+                                <div class="content position-relative">
+                                    <a href="/admin/accounting/letter-not-confirm" title="پیام های تایید نشده">
+                                        <i class="calendar times icon"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="item">
+                                <div class="content position-relative">
+                                    <a href="/admin/accounting/letter-not-confirm" title="پیام های تایید نشده">
+                                        <i class="  icon archive"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="item">
+                                <div class="content position-relative">
+                                    <a href="/admin/accounting/letters-received">
+                                        <i class="  envelope outline middle aligned icon"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="item">
+                                <div class="content position-relative">
+                                    <a class="message-number" href="/admin"><i class="dashboard icon"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="item">
+                                <div class="content position-relative">
+                                    <div onclick="subMenu('profile-sub-menu')" class="notification-count yekan">
+                                        <p>{{ notif_count }}</p>
+                                    </div>
+                                    <a onclick="subMenu('profile-sub-menu')" href="">
+                                        <i class=" bell outline icon"></i>
+                                    </a>
+                                    <div id="profile-sub-menu" class="sub-menu"
+                                         style="z-index:999 !important;position: relative">
+                                        <div class="ui very relaxed list">
+                                            <div class="item">
+                                                <i class="large envelope outline middle aligned icon"></i>
+                                                <div class="content">
+                                                    <a href="/admin/accounting/letters-received" class="iransans"
+                                                       style="font-size:13px">
+                                                        <span style="color:red">{{ unread_count }}</span>
+                                                        پیام جدید دریافتی دارید.
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="item">
+                                                <i class="large edit outline middle aligned icon"></i>
+                                                <div class="content">
+                                                    <a href="/admin/accounting/letter-not-confirm" class="iransans"
+                                                       style="font-size:13px">
+                                                        <span style="color:red">{{ pending_confirm_count }}</span>
+                                                        پیام تایید نشده دارید.
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--./list-->
+                                    </div>
+                                    <!--./sub-menu-->
+                                </div>
+                            </div>
+
+                            <div class="item ">
+                                <div class="content position-relative">
+                                    <div onclick="subMenu('conversation-menu')" class=" yekan">
+                                    </div>
+                                    <a onclick="subMenu('conversation-menu')" href="">
+                                        <i class="comments outline icon"></i>
+                                    </a>
+                                    <div id="conversation-menu" class="sub-menu"
+                                         style="z-index:999 !important;position: relative">
+                                        <div class="ui very relaxed list">
+                                        </div>
+                                        <!--./list-->
+                                    </div>
+                                    <!--./sub-menu-->
+                                </div>
+                            </div>
+
+                            <div class="item">
+                                <div class="content position-relative">
+                                    <a onclick="subMenu('profile-sub-menua')" href=""><i
+                                            class="user outline icon"></i></a>
+                                    <div id="profile-sub-menua" class="sub-menu">
+                                        <div class="ui very relaxed list">
+                                            <div class="item">
+                                                <img class="ui tiny circular image" alt="" src="/static/storage/images/setting/logo.png">
+                                                <div class="content">
+                                                    <a style="font-size: 147% !important;margin-bottom: 17px;"
+                                                       class="secondary-color iransans header">{{ cur_user.name if cur_user else '' }}</a>
+                                                    <div class="description secondary-color iransans">{{ cur_user.phone if cur_user else '' }}</div>
+                                                </div>
+                                            </div>
+                                            <div class="item">
+                                                <i class="large user middle aligned icon"></i>
+                                                <div class="content">
+                                                    <a class="secondary-color iransans deny-permission-btn">پروفایل کاربری</a>
+                                                </div>
+                                            </div>
+                                            <div class="item">
+                                                <i class="large pied piper alternate middle aligned icon"></i>
+                                                <div class="content">
+                                                    <a class="secondary-color iransans deny-permission-btn">فعالیت های من</a>
+                                                </div>
+                                            </div>
+                                            <div class="item">
+                                                <i class="large question piper alternate middle aligned icon"></i>
+                                                <div class="content">
+                                                    <a class="secondary-color iransans deny-permission-btn">راهنمایی</a>
+                                                </div>
+                                            </div>
+                                            <div class="ui divider"></div>
+                                            <div class="item">
+                                                <i class="large power off middle aligned icon"></i>
+                                                <div class="content">
+                                                    <a onclick="event.preventDefault();
+       document.getElementById('logout-form').submit();"
+                                                       class="secondary-color iransans">خروج</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--./list-->
+                                    </div>
+                                    <!--./sub-menu-->
+                                </div>
+                            </div>
+                            <div class="item">
+                                <button class="ui mt-0 button icon inverted brown"
+                                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                                        href=""><i class="power off icon"></i></button>
+                            </div>
+                        </div>
+                        <!--./horizontal list-->
+                    </div>
+                </div>
+                <!--./grid-->
+
+            </div>
+            <!--top-menu-->
+            <form id="logout-form" action="/logout" method="POST" style="display: none;">
+                <input type="hidden" name="_token" value="{{ csrf_token() }}"></form>
+
+            {% set ns = namespace(ok='', err='') %}
+            {% for cat, msg in get_flashed_messages(with_categories=true) %}
+                {% if cat == 'success' %}{% set ns.ok = ns.ok ~ msg %}{% else %}{% set ns.err = ns.err ~ msg %}{% endif %}
+            {% endfor %}
+            <div class="ui info message" id="message" style="display: {{ 'block' if ns.ok else 'none' }}">{{ ns.ok }}</div>
+            <div class="ui error message" id="error-message" style="display: {{ 'block' if ns.err else 'none' }}">{{ ns.err }}</div>
+
+            {% block content %}{% endblock %}
+
+            <div id="edit-dimmer" class="ui inverted dimmer">
+                <div class="ui medium text loader">درحال بارگذاری</div>
+            </div>
+            <div id="delete-dimmer" class="ui inverted dimmer">
+                <div class="ui medium text loader">درحال بارگذاری</div>
+            </div>
+
+            <div id="edit" class="ui modal">
+                <div class="ui inverted dimmer">
+                    <div class="ui medium text loader">درحال بارگذاری</div>
+                </div>
+                <div class="header">ویرایش</div>
+                <div id="edit-result" class="content"></div>
+                <div class="actions">
+                    <div class="ui cancel inverted green button yekan">انصراف</div>
+                    <div class="ui approve inverted blue button yekan">تایید</div>
+                </div>
+            </div>
+
+            <div id="modal-custom" class="ui modal">
+                <div class="ui inverted dimmer">
+                    <div class="ui medium text loader">درحال بارگذاری</div>
+                </div>
+                <div class="header">-</div>
+                <div id="modal-custom-result" class="content"></div>
+            </div>
+
+            <div dir="rtl" id="error-alert" class="ui modal">
+                <div class="header">خطایی رخ داده است</div>
+                <div id="error-result" class="content" style="color:red;font-size:14px"></div>
+                <div class="actions">
+                    <div class="ui cancel inverted green button yekan">بستن</div>
+                </div>
+            </div>
+
+            <div dir="rtl" id="delete" class="ui modal">
+                <div class="header">حذف</div>
+                <div id="delete-result" class="content">
+                    <h2 class="ui header red iransans">
+                        آیا از حذف مطمئن هستید ؟
+                    </h2>
+                </div>
+                <div class="actions">
+                    <div class="ui cancel inverted green button yekan">انصراف</div>
+                    <div class="ui approve inverted blue button yekan">تایید</div>
+                </div>
+            </div>
+
+            <div id="main-content-span"></div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/admin-assets/js/jquery-3.3.1.min.js"></script>
+<script src="/static/admin-assets/DataTables/jquery.dataTables.min.js"></script>
+<link href="/static/admin-assets/DataTables/jquery.dataTables.min.css" rel="stylesheet">
+<!--semantic script-->
+<script src="/static/admin-assets/semantic/semantic.min.js"></script>
+<script src="/static/admin-assets/semantic/sidebar.min.js"></script>
+
+<script src="/static/admin-assets/js/hicharts/code/js/highcharts.js"></script>
+<script src="/static/admin-assets/js/hicharts/code/highcharts-3d.js"></script>
+<script src="/static/admin-assets/js/hicharts/code/js/modules/exporting.js"></script>
+<script src="/static/admin-assets/js/time-picker/jquery.timepicker.min.js"></script>
+<script src="/static/admin-assets/js/count-up/countUp.min.js"></script>
+<script src="/static/admin-assets/js/printThis.js"></script>
+<script src="/static/admin-assets/js/admin.js"></script>
+<script src="/static/admin-assets/easy-number-separator.js"></script>
+<script src="/static/toast-src/jquery.toast.min.js"></script>
+<script src="/static/cdn/select2.min.js"></script>
+
+<script src="/static/admin-assets/datepicker/persian-date/persian-date.min.js"></script>
+<script src="/static/admin-assets/datepicker/persian-datepicker/js/persian-datepicker.min.js"></script>
+<script src="/static/admin-assets/datepicker/calendar.js"></script>
+
+<script>
+    function openNav() {
+        document.getElementById("mySidenav").style.width = "250px";
+    }
+
+    function closeNav() {
+        document.getElementById("mySidenav").style.width = "0";
+    }
+
+    $(".js-example-tokenizer").select2({
+        tags: true,
+        tokenSeparators: [',', ' ']
+    });
+
+    $(".js-example-basic-multiple-limit").select2({
+        maximumSelectionLength: 10
+    });
+
+    $(".deny-permission-btn , .deny-permission-checkbox").click(function (e) {
+        swal.fire("غیرمجاز", "این بخش در نسخه محلی فعال نیست", "error");
+    });
+</script>
+
+<!-- SweetAlert2 -->
+<script src="/static/admin-assets/cdn/sweetalert2.js"></script>
+<script src="/static/admin-assets/cdn/index.min.js"></script>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

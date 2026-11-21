@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>ورود - لابراتوار دش</title>
+
+    <link rel="stylesheet" href="/static/admin-assets/style/fonts.css">
+    <link rel="stylesheet" href="/static/vendor-local/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="app">
+    <style>
+        :root {
+            --teal-deep:   #0a3d3a;
+            --teal-mid:    #114e49;
+            --mint:        #2dd4bf;
+            --mint-soft:   #a7f3ec;
+            --porcelain:   #fefdfb;
+            --sage:        #eef6f4;
+            --ink:         #16302d;
+            --ink-soft:    #5b7d78;
+            --danger:      #e0594f;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            height: 100%;
+            font-family: 'IRANSans-web', Tahoma, sans-serif;
+            background: var(--porcelain);
+            color: var(--ink);
+        }
+
+        #app { height: 100%; }
+
+        .auth-shell {
+            display: flex;
+            min-height: 100vh;
+            direction: rtl;
+        }
+
+        /* ============ پنل سمت راست — هویت برند ============ */
+        .auth-art {
+            flex: 1.05;
+            position: relative;
+            background: linear-gradient(155deg, var(--teal-deep) 0%, var(--teal-mid) 55%, #0d4541 100%);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 48px 56px;
+            color: #eafaf7;
+            min-height: 100vh;
+        }
+
+        .auth-art::before,
+        .auth-art::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(45, 212, 191, .14);
+        }
+
+        .ring-system {
+            position: absolute;
+            left: 50%;
+            top: 52%;
+            transform: translate(-50%, -50%);
+            width: 640px;
+            height: 640px;
+            pointer-events: none;
+        }
+        .ring-system .ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(45, 212, 191, .16);
+            animation: ring-pulse 7s ease-in-out infinite;
+        }
+        .ring-system .ring:nth-child(1) { inset: 0; animation-delay: 0s; }
+        .ring-system .ring:nth-child(2) { inset: 70px; animation-delay: .9s; border-color: rgba(45,212,191,.22); }
+        .ring-system .ring:nth-child(3) { inset: 145px; animation-delay: 1.8s; }
+        .ring-system .ring:nth-child(4) { inset: 225px; animation-delay: 2.7s; border-color: rgba(167,243,236,.28); }
+        .ring-system .ring:nth-child(5) { inset: 290px; animation-delay: 3.6s; }
+
+        @keyframes ring-pulse {
+            0%, 100% { transform: scale(1); opacity: .55; }
+            50%      { transform: scale(1.035); opacity: 1; }
+        }
+
+        .ring-core {
+            position: absolute;
+            left: 50%; top: 52%;
+            transform: translate(-50%, -50%);
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: var(--mint);
+            box-shadow: 0 0 0 0 rgba(45,212,191,.6);
+            animation: core-glow 2.6s ease-in-out infinite;
+        }
+        @keyframes core-glow {
+            0%   { box-shadow: 0 0 0 0 rgba(45,212,191,.55); }
+            70%  { box-shadow: 0 0 0 26px rgba(45,212,191,0); }
+            100% { box-shadow: 0 0 0 0 rgba(45,212,191,0); }
+        }
+
+        .auth-art-top { position: relative; z-index: 2; }
+        .brand-row { display: flex; align-items: center; gap: 14px; }
+        .brand-mark {
+            width: 46px; height: 46px;
+            border-radius: 13px;
+            background: rgba(45, 212, 191, .14);
+            border: 1px solid rgba(45, 212, 191, .35);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; color: var(--mint);
+            flex-shrink: 0;
+        }
+        .brand-name { font-size: 16px; font-weight: 700; letter-spacing: .02em; }
+        .brand-sub { font-size: 11px; color: rgba(234,250,247,.55); margin-top: 2px; }
+
+        .auth-art-bottom {
+            position: relative; z-index: 2;
+            max-width: 420px;
+        }
+        .auth-art-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            color: var(--mint);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            font-family: Tahoma, sans-serif;
+        }
+        .auth-art-title {
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.65;
+            margin: 0 0 16px;
+        }
+        .auth-art-desc {
+            font-size: 13.5px;
+            line-height: 2;
+            color: rgba(234,250,247,.65);
+            margin: 0;
+        }
+
+        .precision-list {
+            display: flex;
+            gap: 28px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(45,212,191,.16);
+        }
+        .precision-item .num {
+            font-size: 20px; font-weight: 800; color: var(--mint);
+            font-family: Tahoma, sans-serif;
+        }
+        .precision-item .lbl {
+            font-size: 11.5px; color: rgba(234,250,247,.55); margin-top: 4px;
+        }
+
+        /* ============ پنل سمت چپ — فرم ============ */
+        .auth-form-panel {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+            background: var(--porcelain);
+        }
+
+        .auth-form-card {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .auth-form-header { margin-bottom: 32px; text-align: center; }
+        .auth-form-header .logo-circle {
+            width: 88px; height: 56px;
+            border-radius: 14px;
+            background: var(--sage);
+            border: 1px solid #d9ece8;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 24px;
+            color: var(--teal-deep);
+            overflow: hidden;
+            padding: 6px;
+        }
+        .auth-form-header .logo-circle img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .auth-form-header h1 {
+            font-size: 19px;
+            font-weight: 800;
+            margin: 0 0 6px;
+            color: var(--ink);
+        }
+        .auth-form-header p {
+            font-size: 12.5px;
+            color: var(--ink-soft);
+            margin: 0;
+        }
+
+        .alert-box {
+            background: #fdeeec;
+            border: 1px solid #f6c9c4;
+            color: var(--danger);
+            font-size: 12.5px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            line-height: 1.8;
+        }
+        .alert-box ul { margin: 0; padding-right: 18px; }
+
+        .field-group { margin-bottom: 16px; }
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 7px;
+        }
+        .field-wrap { position: relative; }
+        .field-wrap i.field-icon {
+            position: absolute;
+            top: 50%; right: 15px;
+            transform: translateY(-50%);
+            color: var(--ink-soft);
+            font-size: 14px;
+            pointer-events: none;
+            transition: color .15s;
+        }
+        .field-input {
+            width: 100%;
+            padding: 13px 42px 13px 15px;
+            border: 1.5px solid #e2ece9;
+            border-radius: 11px;
+            font-size: 13.5px;
+            font-family: inherit;
+            background: var(--sage);
+            color: var(--ink);
+            outline: none;
+            transition: border-color .15s, background .15s;
+            direction: ltr;
+            text-align: right;
+        }
+        .field-input::placeholder { color: #9bb3af; font-family: inherit; }
+        .field-input:focus {
+            border-color: var(--mint);
+            background: #fff;
+        }
+        .field-input:focus ~ i.field-icon,
+        .field-wrap:focus-within i.field-icon { color: var(--mint); }
+
+        .toggle-pass {
+            position: absolute;
+            top: 50%; left: 15px;
+            transform: translateY(-50%);
+            background: none; border: none;
+            color: var(--ink-soft);
+            cursor: pointer;
+            font-size: 13px;
+            padding: 4px;
+        }
+        .toggle-pass:hover { color: var(--teal-deep); }
+
+        .field-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 4px 0 22px;
+            font-size: 12px;
+        }
+        .remember-check {
+            display: flex; align-items: center; gap: 8px;
+            color: var(--ink-soft);
+            cursor: pointer;
+            user-select: none;
+        }
+        .remember-check input {
+            width: 16px; height: 16px;
+            accent-color: var(--mint);
+            cursor: pointer;
+        }
+        .forgot-link {
+            color: var(--teal-mid);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color .15s;
+        }
+        .forgot-link:hover { color: var(--mint); }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 11px;
+            background: var(--teal-deep);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background .18s, transform .1s;
+        }
+        .submit-btn:hover { background: var(--teal-mid); }
+        .submit-btn:active { transform: scale(.99); }
+        .submit-btn i { font-size: 13px; transition: transform .18s; }
+        .submit-btn:hover i { transform: translateX(-3px); }
+
+        .auth-form-footer {
+            margin-top: 26px;
+            text-align: center;
+            font-size: 11.5px;
+            color: #aebebb;
+        }
+
+        /* ============ ریسپانسیو ============ */
+        @media (max-width: 940px) {
+            .auth-art { display: none; }
+            .auth-form-panel { flex: none; width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ring-system .ring, .ring-core { animation: none; }
+        }
+    </style>
+
+    <div class="auth-shell">
+
+        <div class="auth-art">
+            <div class="ring-system">
+                <div class="ring"></div>
+                <div class="ring"></div>
+                <div class="ring"></div>
+                <div class="ring"></div>
+                <div class="ring"></div>
+            </div>
+            <div class="ring-core"></div>
+
+            <div class="auth-art-top">
+                <div class="brand-row">
+                    <div class="brand-mark"><i class="fa-solid fa-tooth"></i></div>
+                    <div>
+                        <div class="brand-name">لابراتوار دش</div>
+                        <div class="brand-sub">سامانهٔ مدیریت آزمایشگاه دندان‌پزشکی</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-art-bottom">
+                <div class="auth-art-eyebrow">دقت در هر مرحله</div>
+                <h2 class="auth-art-title">از ثبت سفارش تا تحویل،<br>همه‌چیز در یک نگاه</h2>
+                <p class="auth-art-desc">
+                    کلینیک‌ها، پزشکان و پرسنل آزمایشگاه از یک پنل واحد، روند کار، وضعیت سفارش‌ها و حساب‌ها را پیگیری می‌کنند.
+                </p>
+
+                <div class="precision-list">
+                    <div class="precision-item">
+                        <div class="num">۲۴/۷</div>
+                        <div class="lbl">دسترسی آنلاین</div>
+                    </div>
+                    <div class="precision-item">
+                        <div class="num">۱۰۰٪</div>
+                        <div class="lbl">شفافیت سفارش</div>
+                    </div>
+                    <div class="precision-item">
+                        <div class="num">CRM</div>
+                        <div class="lbl">مدیریت ارتباطات</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-form-panel">
+            <div class="auth-form-card">
+
+                <div class="auth-form-header">
+                    <div class="logo-circle">
+                        <img src="/static/storage/images/setting/logo.png" alt="لابراتوار دش">
+                    </div>
+                    <h1>ورود به پنل کاربری</h1>
+                    <p>برای ادامه، اطلاعات حساب خود را وارد کنید</p>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="alert-box">
+                            <ul>
+                                {% for cat, msg in messages %}<li>{{ msg }}</li>{% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST" action="/login/user-login">
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                    <div class="field-group">
+                        <label class="field-label" for="phone_number">شماره موبایل</label>
+                        <div class="field-wrap">
+                            <input id="phone_number" type="text" inputmode="numeric" class="field-input"
+                                   name="phone_number" value=""
+                                   required autocomplete="username" autofocus
+                                   placeholder="مثال: ۰۹۱۲۱۲۳۴۵۶۷">
+                            <i class="fa-solid fa-mobile-screen field-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="password">رمز عبور</label>
+                        <div class="field-wrap">
+                            <input id="password" type="password" class="field-input"
+                                   name="password" required autocomplete="current-password"
+                                   placeholder="رمز عبور خود را وارد کنید"
+                                   style="padding-left:42px">
+                            <i class="fa-solid fa-lock field-icon"></i>
+                            <button type="button" class="toggle-pass" onclick="togglePassword()" aria-label="نمایش رمز عبور">
+                                <i class="fa-solid fa-eye" id="toggle-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <label class="remember-check">
+                            <input type="checkbox" name="remember">
+                            مرا به خاطر بسپار
+                        </label>
+                        <a href="#" class="forgot-link">فراموشی رمز عبور؟</a>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        ورود به حساب کاربری
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </form>
+
+                <div class="auth-form-footer">
+                    © 2026 لابراتوار دش — تمامی حقوق محفوظ است
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function togglePassword() {
+    const input = document.getElementById('password');
+    const icon = document.getElementById('toggle-icon');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+</script>
+</body>
+</html>

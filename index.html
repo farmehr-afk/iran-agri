@@ -7,7 +7,7 @@
   <meta name="description" content="آنالیز جامع کشاورزی ایران، سطوح زیر کشت استان‌ها، کشت گلخانه‌ای، مدل‌های جهانی و نقشه راه کاهش ۳۰ تا ۵۰ میلیارد مترمکعبی مصرف آب کشاورزی" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=106" />
+  <link rel="stylesheet" href="assets/css/style.css?v=107" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -37,6 +37,7 @@
       <a href="#world">تجربه جهانی</a>
       <a href="#plan">نقشه راه آب</a>
       <a href="#investment">سرمایه‌گذاری</a>
+      <a href="#roi">مدل مالی ROI</a>
       <a href="#yearly">پلن سال‌به‌سال</a>
       <a href="#prov-crops">نقشه کشت استانی</a>
       <a href="#exports">صادرات و همسایه‌ها</a>
@@ -255,6 +256,51 @@
       <div class="tbl-wrap">
         <table class="tbl" id="tbl-financing"><!-- JS --></table>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROI MODEL ================= -->
+<section class="block" id="roi">
+  <div class="container">
+    <h2><span class="ico">💹</span> مدل مالی — آیا این برنامه می‌ارزد؟</h2>
+    <p class="lead">
+      جواب کوتاه: <b>بله، با فایده/هزینه ~۲٫۷× و سربه‌سر تجمعی ~۱۴۱۴</b> — حتی در سناریوی بدبینانه (>۱٫۶×).
+      فرض‌ها شفاف‌اند و جدول حساسیت پایین نشان می‌دهد چه چیزی اگر غلط شود چه می‌شود.
+    </p>
+
+    <div class="kpis" id="kpi-roi"><!-- JS --></div>
+
+    <div class="card">
+      <h3>چارت سربه‌سر — هزینه تجمعی در برابر فایده تجمعی (۱۴۰۴–۱۴۳۰)</h3>
+      <p class="hint">تقاطع دو خط = نقطه سربه‌سر (~۱۴۱۴) · بعدش فاصله = سود انباشته (~$۲۰۵B تا ۱۴۳۰)</p>
+      <div class="chart-wrap tall"><canvas id="ch-roi-breakeven"></canvas></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>جریان نقدی خالص سالانه (میلیارد دلار)</h3>
+        <p class="hint">سال‌های قرمز = فاز ساخت · سبز = برداشت</p>
+        <div class="chart-wrap"><canvas id="ch-roi-cashflow"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>تحلیل حساسیت — فایده/هزینه در سه سناریو</h3>
+        <p class="hint">تا وقتی >۱ باشد برنامه از نظر اقتصادی توجیه دارد</p>
+        <div class="chart-wrap short"><canvas id="ch-roi-sensitivity"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>فرض‌های مدل — شفاف و قابل چالش</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-roi-assumptions"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>مهم‌ترین فرضِ بحث‌برانگیز:</b> ارزش آب. این مدل آب صرفه‌جویی‌شده را فقط با «حاشیه بهره‌وری کشاورزی» (~$۰٫۰۵–۰٫۰۸/m³) قیمت‌گذاری کرده —
+      محافظه‌کارانه. اگر ارزش «جایگزینی» (آب‌شیرین‌کن/انتقال $۱٫۵–۲٫۵/m³) ملاک شود، فایده‌ها تا ۳ برابر می‌شوند و سربه‌سر به ~۱۴۱۰ می‌رسد.
+      برعکس، اگر صادرات به‌خاطر تحریم بانکی نصف شود، برنامه هنوز توجیه دارد (B/C ~۱٫۶) اما سربه‌سر به ~۱۴۱۷ می‌رود.
     </div>
   </div>
 </section>
@@ -561,7 +607,7 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/data.js?v=106"></script>
-<script src="assets/js/main.js?v=106"></script>
+<script src="assets/js/data.js?v=107"></script>
+<script src="assets/js/main.js?v=107"></script>
 </body>
 </html>

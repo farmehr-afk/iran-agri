@@ -135,6 +135,7 @@ function renderAll() {
   renderKpis('kpi-compare', D.kpiCompare);
   renderKpis('kpi-global-farm', D.kpiGlobalFarm);
   renderKpis('kpi-census', D.kpiCensus);
+  renderKpis('kpi-roi', D.kpiRoi);
 
   /* --- Tables --- */
   renderTable('tbl-crops', D.tblCrops);
@@ -152,6 +153,7 @@ function renderAll() {
   renderTable('tbl-global-farm', D.tblGlobalFarm);
   renderTable('tbl-census-iran', D.tblCensusIran);
   renderTable('tbl-tech-iran', D.tblTechIran);
+  renderTable('tbl-roi-assumptions', D.tblRoiAssumptions);
 
   /* --- yearly table --- */
   renderTable('tbl-yearly', {
@@ -711,6 +713,66 @@ function buildCharts(D) {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 1)}٪` } } },
       scales: { x: { min: 60, max: 100, title: { display: true, text: 'درصد باسوادی' } } },
+    },
+  });
+
+  /* 26 — ROI breakeven (تجمعی محاسبه پویا) */
+  const R = D.roiSeries;
+  const cum = (arr) => { let s = 0; return arr.map((v) => (s += v)); };
+  const cumCost = cum(R.years.map((_, i) => R.capex[i] + R.om[i]));
+  const cumBenefits = cum(R.benefits);
+  new Chart(document.getElementById('ch-roi-breakeven'), {
+    type: 'line',
+    data: {
+      labels: R.years,
+      datasets: [
+        { label: 'هزینه تجمعی (سرمایه + بهره‌برداری)', data: cumCost, borderColor: col('#f87171'), backgroundColor: getTheme() === 'light' ? 'rgba(220,38,38,.08)' : 'rgba(248,113,113,.10)', fill: true, borderWidth: 3, tension: .3, pointRadius: 2 },
+        { label: 'فایده تجمعی (صادرات افزایشی + آب + واردات)', data: cumBenefits, borderColor: col('#4ade80'), borderWidth: 3, tension: .3, pointRadius: 2 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed.y, 1)} میلیارد دلار` } },
+      },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'میلیارد دلار تجمعی' } } },
+    },
+  });
+
+  /* 27 — ROI net cash flow */
+  const net = R.years.map((_, i) => +(R.benefits[i] - R.capex[i] - R.om[i]).toFixed(2));
+  new Chart(document.getElementById('ch-roi-cashflow'), {
+    type: 'bar',
+    data: {
+      labels: R.years,
+      datasets: [{
+        label: 'جریان نقدی خالص ($B)', data: net,
+        backgroundColor: net.map((v) => (v >= 0 ? col('#4ade80') : col('#f87171'))), borderRadius: 4,
+      }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.y, 2)} میلیارد دلار` } } },
+      scales: { y: { title: { display: true, text: 'میلیارد دلار' } } },
+    },
+  });
+
+  /* 28 — ROI sensitivity */
+  new Chart(document.getElementById('ch-roi-sensitivity'), {
+    type: 'bar',
+    data: {
+      labels: D.roiSensitivity.map((s) => s.n),
+      datasets: [{
+        label: 'نسبت فایده/هزینه تا ۱۴۳۰', data: D.roiSensitivity.map((s) => s.v),
+        backgroundColor: D.roiSensitivity.map((s) => s.c), borderRadius: 6,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 2)}×` } } },
+      scales: { x: { beginAtZero: true, title: { display: true, text: 'B/C ratio' }, ticks: { callback: (v) => fmt(v, 1) } } },
     },
   });
 }
