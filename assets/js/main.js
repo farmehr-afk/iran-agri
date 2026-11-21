@@ -228,7 +228,45 @@ function renderAll() {
 
   document.getElementById('src-list').innerHTML = D.sources.map((s) => `<li>${s}</li>`).join('');
 
+  renderIdeas();
   buildCharts(D);
+}
+
+/* ---------- ideas lab ---------- */
+let ideaFilter = 'همه';
+
+function renderIdeas() {
+  const D = window.DATA;
+  const impactStars = (n) => '▲'.repeat(n) + '<span style="opacity:.25">' + '▲'.repeat(5 - n) + '</span>';
+  const feasDots = (n) => '●'.repeat(n) + '<span style="opacity:.25">' + '●'.repeat(5 - n) + '</span>';
+
+  /* filter chips — یک‌بار می‌سازیم */
+  const chips = document.getElementById('idea-filters');
+  if (chips && !chips.dataset.built) {
+    chips.dataset.built = '1';
+    chips.innerHTML = D.ideaCats.map((c) =>
+      `<button type="button" class="theme-btn idea-chip" data-cat="${c}" style="${c === 'همه' ? 'border-color:var(--blue);color:var(--blue)' : ''}">${c}</button>`).join('');
+    chips.querySelectorAll('.idea-chip').forEach((b) => b.addEventListener('click', () => {
+      ideaFilter = b.dataset.cat;
+      chips.querySelectorAll('.idea-chip').forEach((x) => { x.style.borderColor = ''; x.style.color = ''; });
+      b.style.borderColor = 'var(--blue)'; b.style.color = 'var(--blue)';
+      renderIdeas();
+    }));
+  }
+
+  const el = document.getElementById('idea-cards');
+  if (!el) return;
+  const list = D.ideas.filter((i) => ideaFilter === 'همه' || i.cat === ideaFilter);
+  el.innerHTML = list.map((i) => `
+    <div class="card">
+      <h3>${i.icon} ${i.title}</h3>
+      <p class="hint">${i.cat} · افق: ${i.horizon}</p>
+      <p style="font-size:13px;color:var(--muted)">${i.body}</p>
+      <p style="font-size:12px;margin:8px 0 0;color:var(--text)">
+        اثر: <b style="color:var(--green)">${impactStars(i.impact)}</b>
+        &nbsp;·&nbsp; شدنی: <b style="color:var(--blue)">${feasDots(i.feas)}</b>
+      </p>
+    </div>`).join('');
 }
 
 /* ---------- filters (یک‌بار نصب می‌شوند) ---------- */
