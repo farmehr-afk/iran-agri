@@ -5,9 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ایران · کشاورزی، آب و آینده گلخانه‌ای | داشبورد تحلیلی</title>
   <meta name="description" content="آنالیز جامع کشاورزی ایران، سطوح زیر کشت استان‌ها، کشت گلخانه‌ای، مدل‌های جهانی و نقشه راه کاهش ۳۰ تا ۵۰ میلیارد مترمکعبی مصرف آب کشاورزی" />
+  <meta property="og:title" content="ایران · آب و گلخانه — داشبورد تحلیلی" />
+  <meta property="og:description" content="نقشه راه کاهش ۳۰–۵۰ bcm آب کشاورزی، تحلیل گلخانه‌ای‌سازی ۴۰۰ هزار هکتار، امنیت غذایی، صادرات و مقایسه با درآمد نفتی — با ۳۴ چارت و منابع مستند" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <noscript><div style="background:#dc2626;color:#fff;padding:14px 20px;font-family:sans-serif">این داشبورد برای رندر چارت‌ها و ناوبری به جاوااسکریپت نیاز دارد — لطفاً JS مرورگر را فعال کنید.</div></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=112" />
+  <link rel="stylesheet" href="assets/css/style.css?v=113" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -23,6 +28,9 @@
   </script>
 </head>
 <body>
+
+<div class="overlay" id="overlay"></div>
+<button id="to-top" type="button" title="بازگشت به بالا" aria-label="بازگشت به بالا">▲</button>
 
 <header class="site">
   <div class="container nav">
@@ -99,6 +107,9 @@
     </div>
   </div>
   <div class="kpis" id="kpi-grid"><!-- JS --></div>
+
+  <h2 style="font-size:18px;margin:26px 0 12px">🧭 ادامه مسیر — از کجا شروع کنید؟</h2>
+  <div class="quick-nav" id="quick-nav"><!-- JS --></div>
 </div>
 
 <!-- ================= IRAN AGRICULTURE ================= -->
@@ -854,7 +865,7 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/data.js?v=112"></script>
-<script src="assets/js/main.js?v=112"></script>
+<script src="assets/js/data.js?v=113"></script>
+<script src="assets/js/main.js?v=113"></script>
 </body>
 </html>

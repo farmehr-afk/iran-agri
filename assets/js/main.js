@@ -82,6 +82,28 @@ function initTheme() {
   } catch (e) { /* ignore */ }
 }
 
+/* ---------- quick nav (خانه) ---------- */
+function renderQuickNav() {
+  const el = document.getElementById('quick-nav');
+  if (!el) return;
+  el.innerHTML = window.DATA.quickNav.map((q) => `
+    <a href="#/${q.sec}" data-sec="${q.sec}" class="qcard">
+      <span class="qicon">${q.icon}</span>
+      <span class="qtitle">${q.t}</span>
+      <span class="qdesc">${q.d}</span>
+    </a>`).join('');
+}
+
+/* ---------- scroll to top ---------- */
+function initToTop() {
+  const btn = document.getElementById('to-top');
+  if (!btn) return;
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+}
+
 /* ---------- render helpers ---------- */
 function renderKpis(elId, kpis) {
   const el = document.getElementById(elId);
@@ -235,6 +257,7 @@ function renderAll() {
 
   document.getElementById('src-list').innerHTML = D.sources.map((s) => `<li>${s}</li>`).join('');
 
+  renderQuickNav();
   renderIdeas();
   buildCharts(D);
 }
@@ -277,16 +300,24 @@ function renderIdeas() {
 }
 
 /* ---------- filters (یک‌بار نصب می‌شوند) ---------- */
+function normFa(s) {
+  return String(s)
+    .replace(/[\u064A]/g, 'ی').replace(/[\u0643]/g, 'ک')
+    .replace(/[\u200c]/g, ' ')
+    .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .trim();
+}
 function applyWorldFilter() {
   const D = window.DATA;
   const qEl = document.getElementById('flt-models');
   const tierEl = document.getElementById('flt-tier');
   if (!qEl || !tierEl) return;
-  const q = qEl.value.trim();
+  const q = normFa(qEl.value);
   const tier = tierEl.value;
   const rows = D.tblWorldModels.raw.filter((r) =>
     (tier === 'all' || r.tier === tier) &&
-    (!q || r.search.includes(q)));
+    (!q || normFa(r.search).includes(q)));
   renderTable('tbl-world-models', { cols: D.tblWorldModels.cols, rows: rows.map((r) => r.cells) });
 }
 
@@ -294,8 +325,8 @@ function applyProvFilter() {
   const D = window.DATA;
   const qEl = document.getElementById('flt-prov');
   if (!qEl) return;
-  const q = qEl.value.trim();
-  const rows = D.tblProvCrops.rows.filter((r) => !q || r.some((c) => c.includes(q)));
+  const q = normFa(qEl.value);
+  const rows = D.tblProvCrops.rows.filter((r) => !q || r.some((c) => normFa(c).includes(q)));
   renderTable('tbl-prov-crops', { cols: D.tblProvCrops.cols, rows });
 }
 
@@ -950,35 +981,80 @@ function buildCharts(D) {
 }
 
 /* ============================================================
-   ROUTER — ناوبری درختی (یک سکشن در هر لحظه)
+   ROUTER — ناوبری درختی (یک سکشن در هر لحظه) + Back/Forward
    ============================================================ */
-function showSection(id) {
+const SECTION_TITLES = {
+  dashboard: 'داشبورد',
+  'iran-agri': 'کشاورزی ایران',
+  'greenhouse-iran': 'گلخانه در ایران',
+  'iran-census': 'سرشماری و سواد کشاورز',
+  world: 'پروژه‌ها و شکست‌های جهانی',
+  'global-farm': 'مدل‌های کشورها و تکنولوژی',
+  plan: 'نقشه راه کاهش ۳۰–۵۰ bcm',
+  yearly: 'پلن سال‌به‌سال ۱۴۰۴–۱۴۲۰',
+  investment: 'سرمایه‌گذاری',
+  roi: 'مدل مالی ROI',
+  capacity: '۴۰۰ هزار هکتار؟',
+  urmia: 'مطالعه ارومیه',
+  'waste-files': 'پرونده‌های هدررفت',
+  'food-security': 'امنیت غذایی و خودکفایی',
+  'prov-crops': 'نقشه کشت استانی',
+  exports: 'صادرات و همسایه‌ها',
+  compare: 'چشم‌انداز ارزی',
+  ideas: 'آزمایشگاه ایده‌ها',
+  'models-iran': 'مدل پیشنهادی برای ایران',
+  sources: 'منابع و دبل‌چک',
+};
+
+function showSection(id, skipHash = false) {
   const ids = [...document.querySelectorAll('.page-section')].map((s) => s.id);
   if (!ids.includes(id)) id = 'dashboard';
   document.querySelectorAll('.page-section').forEach((s) => { s.style.display = (s.id === id ? '' : 'none'); });
-  document.querySelectorAll('.tree a').forEach((a) => a.classList.toggle('active', a.dataset.sec === id));
-  const link = document.querySelector(`.tree a[data-sec="${id}"]`);
-  if (link) {
-    const det = link.closest('details');
-    if (det) det.open = true;
-    det && det.classList.add('was-open');
-  }
+  document.querySelectorAll('.tree a').forEach((a) => {
+    const active = a.dataset.sec === id;
+    a.classList.toggle('active', active);
+    if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  /* فقط گروهِ والدِ صفحه فعال باز بماند؛ در داشبورد وضعیت کاربر دست‌نخورده می‌ماند */
+  document.querySelectorAll('.tree details').forEach((d) => {
+    const has = d.querySelector(`a[data-sec="${id}"]`);
+    if (has) d.open = true;
+    else if (id !== 'dashboard') d.open = false;
+  });
+  document.title = `${SECTION_TITLES[id] || id} | ایران · آب و گلخانه`;
   window.scrollTo({ top: 0, behavior: 'instant' });
-  if (location.hash !== '#/' + id) history.replaceState(null, '', '#/' + id);
+  if (!skipHash && location.hash !== '#/' + id) location.hash = '#/' + id;
   setTimeout(() => Object.values(Chart.instances).forEach((c) => c.resize()), 60);
+  closeSidebar();
+}
+
+function closeSidebar() {
   document.body.classList.remove('sidebar-open');
+  const ov = document.getElementById('overlay');
+  if (ov) ov.classList.remove('show');
 }
 
 function initRouter() {
-  document.querySelectorAll('.tree a, a.home-link').forEach((a) =>
-    a.addEventListener('click', (e) => { e.preventDefault(); showSection(a.dataset.sec); }));
+  document.querySelectorAll('.tree a, a.home-link, .quick-nav a').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = a.dataset.sec;
+      /* location.hash history می‌سازد → Back/Forward کار می‌کند؛ hashchange خودش showSection را می‌زند */
+      if (location.hash !== '#/' + id) location.hash = '#/' + id; else showSection(id, true);
+    }));
   const mb = document.getElementById('menu-btn');
-  if (mb) mb.addEventListener('click', () => document.body.classList.toggle('sidebar-open'));
-  window.addEventListener('hashchange', () => {
-    const id = location.hash.replace('#/', '');
-    if (id) showSection(id);
+  if (mb) mb.addEventListener('click', () => {
+    const open = document.body.classList.toggle('sidebar-open');
+    const ov = document.getElementById('overlay');
+    if (ov) ov.classList.toggle('show', open);
   });
-  showSection(location.hash.replace('#/', '') || 'dashboard');
+  const ov = document.getElementById('overlay');
+  if (ov) ov.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSidebar(); });
+  window.addEventListener('hashchange', () => {
+    showSection(location.hash.replace('#/', '') || 'dashboard', true);
+  });
+  showSection(location.hash.replace('#/', '') || 'dashboard', true);
 }
 
 /* ============================================================
@@ -988,6 +1064,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderAll();
   initTheme();
   initRouter();
+  initToTop();
 
   /* filter listeners — یک‌بار */
   const qEl = document.getElementById('flt-models');

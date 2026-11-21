@@ -978,6 +978,18 @@ window.DATA = {
     smart: [100, 85, 85, 60, 20, 100],
   },
 
+  /* ================= کارت‌های میان‌بر خانه ================= */
+  quickNav: [
+    { sec: 'food-security', icon: '🍞', t: 'امنیت غذایی', d: 'خودکفایی مطلق؟ نه. هوشمند ~۹۵٪ کالری با +۳ bcm' },
+    { sec: 'plan', icon: '🗺️', t: 'نقشه راه آب', d: '۳۰–۵۰ bcm در ۳ فاز ۱۵ ساله' },
+    { sec: 'capacity', icon: '🏗️', t: '۴۰۰ هزار هکتار؟', d: 'سقف اکولوژیک ~۴۰۰–۴۵۰k + سبد محصول' },
+    { sec: 'ideas', icon: '💡', t: 'آزمایشگاه ایده‌ها', d: '۱۹ ایده در ۶ محور با اولین قدم' },
+    { sec: 'urmia', icon: '🧪', t: 'مطالعه ارومیه', d: 'مغالطه توسعه و ضدواقعیت خورشیدی' },
+    { sec: 'waste-files', icon: '🗂️', t: 'پرونده‌های هدررفت', d: '۸ پرونده از نیشکر خوزستان تا شبکه فرسوده' },
+    { sec: 'compare', icon: '⚖️', t: 'چشم‌انداز ارزی', d: 'کشاورزی vs نفت/پتروشیمی/فولاد/مس' },
+    { sec: 'global-farm', icon: '🚜', t: 'مدل‌های جهانی', d: '۹ کشور: بهره‌وری، سواد، تکنولوژی' },
+  ],
+
   /* ================= منابع ================= */
   sources: [
     'Stanford Iran 2040 — <a href="https://iranian-studies.stanford.edu/iran-2040-project/publications/national-adaptation-plan-water-scarcity-iran" target="_blank">A National Adaptation Plan for Water Scarcity in Iran</a>',
