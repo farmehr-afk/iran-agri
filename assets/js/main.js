@@ -137,6 +137,7 @@ function renderAll() {
   renderKpis('kpi-census', D.kpiCensus);
   renderKpis('kpi-roi', D.kpiRoi);
   renderKpis('kpi-capacity', D.kpiCapacity);
+  renderKpis('kpi-urmia', D.kpiUrmia);
 
   /* --- Tables --- */
   renderTable('tbl-crops', D.tblCrops);
@@ -157,6 +158,8 @@ function renderAll() {
   renderTable('tbl-roi-assumptions', D.tblRoiAssumptions);
   renderTable('tbl-crop-portfolio', D.tblCropPortfolio);
   renderTable('tbl-verdicts', D.tblVerdicts);
+  renderTable('tbl-urmia-story', D.tblUrmiaStory);
+  renderTable('tbl-solar-vs-apple', D.tblSolarVsApple);
 
   document.getElementById('capacity-phases').innerHTML = D.capacityPhases.map((p) => `
     <div class="phase p2">
@@ -859,6 +862,40 @@ function buildCharts(D) {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 2)} نفر/هکتار` } } },
       scales: { x: { type: 'logarithmic', title: { display: true, text: 'نفر/هکتار (لگاریتمی)' } } },
+    },
+  });
+
+  /* 31 — GHI regions */
+  new Chart(document.getElementById('ch-ghi'), {
+    type: 'bar',
+    data: {
+      labels: D.ghiRegions.map((g) => g.n),
+      datasets: [{
+        label: 'kWh/m² در روز', data: D.ghiRegions.map((g) => g.v),
+        backgroundColor: D.ghiRegions.map((g) => g.c), borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 1)} kWh/m² در روز` } } },
+      scales: { x: { min: 4, max: 6.5, title: { display: true, text: 'kWh/m² در روز' } } },
+    },
+  });
+
+  /* 32 — water per ha: apple vs solar */
+  new Chart(document.getElementById('ch-urmia-water'), {
+    type: 'bar',
+    data: {
+      labels: ['باغ سیب', 'نیروگاه خورشیدی'],
+      datasets: [{
+        label: 'هزار m³ آب در سال', data: [10, 0.1],
+        backgroundColor: [col('#f87171'), col('#4ade80')], borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 1)} هزار m³` } } },
+      scales: { x: { type: 'logarithmic', title: { display: true, text: 'هزار m³/ha (لگاریتمی)' } } },
     },
   });
 }
