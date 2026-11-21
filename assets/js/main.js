@@ -65,6 +65,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderKpis('kpi-gh-iran', D.kpisGhIran);
   renderKpis('kpi-world', D.kpisWorld);
   renderKpis('kpi-invest', D.kpisInvest);
+  renderKpis('kpi-yearly', D.kpiYearly);
+  renderKpis('kpi-export', D.kpiExport);
 
   /* --- Tables --- */
   renderTable('tbl-crops', D.tblCrops);
@@ -75,6 +77,48 @@ document.addEventListener('DOMContentLoaded', () => {
   renderTable('tbl-prov-plan', D.tblProvPlan);
   renderTable('tbl-financing', D.tblFinancing);
   renderTable('tbl-model-fit', D.tblModelFit);
+  renderTable('tbl-neighbors', D.tblNeighbors);
+  renderTable('tbl-export-items', D.tblExportItems);
+  renderTable('tbl-factcheck', D.tblFactCheck);
+
+  /* --- yearly table --- */
+  renderTable('tbl-yearly', {
+    cols: ['سال', 'فاز', 'گلخانه جدید (ha)', 'گلخانه تجمعی (ha)', 'صرفه‌جویی آب (bcm/سال)', 'سرمایه سال ($B)', 'تولید گلخانه (M t)', 'صادرات گلخانه ($B)', 'صادرات کل کشاورزی ($B)'],
+    rows: D.yearlyPlan.map((r) => [
+      r.y,
+      `<span class="tag ${r.phase === 1 ? 'info' : r.phase === 2 ? 'ok' : 'tech'}">فاز ${fmt(r.phase)}</span>`,
+      fmt(r.ghNew * 1000),
+      fmt(r.ghCum * 1000),
+      fmt(r.water, 1),
+      fmt(r.invest, 1),
+      fmt(r.prod, 1),
+      fmt(r.ghExp, 1),
+      `<b>${fmt(r.agri, 1)}</b>`,
+    ]),
+  });
+
+  /* --- strategy + prov crops + export cards --- */
+  document.getElementById('strategy-cards').innerHTML = D.strategyCards.map((m) => `
+    <div class="card">
+      <h3>${m.icon} ${m.title}</h3>
+      <p style="font-size:13.5px;color:#cdd8ec">${m.body}</p>
+    </div>`).join('');
+  document.getElementById('export-scen-cards').innerHTML = D.exportScenCards.map((s) => `
+    <div class="scen ${s.opt ? 'opt' : ''}">
+      <h4>${s.title}</h4>
+      <div class="big" style="color:${s.color}">${s.big}</div>
+      <p>${s.desc}</p>
+    </div>`).join('');
+
+  /* --- province crops filter --- */
+  const provTbl = D.tblProvCrops;
+  const applyProvFilter = () => {
+    const q = document.getElementById('flt-prov').value.trim();
+    const rows = provTbl.rows.filter((r) => !q || r.some((c) => c.includes(q)));
+    renderTable('tbl-prov-crops', { cols: provTbl.cols, rows });
+  };
+  applyProvFilter();
+  document.getElementById('flt-prov').addEventListener('input', applyProvFilter);
 
   /* --- Scenarios --- */
   document.getElementById('scen-grid').innerHTML = D.scenarios.map((s) => `
@@ -328,6 +372,81 @@ function buildCharts(D) {
       responsive: true, maintainAspectRatio: false,
       plugins: { tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed.y, 2)} $/m³` } } },
       scales: { y: { beginAtZero: true, title: { display: true, text: 'دلار بر مترمکعب' } } },
+    },
+  });
+
+  /* ---------- yearly plan combo ---------- */
+  const yp = D.yearlyPlan;
+  const phaseBg = yp.map((r) => (r.phase === 1 ? 'rgba(56,189,248,.75)' : r.phase === 2 ? 'rgba(74,222,128,.75)' : 'rgba(251,146,60,.75)'));
+  new Chart(document.getElementById('ch-yearly'), {
+    type: 'bar',
+    data: {
+      labels: yp.map((r) => r.y),
+      datasets: [
+        { type: 'bar', label: 'سرمایه سال ($B)', data: yp.map((r) => r.invest), backgroundColor: phaseBg, borderRadius: 4, yAxisID: 'y2', order: 2 },
+        { type: 'line', label: 'گلخانه تجمعی (هزار ha)', data: yp.map((r) => r.ghCum), borderColor: '#4ade80', backgroundColor: '#4ade80', tension: .3, pointRadius: 3, yAxisID: 'y1', order: 1 },
+        { type: 'line', label: 'صرفه‌جویی آب (bcm/سال)', data: yp.map((r) => r.water), borderColor: '#38bdf8', backgroundColor: '#38bdf8', tension: .3, pointRadius: 3, yAxisID: 'y1', order: 1 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'top' } },
+      scales: {
+        x: { ticks: { maxRotation: 60, minRotation: 45 } },
+        y1: {
+          position: 'right', title: { display: true, text: 'هزار ha / bcm' },
+          grid: { drawOnChartArea: false },
+        },
+        y2: { position: 'left', beginAtZero: true, title: { display: true, text: 'میلیارد دلار' } },
+      },
+    },
+  });
+
+  /* ---------- export scenarios annual ---------- */
+  const ES = D.exportSeries;
+  new Chart(document.getElementById('ch-export-scen'), {
+    type: 'line',
+    data: {
+      labels: ES.years,
+      datasets: [
+        { label: 'سناریو ۱ محافظه‌کار', data: ES.s1, borderColor: '#38bdf8', backgroundColor: '#38bdf8', tension: .3, pointRadius: 2 },
+        { label: 'سناریو ۲ اصلی', data: ES.s2, borderColor: '#4ade80', backgroundColor: '#4ade80', borderWidth: 3, tension: .3, pointRadius: 2 },
+        { label: 'سناریو ۳ تهاجمی', data: ES.s3, borderColor: '#fb923c', backgroundColor: '#fb923c', tension: .3, pointRadius: 2 },
+        { label: `درآمد نفتی میانگین (${fmt(ES.oilAvg)} $B)`, data: ES.years.map(() => ES.oilAvg), borderColor: '#a78bfa', borderDash: [7, 5], borderWidth: 2.5, pointRadius: 0, fill: false },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed.y, 1)} میلیارد دلار` } },
+      },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'میلیارد دلار در سال' } } },
+    },
+  });
+
+  /* ---------- export cumulative ---------- */
+  new Chart(document.getElementById('ch-export-cum'), {
+    type: 'line',
+    data: {
+      labels: ES.years,
+      datasets: [
+        { label: 'تجمعی سناریو ۱', data: ES.cum1, borderColor: '#38bdf8', tension: .3, pointRadius: 2 },
+        { label: 'تجمعی سناریو ۲', data: ES.cum2, borderColor: '#4ade80', borderWidth: 3, tension: .3, pointRadius: 2 },
+        { label: 'تجمعی سناریو ۳', data: ES.cum3, borderColor: '#fb923c', tension: .3, pointRadius: 2 },
+        { label: 'تجمعی نفت (همان دوره)', data: ES.oilCum, borderColor: '#a78bfa', borderDash: [7, 5], borderWidth: 2.5, pointRadius: 0 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed.y, 1)} میلیارد دلار` } },
+      },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'میلیارد دلار تجمعی' } } },
     },
   });
 }

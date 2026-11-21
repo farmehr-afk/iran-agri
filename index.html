@@ -25,6 +25,9 @@
       <a href="#world">تجربه جهانی</a>
       <a href="#plan">نقشه راه آب</a>
       <a href="#investment">سرمایه‌گذاری</a>
+      <a href="#yearly">پلن سال‌به‌سال</a>
+      <a href="#prov-crops">نقشه کشت استانی</a>
+      <a href="#exports">صادرات و همسایه‌ها</a>
       <a href="#models-iran">مدل پیشنهادی</a>
       <a href="#sources">منابع</a>
     </nav>
@@ -240,6 +243,98 @@
   </div>
 </section>
 
+<!-- ================= YEARLY PLAN ================= -->
+<section class="block" id="yearly">
+  <div class="container">
+    <h2><span class="ico">📅</span> پلن آتی — سال به سال (۱۴۰۴ تا ۱۴۲۰)</h2>
+    <p class="lead">مسیر ۱۷ ساله رسیدن به بزرگ‌ترین تولیدکننده محصولات کشاورزی منطقه <b>با آبِ کمتر</b>: هر سال چند هکتار گلخانه، چند میلیارد دلار سرمایه، چند bcm صرفه‌جویی، چند میلیون تن تولید و چند میلیارد دلار صادرات.</p>
+
+    <div class="kpis" id="kpi-yearly"><!-- JS --></div>
+
+    <div class="card">
+      <h3>چارت سال به سال — سرمایه (میله) · گلخانه تجمعی (خط سبز) · صرفه‌جویی آب (خط آبی)</h3>
+      <p class="hint">محور راست: هکتار گلخانه تجمعی و میلیارد دلار · محور چپ: صرفه‌جویی آب (bcm/سال)</p>
+      <div class="chart-wrap tall"><canvas id="ch-yearly"></canvas></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>جدول سال به سال — همه متغیرها</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-yearly"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <b>منطق «بزرگ‌ترین تولیدکننده با آب کمتر»:</b> سطح زمین ثابت می‌ماند (۱۳٫۲M ha) — جهش تولید از
+      <b>بازده</b> می‌آید نه از سطح: گلخانه مدرن ۵–۱۰ برابر بازده هر قطره آب دارد؛ صیفی از دشت‌های در حال مرگ به جنوب (زمستان) و نزدیک بازارها می‌رود؛
+      علوفه پرمصرف (یونجه/ذرت علوفه‌ای) به‌جای تولید با آب زیرزمینی، واردت هدفمند می‌شود؛ ارزش‌افزوده (فرآوری/برند/سردخانه) جای فروش فله را می‌گیرد.
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROVINCE CROPS ================= -->
+<section class="block" id="prov-crops">
+  <div class="container">
+    <h2><span class="ico">🧭</span> نقشه کشت استانی — کدام استان، چه کشتی، به چه دلیل؟</h2>
+    <p class="lead">هیچ استان جدیدی به کشت اضافه نمی‌شود؛ <b>جابجایی هوشمند</b> بین کشت‌ها و فناوری‌هاست که تولید را بالا و آب را پایین می‌برد. استدلال هر استان بر پایه مزیت اقلیمی، بازار، آب و ریسک آبخوان است.</p>
+
+    <div class="grid g3" id="strategy-cards"><!-- JS --></div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>جدول کامل استدلال استانی</h3>
+      <div class="controls">
+        <input type="search" id="flt-prov" placeholder="جستجوی استان…" />
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-prov-crops"><!-- JS --></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPORTS ================= -->
+<section class="block" id="exports">
+  <div class="container">
+    <h2><span class="ico">🚢</span> صادرات، بازار همسایه‌ها و مقایسه با درآمد نفت</h2>
+    <p class="lead">همسایه‌های ایران سالانه ده‌ها میلیارد دلار غذا وارد می‌کنند. سه سناریوی صادراتی با درآمد سالانه، اقلام و مقصدها — و مقایسه صریح با درآمد نفتی.</p>
+
+    <div class="kpis" id="kpi-export"><!-- JS --></div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>سناریوهای صادراتی سالانه vs درآمد نفتی (میلیارد دلار)</h3>
+        <p class="hint">خط‌چین بنفش: میانگین درآمد نفتی ۲۰۱۹–۲۰۲۵</p>
+        <div class="chart-wrap tall"><canvas id="ch-export-scen"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>درآمد تجمعی صادرات کشاورزی (میلیارد دلار)</h3>
+        <p class="hint">جمع از ۱۴۰۴ تا هر سال — قدرت واقعی جایگزینی نفت</p>
+        <div class="chart-wrap tall"><canvas id="ch-export-cum"></canvas></div>
+      </div>
+    </div>
+
+    <div class="scenarios" id="export-scen-cards" style="margin-top:16px"><!-- JS --></div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>بازار همسایه‌ها — چه چیزی، چه کسی می‌خرد؟</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-neighbors"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>اقلام صادراتی — وضع فعلی و هدف</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-export-items"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout red">
+      <b>سه ریسک اصلی صادراتی:</b> ① تحریم بانکی — دemand نیست، پرداخت گلوگاه است ② ممنوعیت‌های فصلی عراق (~۱۵ محصول هر سال در فصل برداشت داخل) — پاسخ: کشت گلخانه‌ای غیرفصلی ③ خودتحریمی ایران (ممنوعیت صادرات فروردین ۱۴۰۵) — اعتماد خریدار را نابود می‌کند. + رقابت ترکیه با یارانه و ارمنستان/آذربایجان با مسیر کوتاه.
+    </div>
+  </div>
+</section>
+
 <!-- ================= MODELS FOR IRAN ================= -->
 <section class="block" id="models-iran">
   <div class="container">
@@ -258,8 +353,17 @@
 <!-- ================= SOURCES ================= -->
 <section class="block" id="sources">
   <div class="container">
-    <h2><span class="ico">📚</span> منابع</h2>
-    <p class="lead">نهاد‌ها و مطالعات پشتوانه ارقام این داشبورد.</p>
+    <h2><span class="ico">📚</span> منابع و دبل‌چک داده‌ها</h2>
+    <p class="lead">هر عدد کلیدی با ۲–۳ منبع مستقل سنجیده شده؛ ادعاهای نادرست اصلاح و شفاف ثبت شده‌اند.</p>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3>نتیجه اعتبارسنجی (Fact-Check) — نوامبر ۲۰۲۶</h3>
+      <p class="hint">مبنا: EIA، USDA، FAO، گمرک ایران، مرکز پژوهش‌های مجلس، گزارش‌های مستقل</p>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-factcheck"><!-- JS --></table>
+      </div>
+    </div>
+
     <ul class="src-list" id="src-list"><!-- JS --></ul>
   </div>
 </section>
@@ -278,7 +382,7 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/data.js?v=101"></script>
-<script src="assets/js/main.js?v=101"></script>
+<script src="assets/js/data.js?v=103"></script>
+<script src="assets/js/main.js?v=103"></script>
 </body>
 </html>
