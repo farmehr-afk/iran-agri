@@ -7,8 +7,20 @@
   <meta name="description" content="آنالیز جامع کشاورزی ایران، سطوح زیر کشت استان‌ها، کشت گلخانه‌ای، مدل‌های جهانی و نقشه راه کاهش ۳۰ تا ۵۰ میلیارد مترمکعبی مصرف آب کشاورزی" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=105" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <script>
+    /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
+    (function () {
+      try {
+        var t = localStorage.getItem('ia-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+    })();
+  </script>
 </head>
 <body>
 
@@ -29,8 +41,11 @@
       <a href="#prov-crops">نقشه کشت استانی</a>
       <a href="#exports">صادرات و همسایه‌ها</a>
       <a href="#compare">چشم‌انداز ارزی</a>
+      <a href="#global-farm">مدل‌های جهانی</a>
+      <a href="#iran-census">سرشماری ایران</a>
       <a href="#models-iran">مدل پیشنهادی</a>
       <a href="#sources">منابع</a>
+      <button id="theme-toggle" class="theme-btn" type="button" title="تغییر تم روشن/تیره">🌙</button>
     </nav>
   </div>
 </header>
@@ -396,6 +411,109 @@
   </div>
 </section>
 
+<!-- ================= GLOBAL FARM MODELS ================= -->
+<section class="block" id="global-farm">
+  <div class="container">
+    <h2><span class="ico">🚜</span> مدل‌های کشاورزی جهان — اروپا، آمریکا، چین، ترکیه، کره، هلند، اسرائیل</h2>
+    <p class="lead">
+      ایران با چه مدل‌هایی رقابت می‌کند؟ ساختار مزرعه، بهره‌وری هر کارگر، سن و آموزش کشاورز و سطح تکنولوژی —
+      با یک سؤال کلیدی: <b>سواد و تکنولوژی چقدر در بهره‌وری معنادار است؟</b>
+    </p>
+
+    <div class="kpis" id="kpi-global-farm"><!-- JS --></div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>میانگین اندازه مزرعه (هکتار)</h3>
+        <p class="hint">آمریکای صناعتی ↔ چین خُرد؛ ایران در میانه با دو قطبی</p>
+        <div class="chart-wrap"><canvas id="ch-farm-size"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>بهره‌وری: ارزش افزوده به‌ازای هر کارگر (هزار دلار)</h3>
+        <p class="hint">ارقام World Bank 2023-24 · اسرائیل و هلند چشم‌گیرند</p>
+        <div class="chart-wrap"><canvas id="ch-prod-worker"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>میانگین سن کشاورز (سال)</h3>
+        <p class="hint">سالمندی نسل کشاورز مسئله مشترک همه کشورهاست</p>
+        <div class="chart-wrap short"><canvas id="ch-farmer-age"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>نفوذ تکنولوژی — مزارع استفاده‌کننده از ابزار دقیق/دیجیتال (٪)</h3>
+        <p class="hint">برآورد ایران ~۳٪ — شکاف ۳۰ برابری با هلند</p>
+        <div class="chart-wrap short"><canvas id="ch-tech"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>جدول کامل مقایسه مدل‌های کشاورزی</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-global-farm"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <b>اثر معنادار سواد و تکنولوژی — شواهد:</b>
+      ① مطالعات کلاسیک (Lockheed/Jamison/Lau، ویر): فقط <b>≥۴ سال تحصیل</b> کشاورز بهره‌وری را جهش می‌دهد (الاستیسیته ۰٫۰۲–۰٫۱۰، بیشتر جایی که کشاورزی مدرن می‌شود)؛
+      ② آلمان با <b>۷۴٪</b> مدیرِ آموزش‌دیده = بهره‌وری $۵۷٫۶k در برابر میانگین اروپا $۳۱٫۱k؛
+      ③ چین با مزارع ۰٫۶۵ ha اما ناوگان <b>۲۵۱ هزار پهپاد</b> + ۶۵ میلیون کشاورز تحت پوشش «مأموران علمی»، در مطلقِ R&D از آمریکا جلو زد؛
+      ④ کره با <b>الزام ۱۰۰ ساعت آموزش</b> برای وام کشت‌وکار بازگشت‌کنندگان، گلخانه هوشمند را از ۱٬۵۰۰ به ۷٬۷۱۶ ha رساند؛
+      ⑤ و کاهش یک‌سوم R&D عمومی آمریکا پس از ۲۰۰۲ = کند شدن بهره‌وری کل عوامل (TFP).
+      درس برای ایران: <b>آموزش + ترویج + دیجیتال، ارزان‌ترین راه جهش بهره‌وری است — قبل از هر میلیارد دلار ساختمان.</b>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IRAN CENSUS ================= -->
+<section class="block" id="iran-census">
+  <div class="container">
+    <h2><span class="ico">🇮🇷</span> سرشماری کشاورزی ایران — سواد، سن، تکنولوژی</h2>
+    <p class="lead">
+      داده‌های عمومی سرشماری عمومی کشاورزی (مرکز آمار ایران، ۱۳۹۳ و ۱۴۰۳) و وضعیت سواد و فناوری کشاورزان —
+      و مقایسه صریح با کشورهای تولیدکننده غذا.
+    </p>
+
+    <div class="kpis" id="kpi-census"><!-- JS --></div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>روند بهره‌بردارهای کشاورزی (میلیون)</h3>
+        <p class="hint">۱۳۹۳ → ۱۴۰۳: خردتر شدن ادامه دارد</p>
+        <div class="chart-wrap short"><canvas id="ch-census"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>سواد کشاورزان — ایران در برابر جهان (٪)</h3>
+        <p class="hint">شکاف سواد = شکاف پذیرش تکنولوژی</p>
+        <div class="chart-wrap short"><canvas id="ch-literacy"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>جزئیات سرشماری کشاورزی ایران</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-census-iran"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>تکنولوژی و کشاورز ایرانی — وضعیت، رقیب، اثر مستند</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-tech-iran"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>زنجیره علت و معلول برای ایران:</b> مزرعه خرد (۳–۶ ha) + آموزش تجربی + R&D ~۰٫۲–۰٫۵٪ → پذیرش تکنولوژی ~۳٪ →
+      بهره‌وری هر کارگر ~$۸٫۵k (چین-سطح) → درآمد سرانه پایین → خروج جوانان از کشاورزی → سالمندی بیشتر.
+      <b>شکستن این حلقه</b> از سه نقطه ممکن است و هر سه در این داشبورد پلن دارند:
+      تجمیع تعاونی شهرک‌های گلخانه‌ای (مقیاس)، الزام آموزش برای تسهیلات (کره)، و R&D+ترویج دیجیتال (چین).
+    </div>
+  </div>
+</section>
+
 <!-- ================= MODELS FOR IRAN ================= -->
 <section class="block" id="models-iran">
   <div class="container">
@@ -443,7 +561,7 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/data.js?v=104"></script>
-<script src="assets/js/main.js?v=104"></script>
+<script src="assets/js/data.js?v=105"></script>
+<script src="assets/js/main.js?v=105"></script>
 </body>
 </html>

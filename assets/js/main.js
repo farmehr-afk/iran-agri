@@ -1,6 +1,5 @@
 /* ============================================================
-   ایران · آب و گلخانه — موتور رندر داشبورد
-   خواندن از window.DATA (data.js) و ساخت KPI، جدول‌ها و چارت‌ها
+   ایران · آب و گلخانه — موتور رندر داشبورد + سیستم تم
    ============================================================ */
 
 'use strict';
@@ -9,24 +8,84 @@
 const fmt = (n, d = 0) =>
   Number(n).toLocaleString('fa-IR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
 
-const PALETTE = ['#38bdf8', '#2dd4bf', '#4ade80', '#a3e635', '#facc15', '#fb923c', '#f87171', '#a78bfa', '#f472b6', '#60a5fa', '#34d399', '#fbbf24'];
+/* ---------- theme system ---------- */
+const DATA_ORIGINAL = JSON.parse(JSON.stringify(window.DATA));
 
-Chart.defaults.font.family = '"Vazirmatn", "Segoe UI", Tahoma, sans-serif';
-Chart.defaults.font.size = 12;
-Chart.defaults.color = '#9fb0cc';
-Chart.defaults.borderColor = 'rgba(35,52,82,.6)';
-
-function tooltipCfg(unit = '') {
-  return {
-    callbacks: {
-      label: (ctx) => ` ${ctx.dataset.label || ctx.label}: ${fmt(ctx.parsed.y !== undefined ? ctx.parsed.y : ctx.parsed, 1)} ${unit}`,
+const THEMES = {
+  dark: {
+    text: '#9db0d0',
+    grid: 'rgba(36,55,90,.65)',
+    map: {}, /* تیره: رنگ‌های اصلی زنده می‌مانند */
+    palette: ['#38bdf8', '#2dd4bf', '#4ade80', '#a3e635', '#fde047', '#fb923c', '#f87171', '#a78bfa', '#f472b6', '#60a5fa', '#34d399', '#fbbf24'],
+  },
+  light: {
+    text: '#4e607e',
+    grid: 'rgba(213,224,239,.95)',
+    map: {
+      '#38bdf8': '#0ea5e9', '#2dd4bf': '#0d9488', '#4ade80': '#22c55e', '#a3e635': '#65a30d',
+      '#facc15': '#ca8a04', '#fde047': '#ca8a04', '#fb923c': '#ea580c', '#f87171': '#dc2626',
+      '#a78bfa': '#7c3aed', '#f472b6': '#db2777', '#fbbf24': '#d97706', '#60a5fa': '#2563eb',
+      '#34d399': '#059669', '#94a3b8': '#64748b',
     },
-  };
+    palette: ['#0ea5e9', '#0d9488', '#22c55e', '#65a30d', '#ca8a04', '#ea580c', '#dc2626', '#7c3aed', '#db2777', '#2563eb', '#059669', '#d97706'],
+  },
+};
+
+function getTheme() {
+  return document.documentElement.getAttribute('data-theme') || 'dark';
 }
 
-/* ---------- KPIs ---------- */
+function recolor(obj, map) {
+  if (!map || !Object.keys(map).length) return obj;
+  for (const k in obj) {
+    const v = obj[k];
+    if (typeof v === 'string') { if (map[v]) obj[k] = map[v]; }
+    else if (Array.isArray(v)) {
+      v.forEach((el, i) => {
+        if (typeof el === 'string') { if (map[el]) v[i] = map[el]; }
+        else if (el && typeof el === 'object') recolor(el, map);
+      });
+    } else if (v && typeof v === 'object') recolor(v, map);
+  }
+  return obj;
+}
+
+const col = (c) => (getTheme() === 'light' ? (THEMES.light.map[c] || c) : c);
+const palette = () => THEMES[getTheme()].palette;
+
+function updateThemeBtn() {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const t = getTheme();
+  btn.textContent = t === 'dark' ? '☀️ روز' : '🌙 شب';
+  btn.title = t === 'dark' ? 'رفتن به تم روشن' : 'رفتن به تم تیره';
+}
+
+function setTheme(t, persist = true) {
+  document.documentElement.setAttribute('data-theme', t);
+  if (persist) { try { localStorage.setItem('ia-theme', t); } catch (e) { /* ignore */ } }
+  updateThemeBtn();
+  renderAll();
+}
+
+function initTheme() {
+  updateThemeBtn();
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.addEventListener('click', () => setTheme(getTheme() === 'dark' ? 'light' : 'dark'));
+  /* اگر کاربر انتخابی ذخیره نکرده، تم سیستم را دنبال کن */
+  try {
+    if (!localStorage.getItem('ia-theme') && window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+        if (!localStorage.getItem('ia-theme')) setTheme(e.matches ? 'light' : 'dark', false);
+      });
+    }
+  } catch (e) { /* ignore */ }
+}
+
+/* ---------- render helpers ---------- */
 function renderKpis(elId, kpis) {
   const el = document.getElementById(elId);
+  if (!el) return;
   el.innerHTML = kpis.map((k) => `
     <div class="kpi" style="--accent:${k.color || '#38bdf8'}">
       <div class="v">${k.v} <small>${k.u || ''}</small></div>
@@ -35,28 +94,34 @@ function renderKpis(elId, kpis) {
     </div>`).join('');
 }
 
-/* ---------- Tables ---------- */
 function renderTable(elId, { cols, rows }) {
   const el = document.getElementById(elId);
+  if (!el) return;
   const head = `<thead><tr>${cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead>`;
   const body = `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
   el.innerHTML = head + body;
 }
 
-/* ---------- Simple bars (HTML) ---------- */
-function renderBars(elId, items, max, unit = '') {
-  const el = document.getElementById(elId);
-  el.innerHTML = items.map((it) => `
-    <div class="bar-row">
-      <span class="lbl">${it.l}</span>
-      <span class="bar"><i style="width:${(it.v / max) * 100}%;--accent:${it.c || '#38bdf8'}"></i></span>
-      <span class="val">${fmt(it.v, 1)} ${unit}</span>
-    </div>`).join('');
-}
-
-/* ---------- main ---------- */
-document.addEventListener('DOMContentLoaded', () => {
+/* ============================================================
+   RENDER ALL — با هر تغییر تم از نو اجرا می‌شود
+   ============================================================ */
+function renderAll() {
+  /* رنگ‌ها را با تم جدید بازترکیب کن */
+  const restored = JSON.parse(JSON.stringify(DATA_ORIGINAL));
+  recolor(restored, THEMES[getTheme()].map);
+  window.DATA = restored;
   const D = window.DATA;
+
+  /* Chart defaults per theme */
+  const T = THEMES[getTheme()];
+  Chart.defaults.font.family = '"Vazirmatn", "Segoe UI", Tahoma, sans-serif';
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = T.text;
+  Chart.defaults.borderColor = T.grid;
+
+  /* چارت‌های قبلی را نابود کن */
+  Object.values(Chart.instances).forEach((c) => c.destroy());
+
   document.getElementById('build-date').textContent =
     'به‌روزرسانی: ' + new Date().toLocaleDateString('fa-IR', { year: 'numeric', month: 'long' });
 
@@ -68,6 +133,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderKpis('kpi-yearly', D.kpiYearly);
   renderKpis('kpi-export', D.kpiExport);
   renderKpis('kpi-compare', D.kpiCompare);
+  renderKpis('kpi-global-farm', D.kpiGlobalFarm);
+  renderKpis('kpi-census', D.kpiCensus);
 
   /* --- Tables --- */
   renderTable('tbl-crops', D.tblCrops);
@@ -82,6 +149,9 @@ document.addEventListener('DOMContentLoaded', () => {
   renderTable('tbl-export-items', D.tblExportItems);
   renderTable('tbl-factcheck', D.tblFactCheck);
   renderTable('tbl-sectors', D.tblSectors);
+  renderTable('tbl-global-farm', D.tblGlobalFarm);
+  renderTable('tbl-census-iran', D.tblCensusIran);
+  renderTable('tbl-tech-iran', D.tblTechIran);
 
   /* --- yearly table --- */
   renderTable('tbl-yearly', {
@@ -99,30 +169,11 @@ document.addEventListener('DOMContentLoaded', () => {
     ]),
   });
 
-  /* --- strategy + prov crops + export cards --- */
-  document.getElementById('strategy-cards').innerHTML = D.strategyCards.map((m) => `
-    <div class="card">
-      <h3>${m.icon} ${m.title}</h3>
-      <p style="font-size:13.5px;color:#cdd8ec">${m.body}</p>
-    </div>`).join('');
-  document.getElementById('export-scen-cards').innerHTML = D.exportScenCards.map((s) => `
-    <div class="scen ${s.opt ? 'opt' : ''}">
-      <h4>${s.title}</h4>
-      <div class="big" style="color:${s.color}">${s.big}</div>
-      <p>${s.desc}</p>
-    </div>`).join('');
-
-  /* --- province crops filter --- */
-  const provTbl = D.tblProvCrops;
-  const applyProvFilter = () => {
-    const q = document.getElementById('flt-prov').value.trim();
-    const rows = provTbl.rows.filter((r) => !q || r.some((c) => c.includes(q)));
-    renderTable('tbl-prov-crops', { cols: provTbl.cols, rows });
-  };
+  /* --- filtered tables --- */
+  applyWorldFilter();
   applyProvFilter();
-  document.getElementById('flt-prov').addEventListener('input', applyProvFilter);
 
-  /* --- Scenarios --- */
+  /* --- card groups --- */
   document.getElementById('scen-grid').innerHTML = D.scenarios.map((s) => `
     <div class="scen ${s.opt ? 'opt' : ''}">
       <h4>${s.title}</h4>
@@ -130,7 +181,6 @@ document.addEventListener('DOMContentLoaded', () => {
       <p>${s.desc}</p>
     </div>`).join('');
 
-  /* --- Phases --- */
   document.getElementById('phases-list').innerHTML = D.phases.map((p) => `
     <div class="phase ${p.cls}">
       <div class="ph-head">
@@ -141,56 +191,66 @@ document.addEventListener('DOMContentLoaded', () => {
       <ul>${p.items.map((i) => `<li>${i}</li>`).join('')}</ul>
     </div>`).join('');
 
-  /* --- Model cards --- */
   document.getElementById('model-cards').innerHTML = D.modelCards.map((m) => `
     <div class="card">
       <h3>${m.icon} ${m.title}</h3>
       <p class="hint">${m.from}</p>
-      <p style="font-size:13.5px;color:#cdd8ec">${m.body}</p>
+      <p style="font-size:13.5px;color:var(--muted)">${m.body}</p>
     </div>`).join('');
 
-  /* --- Sources --- */
+  document.getElementById('strategy-cards').innerHTML = D.strategyCards.map((m) => `
+    <div class="card">
+      <h3>${m.icon} ${m.title}</h3>
+      <p style="font-size:13.5px;color:var(--muted)">${m.body}</p>
+    </div>`).join('');
+
+  document.getElementById('export-scen-cards').innerHTML = D.exportScenCards.map((s) => `
+    <div class="scen ${s.opt ? 'opt' : ''}">
+      <h4>${s.title}</h4>
+      <div class="big" style="color:${s.color}">${s.big}</div>
+      <p>${s.desc}</p>
+    </div>`).join('');
+
   document.getElementById('src-list').innerHTML = D.sources.map((s) => `<li>${s}</li>`).join('');
 
-  /* --- Charts --- */
   buildCharts(D);
+}
 
-  /* --- model filter --- */
-  const tbl = D.tblWorldModels;
-  const applyFilter = () => {
-    const q = document.getElementById('flt-models').value.trim();
-    const tier = document.getElementById('flt-tier').value;
-    const rows = tbl.raw.filter((r) =>
-      (tier === 'all' || r.tier === tier) &&
-      (!q || r.search.includes(q)));
-    renderTable('tbl-world-models', { cols: tbl.cols, rows: rows.map((r) => r.cells) });
-  };
-  document.getElementById('flt-models').addEventListener('input', applyFilter);
-  document.getElementById('flt-tier').addEventListener('change', applyFilter);
+/* ---------- filters (یک‌بار نصب می‌شوند) ---------- */
+function applyWorldFilter() {
+  const D = window.DATA;
+  const qEl = document.getElementById('flt-models');
+  const tierEl = document.getElementById('flt-tier');
+  if (!qEl || !tierEl) return;
+  const q = qEl.value.trim();
+  const tier = tierEl.value;
+  const rows = D.tblWorldModels.raw.filter((r) =>
+    (tier === 'all' || r.tier === tier) &&
+    (!q || r.search.includes(q)));
+  renderTable('tbl-world-models', { cols: D.tblWorldModels.cols, rows: rows.map((r) => r.cells) });
+}
 
-  /* --- nav active state --- */
-  const links = document.querySelectorAll('nav.links a');
-  const secs = [...links].map((a) => document.querySelector(a.getAttribute('href')));
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY + 120;
-    let idx = 0;
-    secs.forEach((s, i) => { if (s && s.offsetTop <= y) idx = i; });
-    links.forEach((a, i) => a.classList.toggle('active', i === idx));
-  }, { passive: true });
-});
+function applyProvFilter() {
+  const D = window.DATA;
+  const qEl = document.getElementById('flt-prov');
+  if (!qEl) return;
+  const q = qEl.value.trim();
+  const rows = D.tblProvCrops.rows.filter((r) => !q || r.some((c) => c.includes(q)));
+  renderTable('tbl-prov-crops', { cols: D.tblProvCrops.cols, rows });
+}
 
 /* ============================================================
    CHARTS
    ============================================================ */
 function buildCharts(D) {
-  /* provinces cultivated area */
+  /* 1 — provinces cultivated area */
   new Chart(document.getElementById('ch-provinces'), {
     type: 'bar',
     data: {
       labels: D.provinces.map((p) => p.n),
       datasets: [
-        { label: 'آبی', data: D.provinces.map((p) => p.irr), backgroundColor: '#38bdf8', stack: 's', borderRadius: 4 },
-        { label: 'دیم', data: D.provinces.map((p) => p.rain), backgroundColor: '#facc15', stack: 's', borderRadius: 4 },
+        { label: 'آبی', data: D.provinces.map((p) => p.irr), backgroundColor: col('#38bdf8'), stack: 's', borderRadius: 4 },
+        { label: 'دیم', data: D.provinces.map((p) => p.rain), backgroundColor: col('#facc15'), stack: 's', borderRadius: 4 },
       ],
     },
     options: {
@@ -203,7 +263,7 @@ function buildCharts(D) {
     },
   });
 
-  /* water split donut */
+  /* 2 — water split donut */
   new Chart(document.getElementById('ch-water-split'), {
     type: 'doughnut',
     data: {
@@ -219,7 +279,7 @@ function buildCharts(D) {
     },
   });
 
-  /* greenhouse growth */
+  /* 3 — greenhouse growth */
   new Chart(document.getElementById('ch-gh-growth'), {
     type: 'line',
     data: {
@@ -227,8 +287,8 @@ function buildCharts(D) {
       datasets: [{
         label: 'سطح گلخانه‌ای',
         data: D.ghGrowth.map((g) => g.v),
-        borderColor: '#4ade80', backgroundColor: 'rgba(74,222,128,.15)',
-        fill: true, tension: .35, pointRadius: 5, pointBackgroundColor: '#4ade80',
+        borderColor: col('#4ade80'), backgroundColor: getTheme() === 'light' ? 'rgba(34,197,94,.12)' : 'rgba(74,222,128,.15)',
+        fill: true, tension: .35, pointRadius: 5, pointBackgroundColor: col('#4ade80'),
       }],
     },
     options: {
@@ -238,12 +298,12 @@ function buildCharts(D) {
     },
   });
 
-  /* greenhouse provinces */
+  /* 4 — greenhouse provinces */
   new Chart(document.getElementById('ch-gh-provinces'), {
     type: 'bar',
     data: {
       labels: D.ghProvinces.map((p) => p.n),
-      datasets: [{ label: 'هکتار', data: D.ghProvinces.map((p) => p.v), backgroundColor: '#2dd4bf', borderRadius: 6 }],
+      datasets: [{ label: 'هکتار', data: D.ghProvinces.map((p) => p.v), backgroundColor: col('#2dd4bf'), borderRadius: 6 }],
     },
     options: {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
@@ -252,12 +312,12 @@ function buildCharts(D) {
     },
   });
 
-  /* greenhouse crops donut */
+  /* 5 — greenhouse crops donut */
   new Chart(document.getElementById('ch-gh-crops'), {
     type: 'doughnut',
     data: {
       labels: D.ghCrops.map((c) => c.n),
-      datasets: [{ data: D.ghCrops.map((c) => c.v), backgroundColor: PALETTE, borderWidth: 0 }],
+      datasets: [{ data: D.ghCrops.map((c) => c.v), backgroundColor: D.ghCrops.map((c) => c.c), borderWidth: 0 }],
     },
     options: {
       responsive: true, maintainAspectRatio: false, cutout: '55%',
@@ -265,7 +325,7 @@ function buildCharts(D) {
     },
   });
 
-  /* greenhouse cost bar */
+  /* 6 — greenhouse cost bar */
   new Chart(document.getElementById('ch-gh-cost'), {
     type: 'bar',
     data: {
@@ -284,14 +344,14 @@ function buildCharts(D) {
     },
   });
 
-  /* world clusters (log scale) */
+  /* 7 — world clusters (log scale) */
   new Chart(document.getElementById('ch-world-clusters'), {
     type: 'bar',
     data: {
       labels: D.worldClusters.map((c) => c.n),
       datasets: [{
         label: 'هکتار', data: D.worldClusters.map((c) => c.v),
-        backgroundColor: D.worldClusters.map((c) => c.c || '#38bdf8'), borderRadius: 5,
+        backgroundColor: D.worldClusters.map((c) => c.c), borderRadius: 5,
       }],
     },
     options: {
@@ -301,7 +361,7 @@ function buildCharts(D) {
     },
   });
 
-  /* levers stacked bar (scenario 40) */
+  /* 8 — levers */
   new Chart(document.getElementById('ch-levers'), {
     type: 'bar',
     data: {
@@ -318,15 +378,15 @@ function buildCharts(D) {
     },
   });
 
-  /* province-group reduction */
+  /* 9 — province-group reduction */
   new Chart(document.getElementById('ch-prov-reduction'), {
     type: 'bar',
     data: {
       labels: D.provReduction.map((p) => p.n),
       datasets: [
-        { label: 'اهرم‌های کشاورزی (صرفه‌جویی واقعی)', data: D.provReduction.map((p) => p.agri), backgroundColor: '#2dd4bf', stack: 's', borderRadius: 4 },
-        { label: 'استراحت زمین/اصلاح الگو', data: D.provReduction.map((p) => p.retire), backgroundColor: '#fb923c', stack: 's', borderRadius: 4 },
-        { label: 'بازچرخانی/پساب', data: D.provReduction.map((p) => p.reuse), backgroundColor: '#38bdf8', stack: 's', borderRadius: 4 },
+        { label: 'اهرم‌های کشاورزی (صرفه‌جویی واقعی)', data: D.provReduction.map((p) => p.agri), backgroundColor: col('#2dd4bf'), stack: 's', borderRadius: 4 },
+        { label: 'استراحت زمین/اصلاح الگو', data: D.provReduction.map((p) => p.retire), backgroundColor: col('#fb923c'), stack: 's', borderRadius: 4 },
+        { label: 'بازچرخانی/پساب', data: D.provReduction.map((p) => p.reuse), backgroundColor: col('#38bdf8'), stack: 's', borderRadius: 4 },
       ],
     },
     options: {
@@ -339,7 +399,7 @@ function buildCharts(D) {
     },
   });
 
-  /* investment breakdown */
+  /* 10 — investment breakdown */
   new Chart(document.getElementById('ch-invest-breakdown'), {
     type: 'bar',
     data: {
@@ -356,18 +416,18 @@ function buildCharts(D) {
     },
   });
 
-  /* cost per m3 */
+  /* 11 — cost per m3 */
   new Chart(document.getElementById('ch-cost-per-m3'), {
     type: 'bar',
     data: {
       labels: D.costPerM3.map((c) => c.n),
       datasets: [{
         label: 'دلار بر مترمکعب', data: D.costPerM3.map((c) => [c.lo, c.hi]),
-        backgroundColor: 'rgba(56,189,248,.25)', borderColor: '#38bdf8', borderWidth: 2, borderSkipped: false, borderRadius: 5,
+        backgroundColor: 'rgba(56,189,248,.25)', borderColor: col('#38bdf8'), borderWidth: 2, borderSkipped: false, borderRadius: 5,
       },
       {
         label: 'میانه', data: D.costPerM3.map((c) => (c.lo + c.hi) / 2),
-        backgroundColor: '#38bdf8', borderRadius: 4,
+        backgroundColor: col('#38bdf8'), borderRadius: 4,
       }],
     },
     options: {
@@ -377,17 +437,17 @@ function buildCharts(D) {
     },
   });
 
-  /* ---------- yearly plan combo ---------- */
+  /* 12 — yearly plan combo */
   const yp = D.yearlyPlan;
-  const phaseBg = yp.map((r) => (r.phase === 1 ? 'rgba(56,189,248,.75)' : r.phase === 2 ? 'rgba(74,222,128,.75)' : 'rgba(251,146,60,.75)'));
+  const phaseBg = yp.map((r) => (r.phase === 1 ? col('#38bdf8') : r.phase === 2 ? col('#4ade80') : col('#fb923c')));
   new Chart(document.getElementById('ch-yearly'), {
     type: 'bar',
     data: {
       labels: yp.map((r) => r.y),
       datasets: [
         { type: 'bar', label: 'سرمایه سال ($B)', data: yp.map((r) => r.invest), backgroundColor: phaseBg, borderRadius: 4, yAxisID: 'y2', order: 2 },
-        { type: 'line', label: 'گلخانه تجمعی (هزار ha)', data: yp.map((r) => r.ghCum), borderColor: '#4ade80', backgroundColor: '#4ade80', tension: .3, pointRadius: 3, yAxisID: 'y1', order: 1 },
-        { type: 'line', label: 'صرفه‌جویی آب (bcm/سال)', data: yp.map((r) => r.water), borderColor: '#38bdf8', backgroundColor: '#38bdf8', tension: .3, pointRadius: 3, yAxisID: 'y1', order: 1 },
+        { type: 'line', label: 'گلخانه تجمعی (هزار ha)', data: yp.map((r) => r.ghCum), borderColor: col('#4ade80'), backgroundColor: col('#4ade80'), tension: .3, pointRadius: 3, yAxisID: 'y1', order: 1 },
+        { type: 'line', label: 'صرفه‌جویی آب (bcm/سال)', data: yp.map((r) => r.water), borderColor: col('#2dd4bf'), backgroundColor: col('#2dd4bf'), tension: .3, pointRadius: 3, yAxisID: 'y1', order: 1 },
       ],
     },
     options: {
@@ -396,26 +456,23 @@ function buildCharts(D) {
       plugins: { legend: { position: 'top' } },
       scales: {
         x: { ticks: { maxRotation: 60, minRotation: 45 } },
-        y1: {
-          position: 'right', title: { display: true, text: 'هزار ha / bcm' },
-          grid: { drawOnChartArea: false },
-        },
+        y1: { position: 'right', title: { display: true, text: 'هزار ha / bcm' }, grid: { drawOnChartArea: false } },
         y2: { position: 'left', beginAtZero: true, title: { display: true, text: 'میلیارد دلار' } },
       },
     },
   });
 
-  /* ---------- export scenarios annual ---------- */
+  /* 13 — export scenarios annual */
   const ES = D.exportSeries;
   new Chart(document.getElementById('ch-export-scen'), {
     type: 'line',
     data: {
       labels: ES.years,
       datasets: [
-        { label: 'سناریو ۱ محافظه‌کار', data: ES.s1, borderColor: '#38bdf8', backgroundColor: '#38bdf8', tension: .3, pointRadius: 2 },
-        { label: 'سناریو ۲ اصلی', data: ES.s2, borderColor: '#4ade80', backgroundColor: '#4ade80', borderWidth: 3, tension: .3, pointRadius: 2 },
-        { label: 'سناریو ۳ تهاجمی', data: ES.s3, borderColor: '#fb923c', backgroundColor: '#fb923c', tension: .3, pointRadius: 2 },
-        { label: `درآمد نفتی میانگین (${fmt(ES.oilAvg)} $B)`, data: ES.years.map(() => ES.oilAvg), borderColor: '#a78bfa', borderDash: [7, 5], borderWidth: 2.5, pointRadius: 0, fill: false },
+        { label: 'سناریو ۱ محافظه‌کار', data: ES.s1, borderColor: col('#38bdf8'), backgroundColor: col('#38bdf8'), tension: .3, pointRadius: 2 },
+        { label: 'سناریو ۲ اصلی', data: ES.s2, borderColor: col('#4ade80'), backgroundColor: col('#4ade80'), borderWidth: 3, tension: .3, pointRadius: 2 },
+        { label: 'سناریو ۳ تهاجمی', data: ES.s3, borderColor: col('#fb923c'), backgroundColor: col('#fb923c'), tension: .3, pointRadius: 2 },
+        { label: `درآمد نفتی میانگین (${fmt(ES.oilAvg)} $B)`, data: ES.years.map(() => ES.oilAvg), borderColor: col('#a78bfa'), borderDash: [7, 5], borderWidth: 2.5, pointRadius: 0, fill: false },
       ],
     },
     options: {
@@ -429,16 +486,16 @@ function buildCharts(D) {
     },
   });
 
-  /* ---------- export cumulative ---------- */
+  /* 14 — export cumulative */
   new Chart(document.getElementById('ch-export-cum'), {
     type: 'line',
     data: {
       labels: ES.years,
       datasets: [
-        { label: 'تجمعی سناریو ۱', data: ES.cum1, borderColor: '#38bdf8', tension: .3, pointRadius: 2 },
-        { label: 'تجمعی سناریو ۲', data: ES.cum2, borderColor: '#4ade80', borderWidth: 3, tension: .3, pointRadius: 2 },
-        { label: 'تجمعی سناریو ۳', data: ES.cum3, borderColor: '#fb923c', tension: .3, pointRadius: 2 },
-        { label: 'تجمعی نفت (همان دوره)', data: ES.oilCum, borderColor: '#a78bfa', borderDash: [7, 5], borderWidth: 2.5, pointRadius: 0 },
+        { label: 'تجمعی سناریو ۱', data: ES.cum1, borderColor: col('#38bdf8'), tension: .3, pointRadius: 2 },
+        { label: 'تجمعی سناریو ۲', data: ES.cum2, borderColor: col('#4ade80'), borderWidth: 3, tension: .3, pointRadius: 2 },
+        { label: 'تجمعی سناریو ۳', data: ES.cum3, borderColor: col('#fb923c'), tension: .3, pointRadius: 2 },
+        { label: 'تجمعی نفت (همان دوره)', data: ES.oilCum, borderColor: col('#a78bfa'), borderDash: [7, 5], borderWidth: 2.5, pointRadius: 0 },
       ],
     },
     options: {
@@ -452,7 +509,7 @@ function buildCharts(D) {
     },
   });
 
-  /* ---------- basket today ---------- */
+  /* 15 — basket today */
   new Chart(document.getElementById('ch-basket-today'), {
     type: 'bar',
     data: {
@@ -469,14 +526,14 @@ function buildCharts(D) {
     },
   });
 
-  /* ---------- today vs target 1420 ---------- */
+  /* 16 — today vs target 1420 */
   new Chart(document.getElementById('ch-basket-target'), {
     type: 'bar',
     data: {
       labels: D.basketTarget.map((b) => b.n),
       datasets: [
-        { label: 'امروز (۱۴۰۳)', data: D.basketTarget.map((b) => b.today), backgroundColor: 'rgba(251,146,60,.8)', borderRadius: 5 },
-        { label: 'هدف ۱۴۲۰', data: D.basketTarget.map((b) => b.target), backgroundColor: 'rgba(74,222,128,.8)', borderRadius: 5 },
+        { label: 'امروز (۱۴۰۳)', data: D.basketTarget.map((b) => b.today), backgroundColor: getTheme() === 'light' ? '#94a3b8' : 'rgba(251,146,60,.8)', borderRadius: 5 },
+        { label: 'هدف ۱۴۲۰', data: D.basketTarget.map((b) => b.target), backgroundColor: col('#4ade80'), borderRadius: 5 },
       ],
     },
     options: {
@@ -486,19 +543,19 @@ function buildCharts(D) {
     },
   });
 
-  /* ---------- basket evolution (stacked) ---------- */
+  /* 17 — basket evolution (stacked) */
   const BE = D.basketEvolution;
   new Chart(document.getElementById('ch-basket-evolution'), {
     type: 'bar',
     data: {
       labels: BE.years,
       datasets: [
-        { label: 'نفت', data: BE.oil, backgroundColor: '#fb923c', stack: 's' },
-        { label: 'پتروشیمی', data: BE.petchem, backgroundColor: '#a78bfa', stack: 's' },
-        { label: 'معادن/فولاد/مس', data: BE.mining, backgroundColor: '#f87171', stack: 's' },
-        { label: 'گاز/برق', data: BE.gasElec, backgroundColor: '#38bdf8', stack: 's' },
-        { label: 'کشاورزی', data: BE.agri, backgroundColor: '#4ade80', stack: 's' },
-        { label: 'سایر غیرنفتی', data: BE.other, backgroundColor: '#94a3b8', stack: 's' },
+        { label: 'نفت', data: BE.oil, backgroundColor: col('#fb923c'), stack: 's' },
+        { label: 'پتروشیمی', data: BE.petchem, backgroundColor: col('#a78bfa'), stack: 's' },
+        { label: 'معادن/فولاد/مس', data: BE.mining, backgroundColor: col('#f87171'), stack: 's' },
+        { label: 'گاز/برق', data: BE.gasElec, backgroundColor: col('#38bdf8'), stack: 's' },
+        { label: 'کشاورزی', data: BE.agri, backgroundColor: col('#4ade80'), stack: 's' },
+        { label: 'سایر غیرنفتی', data: BE.other, backgroundColor: col('#94a3b8'), stack: 's' },
       ],
     },
     options: {
@@ -515,7 +572,7 @@ function buildCharts(D) {
     },
   });
 
-  /* ---------- jobs per billion ---------- */
+  /* 18 — jobs per billion */
   new Chart(document.getElementById('ch-jobs'), {
     type: 'bar',
     data: {
@@ -532,14 +589,14 @@ function buildCharts(D) {
     },
   });
 
-  /* ---------- agri share of non-oil ---------- */
+  /* 19 — agri share of non-oil */
   new Chart(document.getElementById('ch-agri-share'), {
     type: 'line',
     data: {
       labels: D.agriShare.years,
       datasets: [
-        { label: 'سناریوی اصلی', data: D.agriShare.v, borderColor: '#4ade80', backgroundColor: 'rgba(74,222,128,.12)', fill: true, borderWidth: 3, tension: .3, pointRadius: 2 },
-        { label: 'سناریوی تهاجمی', data: D.agriShare.vAgg, borderColor: '#fb923c', borderWidth: 2.5, tension: .3, pointRadius: 2 },
+        { label: 'سناریوی اصلی', data: D.agriShare.v, borderColor: col('#4ade80'), backgroundColor: getTheme() === 'light' ? 'rgba(34,197,94,.12)' : 'rgba(74,222,128,.12)', fill: true, borderWidth: 3, tension: .3, pointRadius: 2 },
+        { label: 'سناریوی تهاجمی', data: D.agriShare.vAgg, borderColor: col('#fb923c'), borderWidth: 2.5, tension: .3, pointRadius: 2 },
       ],
     },
     options: {
@@ -548,4 +605,138 @@ function buildCharts(D) {
       scales: { y: { beginAtZero: true, title: { display: true, text: '٪ صادرات غیرنفتی' } } },
     },
   });
+
+  /* 20 — farm size */
+  new Chart(document.getElementById('ch-farm-size'), {
+    type: 'bar',
+    data: {
+      labels: D.farmSize.map((f) => f.n),
+      datasets: [{
+        label: 'هکتار', data: D.farmSize.map((f) => f.v),
+        backgroundColor: D.farmSize.map((f) => f.c), borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 1)} هکتار` } } },
+      scales: { x: { type: 'logarithmic', title: { display: true, text: 'هکتار (لگاریتمی)' } } },
+    },
+  });
+
+  /* 21 — productivity per worker */
+  new Chart(document.getElementById('ch-prod-worker'), {
+    type: 'bar',
+    data: {
+      labels: D.prodPerWorker.map((p) => p.n),
+      datasets: [{
+        label: 'هزار دلار / کارگر', data: D.prodPerWorker.map((p) => p.v),
+        backgroundColor: D.prodPerWorker.map((p) => p.c), borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 1)} هزار دلار` } } },
+      scales: { x: { beginAtZero: true, ticks: { callback: (v) => fmt(v) } } },
+    },
+  });
+
+  /* 22 — farmer age */
+  new Chart(document.getElementById('ch-farmer-age'), {
+    type: 'bar',
+    data: {
+      labels: D.farmerAge.map((f) => f.n),
+      datasets: [{
+        label: 'سال', data: D.farmerAge.map((f) => f.v),
+        backgroundColor: D.farmerAge.map((f) => f.c), borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 1)} سال` } } },
+      scales: { x: { min: 40, max: 72, title: { display: true, text: 'میانگین سن (سال)' } } },
+    },
+  });
+
+  /* 23 — tech adoption */
+  new Chart(document.getElementById('ch-tech'), {
+    type: 'bar',
+    data: {
+      labels: D.techAdoption.map((t) => t.n),
+      datasets: [{
+        label: '٪ مزارع/سطح', data: D.techAdoption.map((t) => t.v),
+        backgroundColor: D.techAdoption.map((t) => t.c), borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 1)}٪` } } },
+      scales: { x: { beginAtZero: true, max: 100, title: { display: true, text: 'درصد' } } },
+    },
+  });
+
+  /* 24 — census holdings trend */
+  new Chart(document.getElementById('ch-census'), {
+    type: 'bar',
+    data: {
+      labels: ['۱۳۹۳ (۲۰۱۴)', '۱۴۰۳ (۲۰۲۴–۲۵)'],
+      datasets: [{
+        label: 'میلیون بهره‌بردار', data: [4.04, 4.29],
+        backgroundColor: [col('#38bdf8'), col('#4ade80')], borderRadius: 8,
+      }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.y, 2)} میلیون` } } },
+      scales: { y: { min: 3.8, max: 4.5, title: { display: true, text: 'میلیون بهره‌بردار' } } },
+    },
+  });
+
+  /* 25 — farmer literacy comparison */
+  const literacy = [
+    { n: 'هلند/آلمان/آمریکا/کره', v: 99, c: col('#a78bfa') },
+    { n: 'ترکیه', v: 96, c: col('#facc15') },
+    { n: 'چین (روستایی)', v: 95, c: col('#f87171') },
+    { n: '<b>ایران — کشاورزان (برآورد)</b>', v: 80, c: col('#4ade80') },
+  ];
+  new Chart(document.getElementById('ch-literacy'), {
+    type: 'bar',
+    data: {
+      labels: literacy.map((l) => l.n),
+      datasets: [{
+        label: '٪ سواد', data: literacy.map((l) => l.v),
+        backgroundColor: literacy.map((l) => l.c), borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 1)}٪` } } },
+      scales: { x: { min: 60, max: 100, title: { display: true, text: 'درصد باسوادی' } } },
+    },
+  });
 }
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  renderAll();
+  initTheme();
+
+  /* filter listeners — یک‌بار */
+  const qEl = document.getElementById('flt-models');
+  const tierEl = document.getElementById('flt-tier');
+  if (qEl) qEl.addEventListener('input', applyWorldFilter);
+  if (tierEl) tierEl.addEventListener('change', applyWorldFilter);
+  const provEl = document.getElementById('flt-prov');
+  if (provEl) provEl.addEventListener('input', applyProvFilter);
+
+  /* nav active state — یک‌بار */
+  const links = document.querySelectorAll('nav.links a');
+  const secs = [...links].map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 120;
+    let idx = 0;
+    secs.forEach((s, i) => { if (s && s.offsetTop <= y) idx = i; });
+    links.forEach((a, i) => a.classList.toggle('active', i === idx));
+  }, { passive: true });
+});
