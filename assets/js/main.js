@@ -170,6 +170,7 @@ function renderAll() {
   renderTable('tbl-training-levels', D.tblTrainingLevels);
   renderTable('tbl-training-tracks', D.tblTrainingTracks);
   renderTable('tbl-training-delivery', D.tblTrainingDelivery);
+  renderTable('tbl-crop-curricula', D.tblCropCurricula);
   renderKpis('kpi-waste-files', D.kpiWasteFiles);
   renderKpis('kpi-food-sec', D.kpiFoodSec);
 
@@ -1074,6 +1075,7 @@ function buildCharts(D) {
    ============================================================ */
 const SECTION_TITLES = {
   zones: 'نقشه منع کشت و بازیگران',
+  'crop-curricula': 'مفاد آموزشی تک‌محصولی',
   'dev-models': 'مدل‌های توسعه جهان + تورم',
   training: 'نظام ملی آموزش کشاورزان',
   dashboard: 'داشبورد',

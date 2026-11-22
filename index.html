@@ -62,7 +62,7 @@
   <noscript><div style="background:#dc2626;color:#fff;padding:14px 20px;font-family:sans-serif">این داشبورد برای رندر چارت‌ها و ناوبری به جاوااسکریپت نیاز دارد — لطفاً JS مرورگر را فعال کنید.</div></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=119" />
+  <link rel="stylesheet" href="assets/css/style.css?v=120" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -125,6 +125,7 @@
       <a href="#/urmia" data-sec="urmia">مطالعه ارومیه</a>
       <a href="#/dev-models" data-sec="dev-models">مدل‌های توسعه + تورم</a>
       <a href="#/training" data-sec="training">نظام آموزش کشاورزان</a>
+      <a href="#/crop-curricula" data-sec="crop-curricula">مفاد تک‌محصولی (۲۱ دوره)</a>
       <a href="#/zones" data-sec="zones">نقشه منع کشت و بازیگران</a>
       <a href="#/waste-files" data-sec="waste-files">پرونده‌های هدررفت (خوزستان…)</a>
       <a href="#/prov-crops" data-sec="prov-crops">نقشه کشت استانی</a>
@@ -686,6 +687,36 @@
   </div>
 </section>
 
+<!-- ================= CROP CURRICULA ================= -->
+<section class="block page-section" id="crop-curricula">
+  <div class="container">
+    <h2><span class="ico">📖</span> مفاد آموزشی تک‌محصولی — ۲۱ دوره برای کشت‌های اصلی کشور</h2>
+    <p class="lead">
+      هر دوره یک سال چرخه تولید کامل است (گلخانه: دو فصل؛ باغ: یک سال) — با ماژول‌های کلیدی، خروجی اقتصادی و
+      <b>معیار قبولی مبتنی بر نتیجه</b> (کاهش آب / بازده / کیفیت). سند کامل و عمیق در ریپو:
+      <b>docs/crop-curricula-a.md</b> (زراعی) و <b>docs/crop-curricula-b.md</b> (باغی/گلخانه‌ای).
+    </p>
+
+    <div class="card">
+      <h3>جدول ۲۱ دوره تک‌محصولی — ساعت، محل، ماژول‌ها، معیار قبولی</h3>
+      <p class="hint">قاعده مشترک: دفترچه مزرعه الزامی + مدرک فقط با نتیجه واقعی + هر دوره یک قرارداد فروش امضاشده</p>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-crop-curricula"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <b>چرا تک‌محصولی؟</b> چون کشاورز پسته‌کار با دوره «باغداری عمومی» خفقت را یاد نمی‌گیرد.
+      هر محصول فنولوژی، آفت، تغذیه و بازار خودش را دارد — از کشت تا صادرات، دقیقاً همان مسیری که در
+      مکتب مزرعه‌ای FAO و دوره‌های آلمریا و آنتالیا اثبات شده است.
+    </div>
+    <div class="callout funny">
+      😄 <b>طنز علمی:</b> ۲۱ دوره، ۲۱ محصول، ۲۱ بازار — ولی فقط یک مدرک‌فروش قلابی لازم است تا اعتماد را خراب کند؛
+      برای همین هر مدرک با کنتور آب و نتیجه مزرعه صادر می‌شود، نه با امضای مهر و تخته سیاه.
+    </div>
+  </div>
+</section>
+
 <!-- ================= WASTE FILES ================= -->
 <section class="block page-section" id="waste-files">
   <div class="container">
@@ -1132,7 +1163,7 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/data.js?v=119"></script>
-<script src="assets/js/main.js?v=119"></script>
+<script src="assets/js/data.js?v=120"></script>
+<script src="assets/js/main.js?v=120"></script>
 </body>
 </html>
