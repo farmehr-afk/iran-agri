@@ -82,6 +82,92 @@ function initTheme() {
   } catch (e) { /* ignore */ }
 }
 
+/* ---------- quiz / comparator / shock ---------- */
+function renderQuiz() {
+  const D = window.DATA;
+  const box = document.getElementById('quiz-box');
+  if (!box) return;
+  let idx = 0, score = 0;
+  const render = () => {
+    if (idx >= D.quizQuestions.length) {
+      const rank = score <= 4 ? '🌱 نوچه آب' : score <= 7 ? '💧 آب‌یار' : score <= 10 ? '🌊 آب‌شناس' : '👑 وزیر آبِ تو!';
+      box.innerHTML = `
+        <div style="text-align:center;padding:10px">
+          <div style="font-size:38px;font-weight:900;color:var(--blue)">${fmt(score)}/${fmt(D.quizQuestions.length)}</div>
+          <div style="font-size:20px;font-weight:800;color:var(--green);margin:6px 0">${rank}</div>
+          <p class="hint">${score >= 9 ? 'تو می‌توانی مدیر آب باشی — شبیه‌ساز بالا منتظر توست!' : 'همه جواب‌ها در همین داشبورد است — بگرد و دوباره امتحان بده!'}</p>
+          <button class="theme-btn" id="quiz-retry" type="button">🔄 از اول</button>
+          <button class="theme-btn" id="quiz-share" type="button">📋 کپی نتیجه</button>
+        </div>`;
+      document.getElementById('quiz-retry').onclick = () => { idx = 0; score = 0; render(); };
+      document.getElementById('quiz-share').onclick = () => {
+        navigator.clipboard?.writeText('تو کوییز «چقدر آب‌شناسی؟» امتیازم شد ' + fmt(score) + ' از ' + fmt(D.quizQuestions.length) + ' — رتبه: ' + rank);
+      };
+      return;
+    }
+    const q = D.quizQuestions[idx];
+    box.innerHTML = `
+      <div style="font-size:12px;color:var(--muted)">سؤال ${fmt(idx + 1)} از ${fmt(D.quizQuestions.length)} · امتیاز: ${fmt(score)}</div>
+      <div style="font-weight:700;margin:8px 0">${q.q}</div>
+      ${q.o.map((o, i) => `<button class="theme-btn quiz-opt" data-i="${i}" style="display:block;width:100%;text-align:right;margin-bottom:6px">${o}</button>`).join('')}
+      <div id="quiz-exp" class="hint"></div>`;
+    box.querySelectorAll('.quiz-opt').forEach((b) => b.onclick = () => {
+      const ok = +b.dataset.i === q.a;
+      if (ok) score++;
+      b.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+      document.getElementById('quiz-exp').innerHTML =
+        (ok ? '✅ درست! ' : '❌ جواب درست: ' + q.o[q.a] + ' — ') + q.e;
+      box.querySelectorAll('.quiz-opt').forEach((x) => (x.disabled = true));
+      setTimeout(() => { idx++; render(); }, ok ? 1200 : 2200);
+    });
+  };
+  render();
+}
+
+function renderComparator() {
+  const D = window.DATA;
+  const a = document.getElementById('cmp-a'), b = document.getElementById('cmp-b');
+  if (!a || !b) return;
+  const names = D.provinces.map((p) => p.n);
+  [a, b].forEach((sel, k) => {
+    sel.innerHTML = names.map((n) => `<option>${n}</option>`).join('');
+    sel.value = names[k === 0 ? 0 : 4];
+  });
+  const ghMap = Object.fromEntries(D.ghProvinces.map((p) => [p.n.replace(/<[^>]+>/g, ''), p.v]));
+  const waterMap = { 'خوزستان': 16.9, 'فارس': 9.7, 'کرمان': 7.9, 'خراسان رضوی': 7.7, 'اصفهان': 5.8 };
+  const upd = () => {
+    const pa = D.provinces.find((p) => p.n === a.value);
+    const pb = D.provinces.find((p) => p.n === b.value);
+    const row = (label, va, vb, unit) => `
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:8px">
+        <b style="text-align:left;color:var(--blue)">${va}${unit}</b><span class="hint">${label}</span><b style="color:var(--orange)">${vb}${unit}</b>
+      </div>`;
+    const gh = (n) => ghMap[n] ? fmt(ghMap[n]) + ' ha' : '—';
+    document.getElementById('cmp-result').innerHTML = `
+      <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px">
+        <span style="color:var(--blue)">${a.value}</span><span style="color:var(--orange)">${b.value}</span>
+      </div>
+      ${row('سطح کل زیر کشت', fmt((pa.irr + pa.rain) / 1000, 1) + 'k', fmt((pb.irr + pb.rain) / 1000, 1) + 'k', '')}
+      ${row('گلخانه', gh(a.value), gh(b.value), '')}
+      ${row('سهم آب کشاورزی', waterMap[a.value] ? fmt(waterMap[a.value], 1) + '٪' : '—', waterMap[b.value] ? fmt(waterMap[b.value], 1) + '٪' : '—', '')}
+      <div class="hint">سهم آب فقط برای ۵ استانِ برتر مستند است — بقیه «—»</div>`;
+  };
+  a.addEventListener('change', upd);
+  b.addEventListener('change', upd);
+  upd();
+}
+
+function initShock() {
+  const btn = document.getElementById('shock-btn');
+  const out = document.getElementById('shock-out');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const f = window.DATA.shockFacts[Math.floor(Math.random() * window.DATA.shockFacts.length)];
+    out.style.opacity = 0;
+    setTimeout(() => { out.textContent = f; out.style.transition = 'opacity .4s'; out.style.opacity = 1; }, 150);
+  });
+}
+
 /* ---------- crop details accordion ---------- */
 function renderCropDetails() {
   const list = window.CROP_DETAILS || [];
@@ -387,6 +473,9 @@ function renderAll() {
   renderCropDetails();
   renderYearTravel();
   renderPlayground();
+  renderQuiz();
+  renderComparator();
+  initShock();
   renderQuickNav();
   renderIdeas();
   buildCharts(D);
@@ -1186,7 +1275,7 @@ const SECTION_TITLES = {
   'crop-curricula': 'مفاد آموزشی تک‌محصولی',
   'dev-models': 'مدل‌های توسعه جهان + تورم',
   training: 'نظام ملی آموزش کشاورزان',
-  playground: 'آزمایشگاه تعاملی — مدیر آب',
+  playground: 'آزمایشگاه تعاملی — مدیر آب، کوییز، مقایسه‌گر استان‌ها، عدد شوک',
   dashboard: 'داشبورد',
   'iran-agri': 'کشاورزی ایران',
   'greenhouse-iran': 'گلخانه در ایران',
