@@ -177,6 +177,7 @@ function renderAll() {
   renderTable('tbl-factcheck', D.tblFactCheck);
   renderTable('tbl-sectors', D.tblSectors);
   renderTable('tbl-global-farm', D.tblGlobalFarm);
+  renderTable('tbl-archetypes', D.tblArchetypes);
   renderTable('tbl-census-iran', D.tblCensusIran);
   renderTable('tbl-tech-iran', D.tblTechIran);
   renderTable('tbl-roi-assumptions', D.tblRoiAssumptions);
@@ -922,6 +923,23 @@ function buildCharts(D) {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 1)} kWh/m² در روز` } } },
       scales: { x: { min: 4, max: 6.5, title: { display: true, text: 'kWh/m² در روز' } } },
+    },
+  });
+
+  /* 35 — agri exports champions */
+  new Chart(document.getElementById('ch-agri-exports'), {
+    type: 'bar',
+    data: {
+      labels: D.agriExports.map((c) => c.n),
+      datasets: [{
+        label: 'میلیارد دلار', data: D.agriExports.map((c) => c.v),
+        backgroundColor: D.agriExports.map((c) => c.c), borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 1)} میلیارد دلار` } } },
+      scales: { x: { type: 'logarithmic', title: { display: true, text: 'میلیارد دلار (لگاریتمی)' } } },
     },
   });
 
