@@ -52,14 +52,22 @@
 - فونت Vazirmatn از Google Fonts (در نبود اینترنت به فونت سیستم برمی‌گردد)
 - چاپ‌پذیر (`@media print`)
 
+## 🔐 امنیت
+
+- **CSP** با هش sha256 اسکریپت inline (`script-src 'self' 'sha256-…'`) — بدون unsafe-inline برای JS
+- **server.py** سرور توسعه مقاوم: directory listing غیرفعال، هدرهای `X-Content-Type-Options/nosniff`، `X-Frame-Options DENY`، `Referrer-Policy no-referrer`، `Permissions-Policy`؛ bind فقط روی 127.0.0.1
+- ورودی‌های کاربر (جستجو) فقط برای match استفاده می‌شوند، هرگز به HTML تزریق نمی‌شوند
+- id مسیرها (hash) با allowlist سکشن‌ها اعتبارسنجی می‌شوند قبل از استفاده در selector
+- ⚠️ اگر متن اسکریپت inline تم (head) تغییر کند، هش در CSP meta باید بازمحاسبه شود
+
 ## 🚀 اجرا
 
 ```bash
-# پایتون
-python -m http.server 8081
+# پیشنهادی — سرور امن با هدرهای امنیتی و بدون directory listing
+python server.py            # پورت ۸۰۸۱ (یا: python server.py 3000)
 
-# یا Node
-npx serve .
+# ساده‌تر ولی بدون هدرهای امنیتی
+python -m http.server 8081
 ```
 
 سپس: http://127.0.0.1:8081

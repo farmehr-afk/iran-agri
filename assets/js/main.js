@@ -1017,6 +1017,7 @@ const SECTION_TITLES = {
 
 const SECTION_DESCS = {
   dashboard: 'داشبورد تحلیلی کشاورزی، آب و گلخانه ایران — ۳۴ چارت، ۲۳ جدول، منابع مستند',
+  'greenhouse-iran': 'گلخانه ایران: روند رشد، توزیع استانی، ترکیب محصول، هزینه ساخت و ۱۱ مدل ممکن',
   'food-security': 'آیا با آب فعلی خودکفا می‌شویم؟ خودکفایی مطلق +۱۶–۲۰ bcm غیرممکن؛ هوشمند ~+۳ bcm شدنی',
   plan: 'نقشه راه فازبندی‌شده کاهش ۳۰–۵۰ bcm آب کشاورزی با ۷ اهرم و ۹ گروه استانی',
   capacity: '۴۰۰ هزار هکتار گلخانه شدنی است؟ سقف اکولوژیک ~۴۰۰–۴۵۰ هزار ha، سبد محصول و ۳–۵ میلیون شغل',
@@ -1063,7 +1064,6 @@ function showSection(id, skipHash = false) {
   document.title = `${SECTION_TITLES[id] || id} | ایران · آب و گلخانه`;
   updateMeta(id);
   window.scrollTo({ top: 0, behavior: 'instant' });
-  if (!skipHash && location.hash !== '#/' + id) location.hash = '#/' + id;
   setTimeout(() => Object.values(Chart.instances).forEach((c) => c.resize()), 60);
   closeSidebar();
 }
@@ -1075,13 +1075,22 @@ function closeSidebar() {
 }
 
 function initRouter() {
-  document.querySelectorAll('.tree a, a.home-link, .quick-nav a').forEach((a) =>
+  document.querySelectorAll('.tree a, a.home-link').forEach((a) =>
     a.addEventListener('click', (e) => {
       e.preventDefault();
       const id = a.dataset.sec;
       /* location.hash history می‌سازد → Back/Forward کار می‌کند؛ hashchange خودش showSection را می‌زند */
       if (location.hash !== '#/' + id) location.hash = '#/' + id; else showSection(id, true);
     }));
+  /* quick-nav با delegation — چون renderQuickNav در هر تغییر تم innerHTML را عوض می‌کند و listenerها می‌میرند */
+  const qn = document.getElementById('quick-nav');
+  if (qn) qn.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-sec]');
+    if (!a) return;
+    e.preventDefault();
+    const id = a.dataset.sec;
+    if (location.hash !== '#/' + id) location.hash = '#/' + id; else showSection(id, true);
+  });
   const mb = document.getElementById('menu-btn');
   if (mb) mb.addEventListener('click', () => {
     const open = document.body.classList.toggle('sidebar-open');

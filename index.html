@@ -2,7 +2,12 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cxYpK/wTSewwEDqw7U2kS79tZzDvr/BzeVI9OCkT00Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" />
+  <!-- ⚠️ هش sha256 بالا به اسکریپت inline تم وصل است؛ اگر متن آن اسکریپت تغییر کند باید هش بازمحاسبه شود -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:url" content="http://127.0.0.1:8081/" />
   <title>ایران · کشاورزی، آب و آینده گلخانه‌ای | داشبورد تحلیلی</title>
   <meta name="description" content="آنالیز جامع کشاورزی ایران، سطوح زیر کشت استان‌ها، کشت گلخانه‌ای، مدل‌های جهانی و نقشه راه کاهش ۳۰ تا ۵۰ میلیارد مترمکعبی مصرف آب کشاورزی" />
   <meta property="og:title" content="ایران · آب و گلخانه — داشبورد تحلیلی" />
@@ -937,7 +942,15 @@
   <div class="container cols">
     <div>
       <b>ایران · آب و گلخانه</b> — داشبورد تحلیلی کشاورزی، آب و کشت گلخانه‌ای<br />
-      ساخته‌شده با ❤️ · داده‌ها: وزارت جهاد کشاورزی، FAO، World Bank، Wageningen، مطالعات ۲۰۱۹–۲۰۲۶
+      ساخته‌شده با ❤️ · داده‌ها: وزارت جهاد کشاورزی، Stanford Iran 2040, PNAS, EIA, IMIDRO, Eurostat, USDA
+    </div>
+    <div>
+      <b>صفحات پرکاربرد:</b><br />
+      <a href="#/food-security" data-sec="food-security">امنیت غذایی</a> ·
+      <a href="#/plan" data-sec="plan">نقشه راه آب</a> ·
+      <a href="#/urmia" data-sec="urmia">ارومیه</a> ·
+      <a href="#/ideas" data-sec="ideas">ایده‌ها</a> ·
+      <a href="#/sources" data-sec="sources">منابع</a>
     </div>
     <div>
       <a href="https://github.com/farmehr-afk" target="_blank" rel="noopener">GitHub: farmehr-afk</a><br />
