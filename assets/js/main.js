@@ -160,6 +160,7 @@ function renderAll() {
   renderKpis('kpi-roi', D.kpiRoi);
   renderKpis('kpi-capacity', D.kpiCapacity);
   renderKpis('kpi-urmia', D.kpiUrmia);
+  renderKpis('kpi-dev-models', D.kpiDevModels);
   renderKpis('kpi-waste-files', D.kpiWasteFiles);
   renderKpis('kpi-food-sec', D.kpiFoodSec);
 
@@ -178,6 +179,8 @@ function renderAll() {
   renderTable('tbl-sectors', D.tblSectors);
   renderTable('tbl-global-farm', D.tblGlobalFarm);
   renderTable('tbl-archetypes', D.tblArchetypes);
+  renderTable('tbl-dev-models', D.tblDevModels);
+  renderTable('tbl-inflation-impact', D.tblInflationImpact);
   renderTable('tbl-census-iran', D.tblCensusIran);
   renderTable('tbl-tech-iran', D.tblTechIran);
   renderTable('tbl-roi-assumptions', D.tblRoiAssumptions);
@@ -943,6 +946,40 @@ function buildCharts(D) {
     },
   });
 
+  /* 36 — growth speed comparison */
+  new Chart(document.getElementById('ch-growth-speed'), {
+    type: 'bar',
+    data: {
+      labels: D.growthSpeed.map((g) => g.n),
+      datasets: [{
+        label: 'هکتار در سال', data: D.growthSpeed.map((g) => g.v),
+        backgroundColor: D.growthSpeed.map((g) => g.c), borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x)} هکتار در سال` } } },
+      scales: { x: { type: 'logarithmic', title: { display: true, text: 'هکتار/سال (لگاریتمی)' } } },
+    },
+  });
+
+  /* 37 — Iran inflation trend */
+  new Chart(document.getElementById('ch-inflation'), {
+    type: 'bar',
+    data: {
+      labels: D.inflationTrend.years,
+      datasets: [{
+        label: '٪ تورم سالانه', data: D.inflationTrend.v,
+        backgroundColor: D.inflationTrend.v.map((v) => (v > 45 ? col('#f87171') : col('#facc15'))), borderRadius: 5,
+      }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.y, 1)}٪` } } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'درصد تورم سالانه' } } },
+    },
+  });
+
   /* 32 — water per ha: apple vs solar */
   new Chart(document.getElementById('ch-urmia-water'), {
     type: 'bar',
@@ -1010,6 +1047,7 @@ function buildCharts(D) {
    ROUTER — ناوبری درختی (یک سکشن در هر لحظه) + Back/Forward
    ============================================================ */
 const SECTION_TITLES = {
+  'dev-models': 'مدل‌های توسعه جهان + تورم',
   dashboard: 'داشبورد',
   'iran-agri': 'کشاورزی ایران',
   'greenhouse-iran': 'گلخانه در ایران',
@@ -1034,6 +1072,7 @@ const SECTION_TITLES = {
 };
 
 const SECTION_DESCS = {
+  'dev-models': '۴ موتور توسعه جهانی (آلمریا، چین، کره، ژاپن) و معادله تورم ~۵۰٪ ایران با راه‌حل‌های ضدتورمی',
   dashboard: 'داشبورد تحلیلی کشاورزی، آب و گلخانه ایران — ۳۴ چارت، ۲۳ جدول، منابع مستند',
   'greenhouse-iran': 'گلخانه ایران: روند رشد، توزیع استانی، ترکیب محصول، هزینه ساخت و ۱۱ مدل ممکن',
   'food-security': 'آیا با آب فعلی خودکفا می‌شویم؟ خودکفایی مطلق +۱۶–۲۰ bcm غیرممکن؛ هوشمند ~+۳ bcm شدنی',

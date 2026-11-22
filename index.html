@@ -62,7 +62,7 @@
   <noscript><div style="background:#dc2626;color:#fff;padding:14px 20px;font-family:sans-serif">این داشبورد برای رندر چارت‌ها و ناوبری به جاوااسکریپت نیاز دارد — لطفاً JS مرورگر را فعال کنید.</div></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=116" />
+  <link rel="stylesheet" href="assets/css/style.css?v=117" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -123,6 +123,7 @@
     <details><summary>🚀 توسعه و پرونده‌ها</summary>
       <a href="#/capacity" data-sec="capacity">۴۰۰ هزار هکتار؟</a>
       <a href="#/urmia" data-sec="urmia">مطالعه ارومیه</a>
+      <a href="#/dev-models" data-sec="dev-models">مدل‌های توسعه + تورم</a>
       <a href="#/waste-files" data-sec="waste-files">پرونده‌های هدررفت (خوزستان…)</a>
       <a href="#/prov-crops" data-sec="prov-crops">نقشه کشت استانی</a>
       <a href="#/exports" data-sec="exports">صادرات و همسایه‌ها</a>
@@ -523,6 +524,59 @@
     <div class="faq-list" id="faq-list"><!-- JS --></div>
     <div class="callout">
       سؤال دیگری دارید؟ این داشبورد یک فایل HTML و دو فایل JS است — عملاً «کد جواب» هم در دسترس شماست.
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEV MODELS + INFLATION ================= -->
+<section class="block page-section" id="dev-models">
+  <div class="container">
+    <h2><span class="ico">🏗️</span> مدل‌های توسعه گلخانه جهان — و معادله تورم ایران</h2>
+    <p class="lead">
+      چهار موتور توسعه موفق جهان: آلمریا (سرمایه تعاونی محلی)، چین (مسئولیت شخصی شهردار از ۱۹۸۸)،
+      کره (۷۰–۸۰٪ یارانه + مدل اجاره)، ژاپن (PFAL لوکس). سپس معادله‌ای که هیچ برنامه‌ای نباید نادیده بگیرد:
+      <b>تورم ~۵۰٪ ایران</b> — و اینکه مدل ما چطور ضدتورمی طراحی شده است.
+    </p>
+
+    <div class="kpis" id="kpi-dev-models"><!-- JS --></div>
+
+    <div class="card">
+      <h3>چهار موتور توسعه جهان — ماشه، پول، دولت، کشاورز</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-dev-models"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>سرعت رشد گلخانه — چین در برابر بقیه (هکتار/سال)</h3>
+        <p class="hint">چین در پیک ملی ~۵۰ هزار ha در سال ساخت — هدف ما ۱۲ هزار (برآورد)</p>
+        <div class="chart-wrap"><canvas id="ch-growth-speed"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>تورم ایران ۱۴۰۰–۱۴۰۵ (٪ سالانه)</h3>
+        <p class="hint">مرکز آمار/بانک مرکزی — هر برنامه ۵ ساله باید با این عدد طراحی شود</p>
+        <div class="chart-wrap"><canvas id="ch-inflation"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>معادله تورم — چه چیزی را می‌شکند و راه‌حل ضدتورمی</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-inflation-impact"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <b>چه باید بکند — نسخه نهایی ضدتورمی:</b>
+      ① <b>فاز ۱ را فشرده بساز</b> — تعویق با تورم ۵۰٪ یعنی پرداخت دوبرابر؛
+      ② <b>صکوق گلخانه با بازده محصول‌محور</b> — سرمایه‌ای که ذاتاً ضدتورمی است؛
+      ③ <b>گلخانه صادراتی = سپر ارزی</b> — درآمد دلاری، هزینه ریالی؛ ④ <b>کنتور و جریمه ایندکس‌شده</b> — تورم انضباط آب را از «اختیاری» به «فوری» تبدیل می‌کند؛
+      ⑤ <b>مسئول شخصی سبزی کلان‌شهرها</b> — کپی مستقیم سیاست ۱۹۸۸ چین؛ ⑥ <b>مدل اجاره کره</b> برای جوان‌ها — نه خرید.
+    </div>
+    <div class="callout funny">
+      😄 <b>طنز علمی:</b> با تورم ۵۰٪، بهترین زمان برای ساخت گلخانه «دیروز» بود — و دومین زمانِ خوب «همین امروز» است.
+      الگوی چین هم می‌گوید وقتی شهردار شخصاً پاسخ سبزی شهروندانش باشد، شهردارها هم به گلخانه علاقه‌مند می‌شوند!
     </div>
   </div>
 </section>
@@ -973,7 +1027,7 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/data.js?v=116"></script>
-<script src="assets/js/main.js?v=116"></script>
+<script src="assets/js/data.js?v=117"></script>
+<script src="assets/js/main.js?v=117"></script>
 </body>
 </html>
