@@ -82,6 +82,25 @@ function initTheme() {
   } catch (e) { /* ignore */ }
 }
 
+/* ---------- crop details accordion ---------- */
+function renderCropDetails() {
+  const list = window.CROP_DETAILS || [];
+  const el = document.getElementById('crop-details-list');
+  if (!el || !list.length) return;
+  el.innerHTML = list.map((c) => `
+    <details class="faq-item crop-detail">
+      <summary>${c.icon} ${c.t} <span class="hint" style="display:inline">· ${c.loc} · ${c.h} ساعت</span></summary>
+      <div class="phases-grid">
+        ${c.phases.map((ph) => `
+          <div class="phase-mini">
+            <b>${ph.p}</b> <span class="hint">(${ph.h}h)</span>
+            <ul>${ph.it.map((i) => `<li>${i}</li>`).join('')}</ul>
+          </div>`).join('')}
+      </div>
+      <div class="crop-exam">🎓 معیار قبولی: <b>${c.exam}</b></div>
+    </details>`).join('');
+}
+
 /* ---------- quick nav (خانه) ---------- */
 function renderQuickNav() {
   const el = document.getElementById('quick-nav');
@@ -279,6 +298,7 @@ function renderAll() {
 
   document.getElementById('src-list').innerHTML = D.sources.map((s) => `<li>${s}</li>`).join('');
 
+  renderCropDetails();
   renderQuickNav();
   renderIdeas();
   buildCharts(D);
