@@ -62,7 +62,7 @@
   <noscript><div style="background:#dc2626;color:#fff;padding:14px 20px;font-family:sans-serif">این داشبورد برای رندر چارت‌ها و ناوبری به جاوااسکریپت نیاز دارد — لطفاً JS مرورگر را فعال کنید.</div></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=118" />
+  <link rel="stylesheet" href="assets/css/style.css?v=119" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -125,6 +125,7 @@
       <a href="#/urmia" data-sec="urmia">مطالعه ارومیه</a>
       <a href="#/dev-models" data-sec="dev-models">مدل‌های توسعه + تورم</a>
       <a href="#/training" data-sec="training">نظام آموزش کشاورزان</a>
+      <a href="#/zones" data-sec="zones">نقشه منع کشت و بازیگران</a>
       <a href="#/waste-files" data-sec="waste-files">پرونده‌های هدررفت (خوزستان…)</a>
       <a href="#/prov-crops" data-sec="prov-crops">نقشه کشت استانی</a>
       <a href="#/exports" data-sec="exports">صادرات و همسایه‌ها</a>
@@ -626,6 +627,65 @@
   </div>
 </section>
 
+<!-- ================= NO-GO ZONES + INSTITUTIONS ================= -->
+<section class="block page-section" id="zones">
+  <div class="container">
+    <h2><span class="ico">🚫</span> نقشه منع کشت، گلخانه‌های غیرتوجیهی و بازیگران نظام</h2>
+    <p class="lead">
+      دو نقشه مکمل: ① کجاها «نباید» کشت کرد و کجاها گلخانه حتی اثر منفی اقتصادی دارد (گرمایش گاز، کولینگ بی‌آب، دور از بازار)؛
+      ② چه کسی چه نقشی دارد — وزارتخانه‌ها، بانک‌ها و دانشگاه‌ها — تا این نقشه راه بدون مالک نماند.
+    </p>
+
+    <div class="kpis" id="kpi-zones"><!-- JS --></div>
+
+    <div class="card">
+      <h3>مناطق ممنوع یا محدود کشت — با دلیل فنی و جایگزین</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-no-cultivate"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>گلخانه در کجا اثر منفی دارد؟ — گرمایش زمستانه (برآورد میلیون تومان/ha/سال)</h3>
+        <p class="hint">کوهستان بدون ژئوترمال: گاز گرمایش ۴۰–۶۰٪ هزینه تولید است — یعنی «نه»</p>
+        <div class="chart-wrap"><canvas id="ch-heating"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>شش شرایطی که گلخانه آنجا توجیه ندارد</h3>
+        <div class="tbl-wrap">
+          <table class="tbl" id="tbl-gh-nogo"><!-- JS --></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout red">
+      <b>قاعده ساده برای شهردارها و جهادهای استان:</b> گلخانه جایی سودده است که هم <b>آب</b> دارد، هم <b>گرمایی ارزان یا خورشید</b>، هم <b>جاده و بازار</b>.
+      اگر یکی از این سه نبود، اول آن را بساز (ژئوترمال/خورشیدی/جاده) — وگرنه پول گلخانه را بده به کشت باز کم‌آب همان منطقه تا تعطیل شود!
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>بازیگران نظام — چه کسی چه نقشی در این نقشه راه دارد؟</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-institutions"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>دانشگاه‌ها — تخصص و نقش در نظام آموزش/پژوهش</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-universities"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <b>مجموعه‌ای که هلند به آن می‌گوید triple helix و به آن $۸۵k به ازای هر کارگر می‌دهد:</b>
+      دولت + دانشگاه + صنعت، در یک ساختمان. ایران همه اجزا را دارد — ۵۰ دانشکده کشاورزی، نظام مهندسی با هزاران کارشناس، بانک کشاورزی، تعاون روستایی —
+      فقط دور هم نیستند. نظام آموزش «کشاورزِ مدرن» + قطب‌های دانشگاهی، همان دورهم‌آوردن است.
+    </div>
+  </div>
+</section>
+
 <!-- ================= WASTE FILES ================= -->
 <section class="block page-section" id="waste-files">
   <div class="container">
@@ -1072,7 +1132,7 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/data.js?v=118"></script>
-<script src="assets/js/main.js?v=118"></script>
+<script src="assets/js/data.js?v=119"></script>
+<script src="assets/js/main.js?v=119"></script>
 </body>
 </html>

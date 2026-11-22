@@ -162,6 +162,11 @@ function renderAll() {
   renderKpis('kpi-urmia', D.kpiUrmia);
   renderKpis('kpi-dev-models', D.kpiDevModels);
   renderKpis('kpi-training', D.kpiTraining);
+  renderKpis('kpi-zones', D.kpiZones);
+  renderTable('tbl-no-cultivate', D.tblNoCultivate);
+  renderTable('tbl-gh-nogo', D.tblGhNoGo);
+  renderTable('tbl-institutions', D.tblInstitutions);
+  renderTable('tbl-universities', D.tblUniversities);
   renderTable('tbl-training-levels', D.tblTrainingLevels);
   renderTable('tbl-training-tracks', D.tblTrainingTracks);
   renderTable('tbl-training-delivery', D.tblTrainingDelivery);
@@ -984,6 +989,23 @@ function buildCharts(D) {
     },
   });
 
+  /* 38 — heating cost by zone */
+  new Chart(document.getElementById('ch-heating'), {
+    type: 'bar',
+    data: {
+      labels: D.chHeatingCost.map((c) => c.n),
+      datasets: [{
+        label: 'میلیون تومان/ha/سال (برآورد)', data: D.chHeatingCost.map((c) => c.v),
+        backgroundColor: D.chHeatingCost.map((c) => c.c), borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x)} میلیون تومان` } } },
+      scales: { x: { beginAtZero: true, title: { display: true, text: 'هزینه گرمایش زمستانه (برآورد)' } } },
+    },
+  });
+
   /* 32 — water per ha: apple vs solar */
   new Chart(document.getElementById('ch-urmia-water'), {
     type: 'bar',
@@ -1051,6 +1073,7 @@ function buildCharts(D) {
    ROUTER — ناوبری درختی (یک سکشن در هر لحظه) + Back/Forward
    ============================================================ */
 const SECTION_TITLES = {
+  zones: 'نقشه منع کشت و بازیگران',
   'dev-models': 'مدل‌های توسعه جهان + تورم',
   training: 'نظام ملی آموزش کشاورزان',
   dashboard: 'داشبورد',
@@ -1077,6 +1100,7 @@ const SECTION_TITLES = {
 };
 
 const SECTION_DESCS = {
+  zones: 'کجاها نباید کشت کرد، گلخانه کجا توجیه ندارد (گرمایش گاز) و نقش هر وزارتخانه و دانشگاه در نقشه راه',
   training: 'نظام ملی آموزش کشاورزان و باغداران: ۴ سطح مدرک، ۷ رشته، ~۲۰k مربی، بودجه ~$۴۰۰M/۵ سال، اهداف عددی تا ۱۴۲۰',
   'dev-models': '۴ موتور توسعه جهانی (آلمریا، چین، کره، ژاپن) و معادله تورم ~۵۰٪ ایران با راه‌حل‌های ضدتورمی',
   dashboard: 'داشبورد تحلیلی کشاورزی، آب و گلخانه ایران — ۳۴ چارت، ۲۳ جدول، منابع مستند',
