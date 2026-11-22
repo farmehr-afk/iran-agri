@@ -1303,6 +1303,33 @@ window.DATA = {
     '🚫 ایران ۴٫۲۹ میلیون بهره‌بردار کشاورزی دارد — اما فقط ~۲٪ تحصیلات کشاورزی فوق‌دیپلم+.',
   ],
 
+  /* ================= مطالب مرتبط (لینک داخلی سئو) ================= */
+  relatedMap: {
+    dashboard: ['food-security', 'plan', 'capacity'],
+    'iran-agri': ['greenhouse-iran', 'iran-census', 'global-farm'],
+    'greenhouse-iran': ['capacity', 'dev-models', 'training'],
+    world: ['global-farm', 'compare', 'exports'],
+    'global-farm': ['training', 'capacity', 'compare'],
+    plan: ['yearly', 'investment', 'food-security'],
+    yearly: ['roi', 'plan', 'investment'],
+    investment: ['roi', 'compare', 'plan'],
+    roi: ['investment', 'capacity', 'compare'],
+    capacity: ['training', 'dev-models', 'plan'],
+    urmia: ['waste-files', 'capacity', 'dev-models'],
+    'dev-models': ['capacity', 'training', 'roi'],
+    'waste-files': ['urmia', 'plan', 'capacity'],
+    'food-security': ['plan', 'exports', 'capacity'],
+    training: ['crop-curricula', 'global-farm', 'capacity'],
+    'crop-curricula': ['training', 'global-farm', 'exports'],
+    'prov-crops': ['plan', 'capacity', 'training'],
+    exports: ['compare', 'global-farm', 'prov-crops'],
+    compare: ['exports', 'roi', 'global-farm'],
+    ideas: ['capacity', 'dev-models', 'food-security'],
+    'models-iran': ['global-farm', 'capacity', 'training'],
+    sources: ['food-security', 'capacity', 'global-farm'],
+    zones: ['capacity', 'prov-crops', 'training'],
+  },
+
   /* ================= منابع ================= */
   sources: [
     'Stanford Iran 2040 — <a href="https://iranian-studies.stanford.edu/iran-2040-project/publications/national-adaptation-plan-water-scarcity-iran" target="_blank">A National Adaptation Plan for Water Scarcity in Iran</a>',

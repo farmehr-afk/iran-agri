@@ -22,6 +22,9 @@
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f2f6fc" media="(prefers-color-scheme: light)" />
   <link rel="canonical" href="http://127.0.0.1:8081/" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="sitemap" type="application/xml" href="sitemap.xml" />
   <link rel="humans" href="humans.txt" />
   <script type="application/ld+json">
@@ -62,7 +65,7 @@
   <noscript><div style="background:#dc2626;color:#fff;padding:14px 20px;font-family:sans-serif">این داشبورد برای رندر چارت‌ها و ناوبری به جاوااسکریپت نیاز دارد — لطفاً JS مرورگر را فعال کنید.</div></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=123" />
+  <link rel="stylesheet" href="assets/css/style.css?v=124" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -75,6 +78,15 @@
         document.documentElement.setAttribute('data-theme', t);
       } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
     })();
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "HowTo",
+    "name": "نقشه راه کاهش ۳۰–۵۰ میلیارد مترمکعب آب کشاورزی ایران",
+    "step": [
+      { "@type": "HowToStep", "name": "فاز ۱ — انضباط آب (۱۴۰۴–۱۴۰۸)", "text": "کنتور هوشمند ۸۰۰ هزار چاه، بستن ۱۵۰–۲۰۰ هزار چاه غیرمجاز، حذف برق رایگان، ۵۰ هزار ha گلخانه، ۸–۱۰ bcm صرفه‌جویی" },
+      { "@type": "HowToStep", "name": "فاز ۲ — مقیاس (۱۴۰۹–۱۴۱۳)", "text": "+۲M ha آبیاری نوین با سقف حوضه‌ای، ۱۲۰ هزار ha گلخانه تجمعی، پساب ۴ bcm، صادرات گلخانه‌ای ۱ میلیارد دلار" },
+      { "@type": "HowToStep", "name": "فاز ۳ — تعادل پایدار (۱۴۱۴–۱۴۲۰)", "text": "استراحت زمین ۱–۱٫۵M ha، بازچرخانی ۵ bcm، صادرات ۲ میلیارد دلاری، توقف کسری آبخوان" }
+    ] }
   </script>
 </head>
 <body>
@@ -1233,8 +1245,13 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/crop-details.js?v=123"></script>
-<script src="assets/js/data.js?v=123"></script>
-<script src="assets/js/main.js?v=123"></script>
+<script src="assets/js/crop-details.js?v=124"></script>
+<script src="assets/js/data.js?v=124"></script>
+<script src="assets/js/main.js?v=124"></script>
+<script>
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
 </body>
 </html>

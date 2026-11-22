@@ -442,6 +442,20 @@ footer.site .cols { display: flex; gap: 30px; flex-wrap: wrap; justify-content: 
 }
 .jstation.last .jstat { background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); }
 
+/* ---------- Crumbs + related ---------- */
+#crumbs {
+  display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+  padding: 10px 20px 0; font-size: 12.5px; color: var(--muted);
+}
+#crumbs a { color: var(--blue); font-weight: 600; }
+.related {
+  margin-top: 18px; padding: 10px 14px; border-radius: 12px; font-size: 13px;
+  border: 1px dashed var(--line); background: var(--chip-bg);
+}
+.related b { color: var(--text); }
+.related a { margin-inline: 4px; color: var(--blue); font-weight: 700; }
+.related a:hover { text-decoration: underline; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 720px) {
   nav.links { margin-inline-start: 0; }

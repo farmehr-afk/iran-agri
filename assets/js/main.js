@@ -479,6 +479,12 @@ function renderAll() {
   renderQuickNav();
   renderIdeas();
   buildCharts(D);
+  renderRelated();
+  document.querySelectorAll('canvas').forEach((cv) => {
+    const card = cv.closest('.card');
+    const h = card && card.querySelector('h3');
+    if (h) { cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', h.textContent.trim()); }
+  });
 }
 
 /* ---------- ideas lab ---------- */
@@ -1267,6 +1273,21 @@ function buildCharts(D) {
   });
 }
 
+/* ---------- related links (مِش داخلی سئو) ---------- */
+function renderRelated() {
+  const D = window.DATA;
+  document.querySelectorAll('.page-section').forEach((sec) => {
+    const rel = D.relatedMap[sec.id];
+    if (!rel) return;
+    sec.querySelector('.related')?.remove();
+    const div = document.createElement('div');
+    div.className = 'related';
+    div.innerHTML = '<b>مطالب مرتبط:</b> ' + rel.map((r) =>
+      `<a href="#/${r}" data-sec="${r}">${SECTION_TITLES[r] || r}</a>`).join(' · ');
+    sec.appendChild(div);
+  });
+}
+
 /* ============================================================
    ROUTER — ناوبری درختی (یک سکشن در هر لحظه) + Back/Forward
    ============================================================ */
@@ -1334,6 +1355,49 @@ function updateMeta(id) {
   if (og) og.setAttribute('content', desc);
 }
 
+function renderCrumbs(id) {
+  let crumbs = document.getElementById('crumbs');
+  if (!crumbs) {
+    crumbs = document.createElement('nav');
+    crumbs.id = 'crumbs';
+    crumbs.setAttribute('aria-label', 'مسیر صفحه');
+    const page = document.getElementById('page');
+    page.prepend(crumbs);
+  }
+  const group = {
+    'iran-agri': 'پایه داده‌ای ایران', 'greenhouse-iran': 'پایه داده‌ای ایران', 'iran-census': 'پایه داده‌ای ایران',
+    world: 'تجربه جهانی', 'global-farm': 'تجربه جهانی',
+    plan: 'آب و اقتصاد', yearly: 'آب و اقتصاد', investment: 'آب و اقتصاد', roi: 'آب و اقتصاد', 'food-security': 'آب و اقتصاد',
+    capacity: 'توسعه و پرونده‌ها', urmia: 'توسعه و پرونده‌ها', 'dev-models': 'توسعه و پرونده‌ها', 'waste-files': 'توسعه و پرونده‌ها',
+    'prov-crops': 'توسعه و پرونده‌ها', exports: 'توسعه و پرونده‌ها', compare: 'توسعه و پرونده‌ها',
+    ideas: 'ایده‌ها و مدل', 'models-iran': 'ایده‌ها و مدل', training: 'ایده‌ها و مدل', 'crop-curricula': 'ایده‌ها و مدل', zones: 'ایده‌ها و مدل',
+  };
+  const t = SECTION_TITLES[id] || id;
+  crumbs.innerHTML = id === 'dashboard'
+    ? `<a href="#/dashboard" data-sec="dashboard">🏠 خانه</a>`
+    : `<a href="#/dashboard" data-sec="dashboard">🏠 خانه</a> › <span class="hint">${group[id] || ''}</span> › <b>${t}</b>`;
+  crumbs.style.display = id === 'dashboard' ? 'none' : 'flex';
+}
+
+function updateBreadcrumbLD(id) {
+  const t = SECTION_TITLES[id] || id;
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'خانه', item: 'http://127.0.0.1:8081/' },
+      { '@type': 'ListItem', position: 2, name: t, item: 'http://127.0.0.1:8081/#/' + id },
+    ],
+  };
+  let el = document.getElementById('ld-breadcrumb');
+  if (!el) {
+    el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.id = 'ld-breadcrumb';
+    document.head.appendChild(el);
+  }
+  el.textContent = JSON.stringify(ld);
+}
+
 function showSection(id, skipHash = false) {
   const ids = [...document.querySelectorAll('.page-section')].map((s) => s.id);
   if (!ids.includes(id)) id = 'dashboard';
@@ -1351,6 +1415,8 @@ function showSection(id, skipHash = false) {
   });
   document.title = `${SECTION_TITLES[id] || id} | ایران · آب و گلخانه`;
   updateMeta(id);
+  renderCrumbs(id);
+  updateBreadcrumbLD(id);
   window.scrollTo({ top: 0, behavior: 'instant' });
   setTimeout(() => Object.values(Chart.instances).forEach((c) => c.resize()), 60);
   closeSidebar();

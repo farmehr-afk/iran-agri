@@ -1,15 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>http://127.0.0.1:8081/</loc><priority>1.0</priority></url>
-  <url><loc>http://127.0.0.1:8081/#/food-security</loc><priority>0.9</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/iran-agri</loc><priority>0.6</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/greenhouse-iran</loc><priority>0.6</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/iran-census</loc><priority>0.6</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/world</loc><priority>0.6</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/global-farm</loc><priority>0.7</priority></url>
   <url><loc>http://127.0.0.1:8081/#/plan</loc><priority>0.9</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/yearly</loc><priority>0.6</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/investment</loc><priority>0.6</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/roi</loc><priority>0.6</priority></url>
   <url><loc>http://127.0.0.1:8081/#/capacity</loc><priority>0.8</priority></url>
   <url><loc>http://127.0.0.1:8081/#/urmia</loc><priority>0.8</priority></url>
-  <url><loc>http://127.0.0.1:8081/#/ideas</loc><priority>0.8</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/dev-models</loc><priority>0.7</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/training</loc><priority>0.8</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/crop-curricula</loc><priority>0.8</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/zones</loc><priority>0.6</priority></url>
   <url><loc>http://127.0.0.1:8081/#/waste-files</loc><priority>0.7</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/food-security</loc><priority>0.9</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/prov-crops</loc><priority>0.6</priority></url>
   <url><loc>http://127.0.0.1:8081/#/exports</loc><priority>0.7</priority></url>
   <url><loc>http://127.0.0.1:8081/#/compare</loc><priority>0.7</priority></url>
-  <url><loc>http://127.0.0.1:8081/#/global-farm</loc><priority>0.7</priority></url>
-  <url><loc>http://127.0.0.1:8081/#/iran-census</loc><priority>0.6</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/ideas</loc><priority>0.8</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/models-iran</loc><priority>0.6</priority></url>
+  <url><loc>http://127.0.0.1:8081/#/faq</loc><priority>0.5</priority></url>
   <url><loc>http://127.0.0.1:8081/#/sources</loc><priority>0.5</priority></url>
 </urlset>
