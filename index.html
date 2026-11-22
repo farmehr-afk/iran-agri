@@ -62,7 +62,7 @@
   <noscript><div style="background:#dc2626;color:#fff;padding:14px 20px;font-family:sans-serif">این داشبورد برای رندر چارت‌ها و ناوبری به جاوااسکریپت نیاز دارد — لطفاً JS مرورگر را فعال کنید.</div></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=117" />
+  <link rel="stylesheet" href="assets/css/style.css?v=118" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -124,6 +124,7 @@
       <a href="#/capacity" data-sec="capacity">۴۰۰ هزار هکتار؟</a>
       <a href="#/urmia" data-sec="urmia">مطالعه ارومیه</a>
       <a href="#/dev-models" data-sec="dev-models">مدل‌های توسعه + تورم</a>
+      <a href="#/training" data-sec="training">نظام آموزش کشاورزان</a>
       <a href="#/waste-files" data-sec="waste-files">پرونده‌های هدررفت (خوزستان…)</a>
       <a href="#/prov-crops" data-sec="prov-crops">نقشه کشت استانی</a>
       <a href="#/exports" data-sec="exports">صادرات و همسایه‌ها</a>
@@ -581,6 +582,50 @@
   </div>
 </section>
 
+<!-- ================= TRAINING ================= -->
+<section class="block page-section" id="training">
+  <div class="container">
+    <h2><span class="ico">🎓</span> نظام ملی آموزش کشاورزان — «کشاورزِ مدرن»</h2>
+    <p class="lead">
+      برنامه جامع ۱۴۰۴–۱۴۲۰ برای ۴٫۲۹ میلیون بهره‌بردار: چهار سطح مدرک پلکانی، هفت رشته تخصصی (گلخانه، باغ، زراعت باز، آب دقیق، دیجیتال، قارچ، گل و دارویی)،
+      مربی‌گری روستایی و اهرم «آموزش = کلید تسهیلات». سند کامل و عمیق در ریپو: <b>docs/training-program.md</b>.
+    </p>
+
+    <div class="kpis" id="kpi-training"><!-- JS --></div>
+
+    <div class="card">
+      <h3>نردبان چهار سطح مدرک</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-training-levels"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>هفت رشته تخصصی سطح ۲ — سرفصل و خروجی شغلی</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-training-tracks"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>اجرا — چگونه به ۴ میلیون نفر می‌رسیم؟</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-training-delivery"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <b>سه قاعده طلایی:</b> ① <b>یادگیری با انجام</b> — ۶۰٪ ساعت‌ها عملی در مزرعه خودِ کشاورز (الگوی FAO FFS)؛
+      ② <b>صوتی اول</b> — همه محتوا برای ۲۳٪ بی‌سواد و کشاورز ۵۵ ساله قابل مصرف است؛
+      ③ <b>آموزش = کلید منابع</b> — وام، یارانه و حق‌آبی فقط با مدرک (الگوی کره و آلمان). بدون این سه، آموزش یعنی گواهی‌های قلابی و سم‌های بی‌شمار.
+    </div>
+    <div class="callout funny">
+      😄 <b>طنز علمی:</b> چین برای اینکه شهردارها به سبزی مردم اهمیت بدهند،شان مسئول شخصی‌شان کرد.
+      در ایران هم اگر مدرک کشاورزی شرط وام باشد، ظرف یک سال همه با «مربی روستایی» دوست می‌شوند!
+    </div>
+  </div>
+</section>
+
 <!-- ================= WASTE FILES ================= -->
 <section class="block page-section" id="waste-files">
   <div class="container">
@@ -1027,7 +1072,7 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/data.js?v=117"></script>
-<script src="assets/js/main.js?v=117"></script>
+<script src="assets/js/data.js?v=118"></script>
+<script src="assets/js/main.js?v=118"></script>
 </body>
 </html>

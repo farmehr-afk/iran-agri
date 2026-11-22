@@ -161,6 +161,10 @@ function renderAll() {
   renderKpis('kpi-capacity', D.kpiCapacity);
   renderKpis('kpi-urmia', D.kpiUrmia);
   renderKpis('kpi-dev-models', D.kpiDevModels);
+  renderKpis('kpi-training', D.kpiTraining);
+  renderTable('tbl-training-levels', D.tblTrainingLevels);
+  renderTable('tbl-training-tracks', D.tblTrainingTracks);
+  renderTable('tbl-training-delivery', D.tblTrainingDelivery);
   renderKpis('kpi-waste-files', D.kpiWasteFiles);
   renderKpis('kpi-food-sec', D.kpiFoodSec);
 
@@ -1048,6 +1052,7 @@ function buildCharts(D) {
    ============================================================ */
 const SECTION_TITLES = {
   'dev-models': 'مدل‌های توسعه جهان + تورم',
+  training: 'نظام ملی آموزش کشاورزان',
   dashboard: 'داشبورد',
   'iran-agri': 'کشاورزی ایران',
   'greenhouse-iran': 'گلخانه در ایران',
@@ -1072,6 +1077,7 @@ const SECTION_TITLES = {
 };
 
 const SECTION_DESCS = {
+  training: 'نظام ملی آموزش کشاورزان و باغداران: ۴ سطح مدرک، ۷ رشته، ~۲۰k مربی، بودجه ~$۴۰۰M/۵ سال، اهداف عددی تا ۱۴۲۰',
   'dev-models': '۴ موتور توسعه جهانی (آلمریا، چین، کره، ژاپن) و معادله تورم ~۵۰٪ ایران با راه‌حل‌های ضدتورمی',
   dashboard: 'داشبورد تحلیلی کشاورزی، آب و گلخانه ایران — ۳۴ چارت، ۲۳ جدول، منابع مستند',
   'greenhouse-iran': 'گلخانه ایران: روند رشد، توزیع استانی، ترکیب محصول، هزینه ساخت و ۱۱ مدل ممکن',
