@@ -62,7 +62,7 @@
   <noscript><div style="background:#dc2626;color:#fff;padding:14px 20px;font-family:sans-serif">این داشبورد برای رندر چارت‌ها و ناوبری به جاوااسکریپت نیاز دارد — لطفاً JS مرورگر را فعال کنید.</div></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=121" />
+  <link rel="stylesheet" href="assets/css/style.css?v=122" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -135,6 +135,7 @@
 
     <details><summary>💡 ایده‌ها و مدل</summary>
       <a href="#/ideas" data-sec="ideas">آزمایشگاه ایده‌ها</a>
+      <a href="#/playground" data-sec="playground">آزمایشگاه تعاملی 🎮</a>
       <a href="#/models-iran" data-sec="models-iran">مدل پیشنهادی برای ایران</a>
     </details>
 
@@ -165,6 +166,15 @@
 
   <h2 style="font-size:18px;margin:26px 0 12px">🧭 ادامه مسیر — از کجا شروع کنید؟</h2>
   <div class="quick-nav" id="quick-nav"><!-- JS --></div>
+
+  <div class="card" style="margin-top:22px" id="year-travel">
+    <h3>⏳ زمان‌گرد — ایران را در سال دلخواه ببین</h3>
+    <p class="hint">اسلایدر را بکش: سناریوی اصلی از ۱۴۰۴ تا ۱۴۲۰ با شمارنده‌های زنده</p>
+    <input type="range" id="year-slider" min="0" max="16" value="0" style="width:100%;accent-color:var(--blue)" />
+    <div style="text-align:center;font-size:26px;font-weight:900;margin:6px 0" id="yt-year">۱۴۰۴</div>
+    <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0" id="yt-stats"><!-- JS --></div>
+    <div class="bar-row"><span class="lbl">پیشرفت به هدف ۴۰ bcm</span><span class="bar"><i id="yt-bar" style="width:4%"></i></span><span class="val" id="yt-bar-val">۴٪</span></div>
+  </div>
 </div>
 
 <!-- ================= IRAN AGRICULTURE ================= -->
@@ -723,6 +733,37 @@
   </div>
 </section>
 
+<!-- ================= PLAYGROUND ================= -->
+<section class="block page-section" id="playground">
+  <div class="container">
+    <h2><span class="ico">🎮</span> آزمایشگاه تعاملی — تو مدیر آب کشور هستی!</h2>
+    <p class="lead">
+      هدف: کم کردن <b>۴۰ میلیارد مترمکعب</b> از مصرف آب کشاورزی. ابزارها جلوی توست — تیک بزن، بودجه و اثر ببین، و ببین
+      برنامه‌ات به بحران مهار می‌شود یا نه. قواعد بازی = قواعد واقعی داده‌ها (اثر جهش، هدررفت، تورم).
+    </p>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>🎮 شبیه‌ساز مدیر آب — اهرم‌ها را انتخاب کن</h3>
+        <div id="levers-play"><!-- JS --></div>
+        <div class="kpis" style="margin:14px 0" id="play-kpis"><!-- JS --></div>
+        <div class="bar-row"><span class="lbl">مجموع صرفه‌جویی</span><span class="bar"><i id="play-bar" style="width:0%;--accent:var(--blue)"></i></span><span class="val" id="play-bar-val">۰ bcm</span></div>
+        <div class="bar-row"><span class="lbl">هزینه (میلیارد دلار)</span><span class="bar"><i id="play-cost" style="width:0%;--accent:var(--orange)"></i></span><span class="val" id="play-cost-val">۰</span></div>
+        <div class="callout" id="play-verdict" style="margin:10px 0 0">حداقل یک اهرم را انتخاب کن...</div>
+      </div>
+      <div class="card">
+        <h3>💧 سفر یک قطره آب — شش ایستگاه</h3>
+        <p class="hint">مسیر واقعی قطره در ایران: کجا گم می‌شود و کجا ارزش می‌سازد</p>
+        <div class="journey" id="journey-list"><!-- JS --></div>
+      </div>
+    </div>
+
+    <div class="callout funny">
+      😄 <b>قاعده بازی:</b> اگر فقط «قطره‌ای» را زدی و «کنترل چاه‌ها» را نزنی، برنامه از تو تشکر می‌کند و آبخوان‌ها گریه می‌کنند — اثر جهش یادت نرفته؟
+    </div>
+  </div>
+</section>
+
 <!-- ================= WASTE FILES ================= -->
 <section class="block page-section" id="waste-files">
   <div class="container">
@@ -1170,7 +1211,7 @@
 
 <script src="vendor/chart.umd.js?v=447"></script>
 <script src="assets/js/crop-details.js?v=121"></script>
-<script src="assets/js/data.js?v=121"></script>
-<script src="assets/js/main.js?v=121"></script>
+<script src="assets/js/data.js?v=122"></script>
+<script src="assets/js/main.js?v=122"></script>
 </body>
 </html>

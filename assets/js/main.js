@@ -101,6 +101,92 @@ function renderCropDetails() {
     </details>`).join('');
 }
 
+/* ---------- year travel slider (خانه) ---------- */
+function renderYearTravel() {
+  const D = window.DATA;
+  const slider = document.getElementById('year-slider');
+  const yearEl = document.getElementById('yt-year');
+  const statsEl = document.getElementById('yt-stats');
+  const barEl = document.getElementById('yt-bar');
+  const barVal = document.getElementById('yt-bar-val');
+  if (!slider) return;
+  const cum = (arr, i) => { let t = 0; for (let k = 0; k <= i; k++) t += arr[k]; return t; };
+  const upd = () => {
+    const i = +slider.value;
+    const y = D.yearlyPlan[i];
+    yearEl.textContent = y.y;
+    const inv = cum(D.yearlyPlan.map((r) => r.invest), i);
+    const tiles = [
+      { v: fmt(y.ghCum * 1000), l: 'گلخانه تجمعی (ha)', c: '#4ade80' },
+      { v: fmt(y.water, 1), l: 'صرفه‌جویی آب (bcm/سال)', c: '#38bdf8' },
+      { v: fmt(inv, 1), l: 'سرمایه تاکنون ($B)', c: '#fb923c' },
+      { v: fmt(y.prod, 1), l: 'تولید گلخانه (M t)', c: '#a3e635' },
+      { v: fmt(y.agri, 1), l: 'صادرات کشاورزی ($B)', c: '#2dd4bf' },
+    ];
+    statsEl.innerHTML = tiles.map((t) => `
+      <div class="kpi" style="--accent:${t.c};padding:10px 12px">
+        <div class="v" style="font-size:20px">${t.v}</div>
+        <div class="l">${t.l}</div>
+      </div>`).join('');
+    const pct = Math.round((y.water / 40) * 100);
+    barEl.style.width = Math.min(pct, 100) + '%';
+    barVal.textContent = fmt(pct) + '٪';
+  };
+  slider.addEventListener('input', upd);
+  upd();
+}
+
+/* ---------- playground (مدیر آب + سفر قطره) ---------- */
+function renderPlayground() {
+  const D = window.DATA;
+  /* journey */
+  const jEl = document.getElementById('journey-list');
+  if (jEl) jEl.innerHTML = D.journeyStations.map((st, i) => `
+    <div class="jstation ${i === D.journeyStations.length - 1 ? 'last' : ''}">
+      <div class="jicon">${st.icon}</div>
+      <div class="jbody">
+        <b>${st.t}</b>
+        <p>${st.body}</p>
+        <span class="jstat">${st.stat}</span>
+      </div>
+    </div>`).join('');
+  /* scenario builder */
+  const wrap = document.getElementById('levers-play');
+  if (!wrap) return;
+  wrap.innerHTML = D.leverPlay.map((l, i) => `
+    <label class="play-lever">
+      <input type="checkbox" data-i="${i}" />
+      <span><b>${l.n}</b> — <span class="hint">${l.bcm} bcm · ~${l.cost} میلیارد دلار${l.note ? ' · ' + l.note : ''}</span></span>
+    </label>`).join('');
+  const upd = () => {
+    let bcm = 0, cost = 0, ghOn = false, dripNoCtrl = false, anyCtrl = false;
+    wrap.querySelectorAll('input:checked').forEach((cb) => {
+      const l = D.leverPlay[+cb.dataset.i];
+      bcm += l.bcm; cost += l.cost;
+      if (l.n.includes('گلخانه')) ghOn = true;
+      if (l.n.includes('قطره‌ای')) dripNoCtrl = true;
+      if (l.n.includes('کنتور')) anyCtrl = true;
+    });
+    const pct = Math.min(Math.round((bcm / 40) * 100), 100);
+    document.getElementById('play-bar').style.width = pct + '%';
+    document.getElementById('play-bar-val').textContent = fmt(bcm, 1) + ' bcm';
+    document.getElementById('play-cost').style.width = Math.min(Math.round((cost / 40) * 100), 100) + '%';
+    document.getElementById('play-cost-val').textContent = fmt(cost, 1);
+    const vEl = document.getElementById('play-verdict');
+    let verdict;
+    if (bcm === 0) verdict = 'حداقل یک اهرم را انتخاب کن...';
+    else if (bcm < 25) verdict = '🔴 بحران ادامه دارد! فقط ' + fmt(bcm, 1) + ' bcm — به ۴۰ نمی‌رسی؛ اهرم‌های بزرگ‌تر (اصلاح الگو، گلخانه) را هم بزن.';
+    else if (bcm < 35) verdict = '🟡 مسیر درست است ولی هنوز کافی نیست: ' + fmt(bcm, 1) + ' bcm. یک اهرم بزرگ دیگر اضافه کن.';
+    else if (bcm <= 45) verdict = '🟢 آفرین! ' + fmt(bcm, 1) + ' bcm — برنامه‌ات بحران را مهار می‌کند. بودجه ' + fmt(cost, 1) + ' میلیارد دلار.' + (ghOn ? ' + ' + fmt(Math.round((D.leverPlay[2].bcm / 5) * 600)) + ' شغل مستقیم از گلخانه.' : '');
+    else verdict = '🚀 فراتر از هدف! ' + fmt(bcm, 1) + ' bcm — سناریوی تهاجمی خودِ توست. فقط چک کن بودجه و اجتماعی‌پذیری‌اش...';
+    if (dripNoCtrl && !anyCtrl) verdict += ' ⚠️ و یادت نرفت: قطره‌ای بدون کنترل چاه = اثر جهش!';
+    vEl.innerHTML = verdict;
+    vEl.style.borderColor = bcm >= 35 ? 'color-mix(in srgb, var(--green) 40%, transparent)' : bcm >= 25 ? 'color-mix(in srgb, var(--yellow) 40%, transparent)' : 'color-mix(in srgb, var(--red) 40%, transparent)';
+  };
+  wrap.addEventListener('change', upd);
+  upd();
+}
+
 /* ---------- quick nav (خانه) ---------- */
 function renderQuickNav() {
   const el = document.getElementById('quick-nav');
@@ -299,6 +385,8 @@ function renderAll() {
   document.getElementById('src-list').innerHTML = D.sources.map((s) => `<li>${s}</li>`).join('');
 
   renderCropDetails();
+  renderYearTravel();
+  renderPlayground();
   renderQuickNav();
   renderIdeas();
   buildCharts(D);
@@ -1098,6 +1186,7 @@ const SECTION_TITLES = {
   'crop-curricula': 'مفاد آموزشی تک‌محصولی',
   'dev-models': 'مدل‌های توسعه جهان + تورم',
   training: 'نظام ملی آموزش کشاورزان',
+  playground: 'آزمایشگاه تعاملی — مدیر آب',
   dashboard: 'داشبورد',
   'iran-agri': 'کشاورزی ایران',
   'greenhouse-iran': 'گلخانه در ایران',
@@ -1122,6 +1211,7 @@ const SECTION_TITLES = {
 };
 
 const SECTION_DESCS = {
+  playground: 'شبیه‌ساز تعاملی مدیر آب: اهرم‌ها را انتخاب کن، bcm و بودجه ببین + سفر شش ایستگاهی قطره آب',
   zones: 'کجاها نباید کشت کرد، گلخانه کجا توجیه ندارد (گرمایش گاز) و نقش هر وزارتخانه و دانشگاه در نقشه راه',
   training: 'نظام ملی آموزش کشاورزان و باغداران: ۴ سطح مدرک، ۷ رشته، ~۲۰k مربی، بودجه ~$۴۰۰M/۵ سال، اهداف عددی تا ۱۴۲۰',
   'dev-models': '۴ موتور توسعه جهانی (آلمریا، چین، کره، ژاپن) و معادله تورم ~۵۰٪ ایران با راه‌حل‌های ضدتورمی',
