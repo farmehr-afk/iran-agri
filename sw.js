@@ -1,5 +1,5 @@
 /* Service Worker — آفلاین‌سازی داشبورد (cache-first با نسخه) */
-const CACHE = 'iran-agri-v121';
+const CACHE = 'iran-agri-v125';
 const ASSETS = [
   './', './index.html', './assets/css/style.css?v=121',
   './assets/js/data.js?v=121', './assets/js/main.js?v=121', './assets/js/crop-details.js?v=121',

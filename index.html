@@ -65,7 +65,7 @@
   <noscript><div style="background:#dc2626;color:#fff;padding:14px 20px;font-family:sans-serif">این داشبورد برای رندر چارت‌ها و ناوبری به جاوااسکریپت نیاز دارد — لطفاً JS مرورگر را فعال کنید.</div></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=124" />
+  <link rel="stylesheet" href="assets/css/style.css?v=125" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -1157,6 +1157,57 @@
   </div>
 </section>
 
+<!-- ================= SUKUK DESIGN SHEET ================= -->
+<section class="block page-section" id="sukuk">
+  <div class="container">
+    <h2><span class="ico">🧾</span> برگه طراحی — صکوق گلخانه: $۱۰ میلیارد از ۸۵ میلیون سهامدار</h2>
+    <p class="lead">
+      بزرگ‌ترین گلوگاه برنامه، سرمایه است. جواب خلاقانه: هر شهرک گلخانه یک <b>صندوق قابل معامله</b> می‌شود —
+      مردم سهم می‌خرند، محصول فروخته می‌شود، سود تقسیم می‌شود. بازده از <b>قیمت محصول</b> می‌آید، پس <b>ذاتاً ضدتورم</b> است.
+      این برگه، طرح کامل ساختار، بازیگران، جریان پول، گام‌های حقوقی، ریسک‌ها و پایلوت است.
+    </p>
+
+    <div class="kpis" id="kpi-sukuk"><!-- JS --></div>
+
+    <div class="card">
+      <h3>جریان پول — ۶ قدم از جیب مردم تا سود سالانه</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-sukuk-flow"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>گام‌های حقوقی و مجوزها</h3>
+        <div class="tbl-wrap">
+          <table class="tbl" id="tbl-sukuk-legal"><!-- JS --></table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>ریسک‌ها و پادزهرها</h3>
+        <div class="tbl-wrap">
+          <table class="tbl" id="tbl-sukuk-risks"><!-- JS --></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>برنامه پایلوت — از مجوز تا اولین سود</h3>
+      <div class="phases" id="sukuk-pilot"><!-- JS --></div>
+    </div>
+
+    <div class="callout green">
+      <b>چرا این کار می‌کند:</b> ① عرب‌سعودی‌ها مدل REIT ملکی را داریم — صندوق پروژه در بورس ایران ساختار قانونی آماده دارد؛
+      ② گلخانه‌های موجود شاهد زنده سوددهی‌اند (ارس‌تارلا ۸۵٪ صادراتی)؛ ③ مردم دنبال درآمد ضدتورم واقعی‌اند و زمین/گلخانه asset واقعی است؛
+      ④ هر شهرک مستقل است — شکست یکی، بقیه را نمی‌کشد.
+    </div>
+    <div class="callout funny">
+      😄 <b>طنز علمی:</b> مردم ایران میلیاردها تومان برای زمین‌های مجازی بازی‌ها می‌خرند که فقط رنگ و پیکسل‌اند —
+      حالا یک هکتار واقعی گلخانه در چابهار با ۶۰۰ تن فلفل رنگی در سال پیشنهاد می‌شود. این‌بار «مجازی» واقعی است!
+    </div>
+  </div>
+</section>
+
 <!-- ================= IDEAS LAB ================= -->
 <section class="block page-section" id="ideas">
   <div class="container">
@@ -1245,9 +1296,9 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/crop-details.js?v=124"></script>
-<script src="assets/js/data.js?v=124"></script>
-<script src="assets/js/main.js?v=124"></script>
+<script src="assets/js/crop-details.js?v=125"></script>
+<script src="assets/js/data.js?v=125"></script>
+<script src="assets/js/main.js?v=125"></script>
 <script>
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

@@ -353,6 +353,18 @@ function renderAll() {
   renderKpis('kpi-urmia', D.kpiUrmia);
   renderKpis('kpi-dev-models', D.kpiDevModels);
   renderKpis('kpi-training', D.kpiTraining);
+  renderKpis('kpi-sukuk', D.kpiSukuk);
+  renderTable('tbl-sukuk-flow', D.tblSukukFlow);
+  renderTable('tbl-sukuk-legal', D.tblSukukLegal);
+  renderTable('tbl-sukuk-risks', D.tblSukukRisks);
+  document.getElementById('sukuk-pilot').innerHTML = D.sukukPilot.map((p) => `
+    <div class="phase p2">
+      <div class="ph-head">
+        <span class="badge">${p.badge}</span>
+        <span class="ph-title">${p.t}</span>
+      </div>
+      <ul>${p.it.map((i) => `<li>${i}</li>`).join('')}</ul>
+    </div>`).join('');
   renderKpis('kpi-zones', D.kpiZones);
   renderTable('tbl-no-cultivate', D.tblNoCultivate);
   renderTable('tbl-gh-nogo', D.tblGhNoGo);
@@ -1296,6 +1308,7 @@ const SECTION_TITLES = {
   'crop-curricula': 'مفاد آموزشی تک‌محصولی',
   'dev-models': 'مدل‌های توسعه جهان + تورم',
   training: 'نظام ملی آموزش کشاورزان',
+  sukuk: 'برگه طراحی صکوق گلخانه',
   playground: 'آزمایشگاه تعاملی — مدیر آب، کوییز، مقایسه‌گر استان‌ها، عدد شوک',
   dashboard: 'داشبورد',
   'iran-agri': 'کشاورزی ایران',
@@ -1321,6 +1334,7 @@ const SECTION_TITLES = {
 };
 
 const SECTION_DESCS = {
+  sukuk: 'برگه طراحی صکوق گلخانه: $۱۰B از ۸۵ میلیون سهامدار، جریان پول ۶ قدمی، گام‌های حقوقی، ریسک‌ها و پایلوت چابهار',
   playground: 'شبیه‌ساز تعاملی مدیر آب: اهرم‌ها را انتخاب کن، bcm و بودجه ببین + سفر شش ایستگاهی قطره آب',
   zones: 'کجاها نباید کشت کرد، گلخانه کجا توجیه ندارد (گرمایش گاز) و نقش هر وزارتخانه و دانشگاه در نقشه راه',
   training: 'نظام ملی آموزش کشاورزان و باغداران: ۴ سطح مدرک، ۷ رشته، ~۲۰k مربی، بودجه ~$۴۰۰M/۵ سال، اهداف عددی تا ۱۴۲۰',
