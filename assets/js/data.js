@@ -1326,6 +1326,7 @@ window.DATA = {
     compare: ['exports', 'roi', 'global-farm'],
     ideas: ['capacity', 'dev-models', 'food-security'],
     sukuk: ['ideas', 'roi', 'dev-models'],
+    sukuk: ['ideas', 'roi', 'dev-models'],
     'models-iran': ['global-farm', 'capacity', 'training'],
     sources: ['food-security', 'capacity', 'global-farm'],
     zones: ['capacity', 'prov-crops', 'training'],
