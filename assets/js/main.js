@@ -273,6 +273,47 @@ function renderPlayground() {
   upd();
 }
 
+/* ---------- iran interactive map (خانه) ---------- */
+function renderIranMap() {
+  const svg = document.getElementById('iran-map');
+  const info = document.getElementById('map-info');
+  if (!svg || !window.DATA.iranMap) return;
+  const stressColor = (s) => (s >= 5 ? '#f87171' : s >= 4 ? '#facc15' : '#4ade80');
+  const radius = (gh) => 1.8 + Math.log2(gh / 200 + 1) * 1.6;
+  const NS = 'http://www.w3.org/2000/svg';
+  window.DATA.iranMap.forEach((p) => {
+    const g = document.createElementNS(NS, 'g');
+    const r = radius(p.gh);
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', p.g[0]); c.setAttribute('cy', p.g[1]);
+    c.setAttribute('r', r);
+    c.setAttribute('fill', stressColor(p.stress));
+    c.setAttribute('fill-opacity', '0.45');
+    c.setAttribute('stroke', stressColor(p.stress));
+    c.setAttribute('stroke-width', '0.5');
+    c.style.cursor = 'pointer';
+    const label = document.createElementNS(NS, 'text');
+    label.setAttribute('x', p.g[0]); label.setAttribute('y', p.g[1] + r + 2.2);
+    label.setAttribute('text-anchor', 'middle');
+    label.setAttribute('font-size', '2.1');
+    label.setAttribute('fill', '#9fb0cc');
+    label.textContent = p.n;
+    const title = document.createElementNS(NS, 'title');
+    title.textContent = p.n + ' — گلخانه ' + fmt(p.gh) + ' ha';
+    g.appendChild(c); g.appendChild(label); g.appendChild(title);
+    g.addEventListener('click', () => {
+      svg.querySelectorAll('circle').forEach((x) => x.setAttribute('stroke-width', '0.5'));
+      c.setAttribute('stroke-width', '1');
+      info.innerHTML = `<b>${p.icon || ''}${p.n}</b> — ${p.zone}<br />
+        <span class="hint">گلخانه: <b>${fmt(p.gh)} ha</b> · تنش آبی: <b>${fmt(p.stress)}/۵</b> · کشت شاخص: ${p.tag}</span><br />
+        <span style="font-size:12.5px;color:var(--muted)">${p.note}</span>`;
+    });
+    g.addEventListener('mouseenter', () => { c.setAttribute('fill-opacity', '0.7'); });
+    g.addEventListener('mouseleave', () => { c.setAttribute('fill-opacity', '0.45'); });
+    svg.appendChild(g);
+  });
+}
+
 /* ---------- quick nav (خانه) ---------- */
 function renderQuickNav() {
   const el = document.getElementById('quick-nav');
@@ -375,6 +416,17 @@ function renderAll() {
   renderTable('tbl-training-delivery', D.tblTrainingDelivery);
   renderTable('tbl-crop-curricula', D.tblCropCurricula);
   renderKpis('kpi-waste-files', D.kpiWasteFiles);
+  renderKpis('kpi-doctor', D.kpiDoctorPlant);
+  renderTable('tbl-doctor-arch', D.tblDoctorArch);
+  document.getElementById('doctor-phases').innerHTML = D.tblDoctorPhases.map((p) => `
+    <div class="phase p1">
+      <div class="ph-head">
+        <span class="badge">${p.badge}</span>
+        <span class="ph-title">${p.title}</span>
+      </div>
+      <ul>${p.items.map((i) => `<li>${i}</li>`).join('')}</ul>
+    </div>`).join('');
+  renderTable('tbl-doctor-risks', D.tblDoctorRisks);
   renderKpis('kpi-food-sec', D.kpiFoodSec);
 
   /* --- Tables --- */
@@ -484,6 +536,7 @@ function renderAll() {
 
   renderCropDetails();
   renderYearTravel();
+  renderIranMap();
   renderPlayground();
   renderQuiz();
   renderComparator();
@@ -1308,6 +1361,7 @@ const SECTION_TITLES = {
   'crop-curricula': 'مفاد آموزشی تک‌محصولی',
   'dev-models': 'مدل‌های توسعه جهان + تورم',
   training: 'نظام ملی آموزش کشاورزان',
+  'doctor-plant': 'برگه طراحی دکتر گیاه',
   sukuk: 'برگه طراحی صکوق گلخانه',
   playground: 'آزمایشگاه تعاملی — مدیر آب، کوییز، مقایسه‌گر استان‌ها، عدد شوک',
   dashboard: 'داشبورد',
@@ -1334,6 +1388,7 @@ const SECTION_TITLES = {
 };
 
 const SECTION_DESCS = {
+  'doctor-plant': 'برگه طراحی اپ «دکتر گیاه»: تشخیص آفلاین بیماری با عکس و پاسخ صوتی برای ۴٫۲۹ میلیون کشاورز',
   sukuk: 'برگه طراحی صکوق گلخانه: $۱۰B از ۸۵ میلیون سهامدار، جریان پول ۶ قدمی، گام‌های حقوقی، ریسک‌ها و پایلوت چابهار',
   playground: 'شبیه‌ساز تعاملی مدیر آب: اهرم‌ها را انتخاب کن، bcm و بودجه ببین + سفر شش ایستگاهی قطره آب',
   zones: 'کجاها نباید کشت کرد، گلخانه کجا توجیه ندارد (گرمایش گاز) و نقش هر وزارتخانه و دانشگاه در نقشه راه',

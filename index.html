@@ -65,7 +65,7 @@
   <noscript><div style="background:#dc2626;color:#fff;padding:14px 20px;font-family:sans-serif">این داشبورد برای رندر چارت‌ها و ناوبری به جاوااسکریپت نیاز دارد — لطفاً JS مرورگر را فعال کنید.</div></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=125" />
+  <link rel="stylesheet" href="assets/css/style.css?v=127" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -148,6 +148,8 @@
     <details><summary>💡 ایده‌ها و مدل</summary>
       <a href="#/ideas" data-sec="ideas">آزمایشگاه ایده‌ها</a>
       <a href="#/playground" data-sec="playground">آزمایشگاه تعاملی 🎮</a>
+      <a href="#/sukuk" data-sec="sukuk">برگه طراحی صکوق گلخانه</a>
+      <a href="#/doctor-plant" data-sec="doctor-plant">برگه طراحی دکتر گیاه</a>
       <a href="#/models-iran" data-sec="models-iran">مدل پیشنهادی برای ایران</a>
     </details>
 
@@ -186,6 +188,20 @@
     <div style="text-align:center;font-size:26px;font-weight:900;margin:6px 0" id="yt-year">۱۴۰۴</div>
     <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0" id="yt-stats"><!-- JS --></div>
     <div class="bar-row"><span class="lbl">پیشرفت به هدف ۴۰ bcm</span><span class="bar"><i id="yt-bar" style="width:4%"></i></span><span class="val" id="yt-bar-val">۴٪</span></div>
+  </div>
+
+  <div class="card" style="margin-top:16px" id="iran-map-card">
+    <h3>🗺️ نقشه تعاملی ایران — کشت، گلخانه و تنش آبی ۱۲ منطقه</h3>
+    <p class="hint">روی هر دایره برو یا کلیک کن: گلخانه، تنش آبخوان و مسیر پیشنهادی. اندازه دایره = سطح گلخانه · رنگ = شدت تنش آبی</p>
+    <div class="map-wrap">
+      <svg id="iran-map" viewBox="0 0 100 84" role="img" aria-label="نقشه شماتیک ۱۲ منطقه کشاورزی ایران با سطح گلخانه و تنش آبی"></svg>
+      <div class="map-info" id="map-info"><b>یک منطقه را انتخاب کن…</b><br /><span class="hint">۱۲ منطقه شاخص — گلخانه از ۲۶۳ ha تا ۶٬۱۰۰</span></div>
+    </div>
+    <div class="map-legend">
+      <span><i style="background:#4ade80"></i> تنش کم</span>
+      <span><i style="background:#facc15"></i> تنش متوسط</span>
+      <span><i style="background:#f87171"></i> تنش بحرانی</span>
+    </div>
   </div>
 </div>
 
@@ -1157,6 +1173,49 @@
   </div>
 </section>
 
+<!-- ================= DOCTOR PLANT DESIGN SHEET ================= -->
+<section class="block page-section" id="doctor-plant">
+  <div class="container">
+    <h2><span class="ico">📱</span> برگه طراحی — «دکتر گیاه»: پزشک جیبی ۴ میلیون کشاورز</h2>
+    <p class="lead">
+      کشاورز عکس برگ می‌گیرد → اپ <b>آفلاین</b> بیماری را تشخیص می‌دهد و درمان را <b>صوتی</b> می‌گوید.
+      چون ۲۳٪ کشاورزان بی‌سوادند و روستا اینترنت پایدار ندارد، طراحی «صوتی اول + آفلاین کامل» است.
+      ارزان‌ترین جهش بهره‌وری کشور: بدون سد، بدون خط لوله — فقط داده، مدل و شبکه ترویج.
+    </p>
+
+    <div class="kpis" id="kpi-doctor"><!-- JS --></div>
+
+    <div class="card">
+      <h3>معماری — ۶ لایه از داده تا دست کشاورز</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-doctor-arch"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>نقشه راه ۳ فازی</h3>
+        <div class="phases" id="doctor-phases"><!-- JS --></div>
+      </div>
+      <div class="card">
+        <h3>ریسک‌ها و پادزهرها</h3>
+        <div class="tbl-wrap">
+          <table class="tbl" id="tbl-doctor-risks"><!-- JS --></table>
+        </div>
+        <div class="callout green" style="margin-top:12px">
+          <b>چرا این ایده اول است؟</b> بودجه‌اش ~۱٪ برنامه ملی آموزش است، ولی اثرش روی سم و برداشت در همان فصل اول دیده می‌شود —
+          و هر تشخیص، داده آموزشی جمع می‌کند: هر چه بیشتر استفاده شود، دقیق‌تر می‌شود.
+        </div>
+      </div>
+    </div>
+
+    <div class="callout funny">
+      😄 <b>طنز علمی:</b> ۲۳٪ کشاورزان ما بی‌سوادند — و اکثر اپ‌های کشاورزی کشور با ۴۰ صفحه متن راهنما راه‌اندازی شده‌اند.
+      «دکتر گیاه» اولین اپی است که فرض می‌کند کاربرش <b>نمی‌خواهد بخواند</b> — و به همین دلیل خوانده می‌شود.
+    </div>
+  </div>
+</section>
+
 <!-- ================= SUKUK DESIGN SHEET ================= -->
 <section class="block page-section" id="sukuk">
   <div class="container">
@@ -1296,9 +1355,9 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/crop-details.js?v=125"></script>
-<script src="assets/js/data.js?v=125"></script>
-<script src="assets/js/main.js?v=125"></script>
+<script src="assets/js/crop-details.js?v=127"></script>
+<script src="assets/js/data.js?v=127"></script>
+<script src="assets/js/main.js?v=127"></script>
 <script>
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
