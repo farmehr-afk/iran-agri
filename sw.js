@@ -1,8 +1,8 @@
 /* Service Worker — آفلاین‌سازی داشبورد (cache-first با نسخه) */
-const CACHE = 'iran-agri-v125';
+const CACHE = 'iran-agri-v126';
 const ASSETS = [
-  './', './index.html', './assets/css/style.css?v=121',
-  './assets/js/data.js?v=121', './assets/js/main.js?v=121', './assets/js/crop-details.js?v=121',
+  './', './index.html', './assets/css/style.css?v=126',
+  './assets/js/data.js?v=126', './assets/js/main.js?v=126', './assets/js/crop-details.js?v=126',
   './vendor/chart.umd.js?v=447', './icon-192.png', './icon-512.png', './og-image.png',
 ];
 self.addEventListener('install', (e) => {
