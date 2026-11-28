@@ -395,6 +395,17 @@ function renderAll() {
   renderKpis('kpi-dev-models', D.kpiDevModels);
   renderKpis('kpi-training', D.kpiTraining);
   renderKpis('kpi-sukuk', D.kpiSukuk);
+  renderKpis('kpi-transformation', D.kpiTransformation);
+  renderTable('tbl-transformations', D.tblTransformations);
+  renderTable('tbl-principles', D.tblPrinciples);
+  document.getElementById('synthesis-layers').innerHTML = D.synthesisLayers.map((l) => `
+    <div class="phase p${l.badge.slice(-1)}">
+      <div class="ph-head">
+        <span class="badge">${l.badge}</span>
+        <span class="ph-title">${l.t}</span>
+      </div>
+      <ul>${l.items.map((i) => `<li>${i}</li>`).join('')}</ul>
+    </div>`).join('');
   renderTable('tbl-sukuk-flow', D.tblSukukFlow);
   renderTable('tbl-sukuk-legal', D.tblSukukLegal);
   renderTable('tbl-sukuk-risks', D.tblSukukRisks);
@@ -1363,6 +1374,7 @@ const SECTION_TITLES = {
   training: 'نظام ملی آموزش کشاورزان',
   'doctor-plant': 'برگه طراحی دکتر گیاه',
   sukuk: 'برگه طراحی صکوق گلخانه',
+  transformation: 'سنتز تحول‌های جهانی',
   playground: 'آزمایشگاه تعاملی — مدیر آب، کوییز، مقایسه‌گر استان‌ها، عدد شوک',
   dashboard: 'داشبورد',
   'iran-agri': 'کشاورزی ایران',
@@ -1388,6 +1400,7 @@ const SECTION_TITLES = {
 };
 
 const SECTION_DESCS = {
+  transformation: '۱۴ تحول بزرگ کشاورزی بشریت (ویتنام، هند، کره، برزیل، دانمارک، Zespri، OTOP…) و ۱۲ اصل طلایی استخراج‌شده برای مدل ایران',
   'doctor-plant': 'برگه طراحی اپ «دکتر گیاه»: تشخیص آفلاین بیماری با عکس و پاسخ صوتی برای ۴٫۲۹ میلیون کشاورز',
   sukuk: 'برگه طراحی صکوق گلخانه: $۱۰B از ۸۵ میلیون سهامدار، جریان پول ۶ قدمی، گام‌های حقوقی، ریسک‌ها و پایلوت چابهار',
   playground: 'شبیه‌ساز تعاملی مدیر آب: اهرم‌ها را انتخاب کن، bcm و بودجه ببین + سفر شش ایستگاهی قطره آب',
