@@ -395,6 +395,9 @@ function renderAll() {
   renderKpis('kpi-dev-models', D.kpiDevModels);
   renderKpis('kpi-training', D.kpiTraining);
   renderKpis('kpi-sukuk', D.kpiSukuk);
+  renderKpis('kpi-feeding', D.kpiFeeding);
+  renderTable('tbl-feeding', D.tblFeeding);
+  renderTable('tbl-feeding-strategy', D.tblFeedingStrategy);
   renderKpis('kpi-transformation', D.kpiTransformation);
   renderTable('tbl-transformations', D.tblTransformations);
   renderTable('tbl-principles', D.tblPrinciples);
@@ -1286,6 +1289,23 @@ function buildCharts(D) {
     },
   });
 
+  /* 39 — feeding 100M: greenhouse area per crop */
+  new Chart(document.getElementById('ch-feeding'), {
+    type: 'bar',
+    data: {
+      labels: D.feedingChart.map((f) => f.n),
+      datasets: [{
+        label: 'هزار ha', data: D.feedingChart.map((f) => f.v),
+        backgroundColor: D.feedingChart.map((f) => f.c), borderRadius: 5,
+      }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.parsed.x, 2)} هزار هکتار` } } },
+      scales: { x: { type: 'logarithmic', title: { display: true, text: 'هزار هکتار (لگاریتمی)' } } },
+    },
+  });
+
   /* 32 — water per ha: apple vs solar */
   new Chart(document.getElementById('ch-urmia-water'), {
     type: 'bar',
@@ -1369,6 +1389,7 @@ function renderRelated() {
    ============================================================ */
 const SECTION_TITLES = {
   zones: 'نقشه منع کشت و بازیگران',
+  'feeding-100m': 'تغذیه ۱۰۰ میلیون نفر',
   'crop-curricula': 'مفاد آموزشی تک‌محصولی',
   'dev-models': 'مدل‌های توسعه جهان + تورم',
   training: 'نظام ملی آموزش کشاورزان',
@@ -1400,6 +1421,7 @@ const SECTION_TITLES = {
 };
 
 const SECTION_DESCS = {
+  'feeding-100m': 'محاسبه دقیق: هر محصول برای ۱۰۰ میلیون نفر چقدر گلخانه می‌خواهد — گوجه ۱۷٫۵k، قارچ فقط ۴۸ ha، بازمانده‌ها سیب‌زمینی/پیاز',
   transformation: '۱۴ تحول بزرگ کشاورزی بشریت (ویتنام، هند، کره، برزیل، دانمارک، Zespri، OTOP…) و ۱۲ اصل طلایی استخراج‌شده برای مدل ایران',
   'doctor-plant': 'برگه طراحی اپ «دکتر گیاه»: تشخیص آفلاین بیماری با عکس و پاسخ صوتی برای ۴٫۲۹ میلیون کشاورز',
   sukuk: 'برگه طراحی صکوق گلخانه: $۱۰B از ۸۵ میلیون سهامدار، جریان پول ۶ قدمی، گام‌های حقوقی، ریسک‌ها و پایلوت چابهار',

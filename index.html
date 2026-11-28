@@ -65,7 +65,7 @@
   <noscript><div style="background:#dc2626;color:#fff;padding:14px 20px;font-family:sans-serif">این داشبورد برای رندر چارت‌ها و ناوبری به جاوااسکریپت نیاز دارد — لطفاً JS مرورگر را فعال کنید.</div></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=131" />
+  <link rel="stylesheet" href="assets/css/style.css?v=133" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -134,6 +134,7 @@
 
     <details><summary>🚀 توسعه و پرونده‌ها</summary>
       <a href="#/capacity" data-sec="capacity">۵۰۰ هزار هکتار پرآب؟</a>
+      <a href="#/feeding-100m" data-sec="feeding-100m">تغذیه ۱۰۰ میلیون نفر</a>
       <a href="#/urmia" data-sec="urmia">مطالعه ارومیه</a>
       <a href="#/dev-models" data-sec="dev-models">مدل‌های توسعه + تورم</a>
       <a href="#/training" data-sec="training">نظام آموزش کشاورزان</a>
@@ -822,6 +823,56 @@
   </div>
 </section>
 
+<!-- ================= FEEDING 100M ================= -->
+<section class="block page-section" id="feeding-100m">
+  <div class="container">
+    <h2><span class="ico">🍽️</span> تغذیه ۱۰۰ میلیون نفر — هر محصول چقدر گلخانه می‌خواهد؟</h2>
+    <p class="lead">
+      محاسبه مستقیم: مصرف سرانه × ۱۰۰ میلیون نفر (۹۰ ایرانی + ۱۰ مصرف‌کننده خارجی) ÷ بازده گلخانه مدرن.
+      نتیجه شگفت‌آور است: <b>کل سبزی تازه ۱۰۰ میلیون نفر فقط ~۷۰ هزار ha گلخانه می‌خواهد</b> —
+      یعنی ۱۴٪ از هدف ۵۰۰ هزار ha؛ باقی ظرفیت صادراتی است.
+    </p>
+
+    <div class="kpis" id="kpi-feeding"><!-- JS --></div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>گلخانه لازم برای تأمین کامل هر محصول (هزار ha)</h3>
+        <p class="hint">برای خودکفایی تمام‌فصل ۱۰۰ میلیون نفر با بازده مدرن — قارچ فقط ۴۸ ha!</p>
+        <div class="chart-wrap"><canvas id="ch-feeding"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>سبد سبزی ۱۰۰M — گلخانه‌ای‌شدنی‌ها در برابر بازمانده‌ها</h3>
+        <p class="hint">قاعده: تازه و پرارزش → گلخانه · انبار‌پذیر و حجمی → باز + انبار مدرن</p>
+        <div class="tbl-wrap">
+          <table class="tbl" id="tbl-feeding-strategy"><!-- JS --></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>جدول کامل — مصرف سرانه، نیاز ۱۰۰M نفر و رأی هر محصول</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-feeding"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <b>پاسخ نهایی «ایران چقدر از محصولاتش را می‌تواند در گلخانه تولید کند؟»:</b>
+      از نظر <b>وزنی ~۳۰–۳۵٪</b> از ۳۰ میلیون تن سبزی کشور (همه سبزی تازه: گوجه، خیار، فلفل، برگی، بادمجان، توت‌فرنگی)؛
+      از نظر <b>ارزش ~۶۰–۷۰٪</b> چون گلخانه دقیقاً محصولات گران‌تر را می‌دهد؛
+      سیب‌زمینی، پیاز، هویج، هندوانه و کلم <b>باز می‌مانند</b> — انبار‌پذیرند و گلخانه‌ای‌کردن‌شان ۳–۵ برابر قیمت تمام‌شده است.
+      و نکته اصلی: این ~۷۰ هزار ha «تأمین داخلی» فقط ۱۴٪ از هدف ۵۰۰ هزار ha است — <b>۴۳۰ هزار ha باقی‌مانده یعنی موتور صادراتی</b>
+      برای ۱۰ میلیون مصرف‌کننده خارجی و بازار ۳۰+ میلیون نفری همسایه‌ها.
+    </div>
+    <div class="callout funny">
+      😄 <b>طنز علمی:</b> برای سیر کردن ۱۰۰ میلیون نفر از قارچ سرخ‌کرده، فقط ۴۸ هکتار لازم است —
+      کمتر از زمین یک باشگاه فوتبال با محوطه‌اش! کسی که می‌گوید «باید میلیون‌ها هکتار گلخانه بسازیم تا سیر شویم»،
+      بازده گلخانه را با بازده سمینار اشتباه گرفته است.
+    </div>
+  </div>
+</section>
+
 <!-- ================= WASTE FILES ================= -->
 <section class="block page-section" id="waste-files">
   <div class="container">
@@ -1413,9 +1464,9 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/crop-details.js?v=131"></script>
-<script src="assets/js/data.js?v=131"></script>
-<script src="assets/js/main.js?v=131"></script>
+<script src="assets/js/crop-details.js?v=133"></script>
+<script src="assets/js/data.js?v=133"></script>
+<script src="assets/js/main.js?v=133"></script>
 <script>
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
