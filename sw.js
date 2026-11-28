@@ -1,10 +1,10 @@
 /* Service Worker — آفلاین‌سازی داشبورد
    استراتژی: HTML = network-first (همیشه تازه) · بقیه asset ها = cache-first (آفلاین)
    ⚠️ با هر تغییر نسخه asset ها، CACHE را bump کنید */
-const CACHE = 'iran-agri-v129';
+const CACHE = 'iran-agri-v131';
 const CORE = [
-  './', './index.html', './assets/css/style.css?v=129',
-  './assets/js/data.js?v=129', './assets/js/main.js?v=129', './assets/js/crop-details.js?v=129',
+  './', './index.html', './assets/css/style.css?v=131',
+  './assets/js/data.js?v=131', './assets/js/main.js?v=131', './assets/js/crop-details.js?v=131',
   './vendor/chart.umd.js?v=447', './icon-192.png', './icon-512.png', './og-image.png',
 ];
 self.addEventListener('install', (e) => {
