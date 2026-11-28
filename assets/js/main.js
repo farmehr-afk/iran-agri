@@ -1440,6 +1440,7 @@ function renderCrumbs(id) {
     capacity: 'توسعه و پرونده‌ها', urmia: 'توسعه و پرونده‌ها', 'dev-models': 'توسعه و پرونده‌ها', 'waste-files': 'توسعه و پرونده‌ها',
     'prov-crops': 'توسعه و پرونده‌ها', exports: 'توسعه و پرونده‌ها', compare: 'توسعه و پرونده‌ها',
     ideas: 'ایده‌ها و مدل', 'models-iran': 'ایده‌ها و مدل', training: 'ایده‌ها و مدل', 'crop-curricula': 'ایده‌ها و مدل', zones: 'ایده‌ها و مدل',
+    sukuk: 'ایده‌ها و مدل', 'doctor-plant': 'ایده‌ها و مدل', playground: 'ایده‌ها و مدل',
   };
   const t = SECTION_TITLES[id] || id;
   crumbs.innerHTML = id === 'dashboard'

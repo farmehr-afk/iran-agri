@@ -16,3 +16,5 @@ lab-dash/
 *.sqlite
 
 __pycache__/
+
+server.log
