@@ -1349,6 +1349,7 @@ window.DATA = {
     yearly: ['roi', 'plan', 'investment'],
     investment: ['roi', 'compare', 'plan'],
     roi: ['investment', 'capacity', 'compare'],
+    'water-market': ['plan', 'food-security', 'urmia'],
     capacity: ['training', 'dev-models', 'plan'],
     urmia: ['waste-files', 'capacity', 'dev-models'],
     'dev-models': ['capacity', 'training', 'roi'],
