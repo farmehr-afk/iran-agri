@@ -1471,7 +1471,8 @@ function renderCrumbs(id) {
   const group = {
     'iran-agri': 'پایه داده‌ای ایران', 'greenhouse-iran': 'پایه داده‌ای ایران', 'iran-census': 'پایه داده‌ای ایران',
     world: 'تجربه جهانی', 'global-farm': 'تجربه جهانی',
-    plan: 'آب و اقتصاد', yearly: 'آب و اقتصاد', investment: 'آب و اقتصاد', roi: 'آب و اقتصاد', 'food-security': 'آب و اقتصاد', 'feeding-100m': 'آب و اقتصاد',
+    plan: 'آب و اقتصاد', yearly: 'آب و اقتصاد', investment: 'آب و اقتصاد', roi: 'آب و اقتصاد',
+    'food-security': 'امنیت غذایی و تأمین', 'feeding-100m': 'امنیت غذایی و تأمین', 'prov-crops': 'امنیت غذایی و تأمین', 'crop-curricula': 'امنیت غذایی و تأمین',
     capacity: 'توسعه و پرونده‌ها', urmia: 'توسعه و پرونده‌ها', 'dev-models': 'توسعه و پرونده‌ها', 'waste-files': 'توسعه و پرونده‌ها',
     'prov-crops': 'توسعه و پرونده‌ها', exports: 'توسعه و پرونده‌ها', compare: 'توسعه و پرونده‌ها',
     ideas: 'ایده‌ها و مدل', 'models-iran': 'ایده‌ها و مدل', training: 'ایده‌ها و مدل', 'crop-curricula': 'ایده‌ها و مدل', zones: 'ایده‌ها و مدل',
