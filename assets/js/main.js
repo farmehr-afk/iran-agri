@@ -394,6 +394,10 @@ function renderAll() {
   renderKpis('kpi-urmia', D.kpiUrmia);
   renderKpis('kpi-dev-models', D.kpiDevModels);
   renderKpis('kpi-training', D.kpiTraining);
+  renderKpis('kpi-water-market', D.kpiWaterMarket);
+  renderTable('tbl-water-steps', D.tblWaterMarketSteps);
+  renderTable('tbl-water-pilot', D.tblWaterMarketPilot);
+  renderTable('tbl-water-risks', D.tblWaterMarketRisks);
   renderKpis('kpi-sukuk', D.kpiSukuk);
   renderKpis('kpi-feeding', D.kpiFeeding);
   renderTable('tbl-feeding', D.tblFeeding);
@@ -1393,6 +1397,7 @@ const SECTION_TITLES = {
   'crop-curricula': 'مفاد آموزشی تک‌محصولی',
   'dev-models': 'مدل‌های توسعه جهان + تورم',
   training: 'نظام ملی آموزش کشاورزان',
+  'water-market': 'بورس حق آب دیجیتال',
   'doctor-plant': 'برگه طراحی دکتر گیاه',
   sukuk: 'برگه طراحی صکوق گلخانه',
   transformation: 'سنتز تحول‌های جهانی',
@@ -1421,6 +1426,7 @@ const SECTION_TITLES = {
 };
 
 const SECTION_DESCS = {
+  'water-market': 'برگه طراحی بورس حق آب دیجیتال: کنتور هوشمند، سند دیجیتال، بازار داخل حوضه و خرید آب برای محیط زیست — الگوی موری-دارلینگ',
   'feeding-100m': 'محاسبه دقیق: هر محصول برای ۱۰۰ میلیون نفر چقدر گلخانه می‌خواهد — گوجه ۱۷٫۵k، قارچ فقط ۴۸ ha، بازمانده‌ها سیب‌زمینی/پیاز',
   transformation: '۱۴ تحول بزرگ کشاورزی بشریت (ویتنام، هند، کره، برزیل، دانمارک، Zespri، OTOP…) و ۱۲ اصل طلایی استخراج‌شده برای مدل ایران',
   'doctor-plant': 'برگه طراحی اپ «دکتر گیاه»: تشخیص آفلاین بیماری با عکس و پاسخ صوتی برای ۴٫۲۹ میلیون کشاورز',
