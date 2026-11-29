@@ -65,7 +65,7 @@
   <noscript><div style="background:#dc2626;color:#fff;padding:14px 20px;font-family:sans-serif">این داشبورد برای رندر چارت‌ها و ناوبری به جاوااسکریپت نیاز دارد — لطفاً JS مرورگر را فعال کنید.</div></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=133" />
+  <link rel="stylesheet" href="assets/css/style.css?v=134" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <script>
     /* تم زودهنگام: اولویت ذخیره کاربر، سپس تم سیستم */
@@ -129,6 +129,7 @@
       <a href="#/yearly" data-sec="yearly">پلن سال‌به‌سال ۱۴۰۴–۱۴۲۰</a>
       <a href="#/investment" data-sec="investment">سرمایه‌گذاری</a>
       <a href="#/roi" data-sec="roi">مدل مالی ROI</a>
+      <a href="#/water-market" data-sec="water-market">بورس حق آب دیجیتال</a>
     </details>
 
     <details><summary>🍞 امنیت غذایی و تأمین غذایی</summary>
@@ -876,6 +877,58 @@
   </div>
 </section>
 
+<!-- ================= WATER MARKET ================= -->
+<section class="block page-section" id="water-market">
+  <div class="container">
+    <h2><span class="ico">💧</span> برگه طراحی — بورس حق آب دیجیتال</h2>
+    <p class="lead">
+      اصل ۲ و ۱۲ سنتز جهانی: تا وقتی آب «مجانی» است، هیچ اصلاحی پایدار نمی‌ماند.
+      راه‌حل اثبات‌شده جهانی: <b>بازار حق آب</b> — کشاورزِ کم‌مصرف حقش را می‌فروشد، پر‌مصرف می‌خرد،
+      و دولت برای محیط زیست هم می‌خرد. الگو: موری-دارلینگ استرالیا (۳٫۲ bcm بازیابی با خرید حق آب).
+      نسخه ایرانی: بورس دیجیتال با کنتور هوشمند + سند حق آب + نظارت ماهواره‌ای ET.
+    </p>
+
+    <div class="kpis" id="kpi-water-market"><!-- JS --></div>
+
+    <div class="card">
+      <h3>۵ گام پیاده‌سازی ملی</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-water-steps"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>آب بازیابی‌شده — الگو و اهداف ایران (bcm/سال)</h3>
+        <div class="chart-wrap"><canvas id="ch-water-market"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>سه پایلوت پیشنهادی</h3>
+        <div class="tbl-wrap">
+          <table class="tbl" id="tbl-water-pilot"><!-- JS --></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>ریسک‌ها و پادزهرها</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="tbl-water-risks"><!-- JS --></table>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <b>چرا این برگه «پیش‌شرط همه» است:</b> بدون قیمت واقعی آب، قطره‌ای صرفاً مصرف بیشتری می‌سازد (اثر جهش — Science 2018)،
+      گلخانه‌سازی بدون انضباط آب را هدر می‌دهد و استراحت زمین بدون جبران واقعی اجرا نمی‌شود.
+      بورس حق آب یعنی: <b>کشاورز خودش تصمیم می‌گیرد آب را مصرف کند یا بفروشد</b> — هم ارزش آب آشکار می‌شود، هم دریاچه.
+    </div>
+    <div class="callout funny">
+      😄 <b>طنز علمی:</b> ما برای هر لیتر بنزین و هر کیلو طلا بازار داریم — اما برای مایعی که از همه ارزشمندتر است
+      و ۱۰۰ میلیون نفر به آن وابسته‌اند، هنوز «حواله دستی و دعوای مرزی» بهترین سیستم توزیع ماست!
+    </div>
+  </div>
+</section>
+
 <!-- ================= WASTE FILES ================= -->
 <section class="block page-section" id="waste-files">
   <div class="container">
@@ -1467,9 +1520,9 @@
 </footer>
 
 <script src="vendor/chart.umd.js?v=447"></script>
-<script src="assets/js/crop-details.js?v=133"></script>
-<script src="assets/js/data.js?v=133"></script>
-<script src="assets/js/main.js?v=133"></script>
+<script src="assets/js/crop-details.js?v=134"></script>
+<script src="assets/js/data.js?v=134"></script>
+<script src="assets/js/main.js?v=134"></script>
 <script>
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
